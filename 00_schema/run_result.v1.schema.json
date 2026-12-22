@@ -97,21 +97,108 @@
         },
         "pci": {
           "type": "object",
-          "description": "PCI 占位回填结构。含义与计算公式尚未由用户给出；先保留可回填字段，禁止假装已有官方公式。",
+          "description": "PCI（Prompt Context Inflation，提示词上下文膨胀）。口径与七巧军团司令所用《军团智能体设计规范》v0.1.11 §4.2 一致。PCI = 100 × llm_wakeup_count + 0.2 × capsule_total_chars + 15 × visual_screenshots_taken + 150 × prediction_errors_count。四因子缺一项则不算完整 PCI，score 保持 null；未采集的分项保持 null，禁止用 0 凑。某环节确实没有发生时可记 0。",
+          "required": [
+            "score",
+            "components",
+            "formula_status"
+          ],
           "properties": {
             "score": {
               "type": [
                 "number",
                 "null"
-              ]
+              ],
+              "description": "完整 PCI。仅当四因子都已采集时按公式计算；否则为 null。"
+            },
+            "complete": {
+              "type": "boolean",
+              "description": "四因子是否都已采集。false 时 score 必须为 null。"
             },
             "components": {
-              "type": "object"
+              "type": "object",
+              "required": [
+                "llm_wakeup_count",
+                "capsule_total_chars",
+                "visual_screenshots_taken",
+                "prediction_errors_count"
+              ],
+              "properties": {
+                "llm_wakeup_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "推理唤醒次数。权重 100。"
+                },
+                "capsule_total_chars": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "上下文胶囊字符数合计。权重 0.2。"
+                },
+                "visual_screenshots_taken": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "实际看图/截图张数。权重 15。截图落盘次数或目录现存张数不能直接当作实际看图次数；无法分离时本项为 null，完整 PCI 不算。"
+                },
+                "prediction_errors_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "预期误差/返工次数。权重 150。= graph_hold_count（查图 decision=hold）+ muscle_abnormal_exit_stop_count（肌肉退出码非 0 且停手）+ change_rework_rounds（按正式变更派工单计）。停手后的修复重跑不重复计次。"
+                },
+                "prediction_errors_breakdown": {
+                  "type": "object",
+                  "properties": {
+                    "graph_hold_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "muscle_abnormal_exit_stop_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "change_rework_rounds": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            },
+            "pci_per_field": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "单位字段平均 PCI = 完整 PCI / 本 Case 字段数。完整 PCI 为 null 时本项也为 null。"
             },
             "formula_status": {
               "type": "string",
-              "const": "undefined_by_user",
-              "description": "标明 PCI 官方公式未定义"
+              "const": "aligned_with_legion_commander_v0.1.11",
+              "description": "PCI 公式已与七巧｜军团司令 · 需求方所用规范 v0.1.11 §4.2 对齐。"
+            },
+            "formula": {
+              "type": "string",
+              "const": "PCI = 100 × llm_wakeup_count + 0.2 × capsule_total_chars + 15 × visual_screenshots_taken + 150 × prediction_errors_count"
             }
           }
         }

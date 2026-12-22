@@ -75,7 +75,9 @@ python3 02_tools/evaluate_zip_diff.py \
 - `duration_seconds`（耗时）
 - `structure_accuracy`（结构准确率；脚本默认分项见 `evaluate_zip_diff.py`）
 - `hitl`（人工介入计数占位）
-- `pci`（占位；**官方计算公式尚未由用户给出**，`formula_status=undefined_by_user`）
+- `pci`（Prompt Context Inflation）。口径与七巧军团司令所用《军团智能体设计规范》v0.1.11 §4.2 一致：
+  `PCI = 100 × llm_wakeup_count + 0.2 × capsule_total_chars + 15 × visual_screenshots_taken + 150 × prediction_errors_count`
+  四因子分别是推理唤醒次数、上下文胶囊字符数、实际看图张数、预期误差/返工次数。缺一项不算完整 PCI，未采集项保持空，禁止填 0。单位字段平均 PCI = 完整 PCI / 本 Case 字段数。
 
 **不要把本仓库里的默认分项公式当成已批准的官方总分公式。**
 

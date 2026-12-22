@@ -17,5 +17,6 @@
 
 ## 备注
 
-- PCI / HITL / 官方加权总分公式：`undefined_by_user`（见 `run_result.v1.schema.json`）。
+- PCI 口径与七巧军团司令一致：`PCI = 100 × llm_wakeup_count + 0.2 × capsule_total_chars + 15 × visual_screenshots_taken + 150 × prediction_errors_count`。四因子缺一项不算完整 PCI，未采集项不填 0。
+- HITL / 官方加权总分公式：`undefined_by_user`（见 `run_result.v1.schema.json`）。
 - 结构准确率分项可由 `02_tools/evaluate_zip_diff.py` 产出。
