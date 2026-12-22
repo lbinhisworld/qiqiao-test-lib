@@ -97,11 +97,15 @@ ADVANCED_TYPES = {
     "ocr", "audio", "video", "cascadeSelection", "customFormComponent", "aiButton",
 }
 
+# 隐私片段识别：只命中「独立出现」的手机号 / 邮箱 / 身份证号。
+# 数字串两侧不得紧邻字母、数字或下划线，避免把字段 ID / 表 ID（如 key_1700213101847_780506、
+# tabled59e91f...）里的时间戳数字误判为手机号或身份证号。
+_PII_LEFT = r"(?<![A-Za-z0-9_])"
+_PII_RIGHT = r"(?![A-Za-z0-9_])"
 PRIVACY_RE = re.compile(
-    r"(?:1[3-9]\d{9})"
-    r"|(?:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})"
-    r"|(?:\d{15}|\d{17}[\dXx])"
-    r"|(?:(?:\+?86)?[-\s]?1[3-9]\d{9})",
+    _PII_LEFT + r"(?:\+?86[-\s]?)?1[3-9]\d{9}" + _PII_RIGHT          # 手机号（可带 +86 前缀）
+    + r"|" + r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![A-Za-z0-9-])"  # 邮箱
+    + r"|" + _PII_LEFT + r"(?:\d{17}[\dXx]|\d{15})" + _PII_RIGHT,   # 身份证号（18 位 / 15 位）
 )
 
 
@@ -168,12 +172,12 @@ def condition_has_real_rules(cond: Any) -> bool:
 
 
 def redact_privacy(value: Any) -> Tuple[Any, bool]:
-    """Replace obvious PII in strings; return (value, changed)."""
+    """Replace only independently occurring PII fragments inside strings; return (value, changed)."""
     changed = False
     if isinstance(value, str):
-        if PRIVACY_RE.search(value):
-            return "<REDACTED_PII>", True
-        return value, False
+        # 只替换命中的隐私片段本身，保留公式 / 条件 / 枚举的其余原文
+        new_value, n = PRIVACY_RE.subn("<REDACTED_PII>", value)
+        return new_value, n > 0
     if isinstance(value, list):
         out = []
         for x in value:
@@ -347,6 +351,7 @@ def parse_zip_forms(zip_path: Path, pkg_id: str) -> Dict[str, Any]:
         "zip_file": zip_path.name,
         "zip_sha256": sha256_file(zip_path),
         "app_id": None,
+        "app_name": None,
         "domain_tag": "其他",
         "forms": {},  # form_id -> form dict
         "skipped": [],
@@ -365,7 +370,9 @@ def parse_zip_forms(zip_path: Path, pkg_id: str) -> Dict[str, Any]:
             result["app_id"] = str(app.get("id") or zip_path.stem)
             app_name = str(app.get("name") or "")
             result["domain_tag"] = classify_domain(app_name)
-            # app_name intentionally NOT stored in exported cases (avoid customer leakage)
+            # 应用元数据名称：取包内 main.application 的 name 字段；缺失或空白则为 None（导出为 null）
+            _meta_name = app.get("name")
+            result["app_name"] = _meta_name.strip() if isinstance(_meta_name, str) and _meta_name.strip() else None
 
             forms_meta: Dict[str, dict] = {}
             for n in names:
@@ -496,6 +503,7 @@ def parse_zip_forms(zip_path: Path, pkg_id: str) -> Dict[str, Any]:
                     "has_advanced_control": any(t in ADVANCED_TYPES for t in type_counter),
                     "pkg_id": pkg_id,
                     "domain_tag": result["domain_tag"],
+                    "app_name": result["app_name"],
                     "zip_file": zip_path.name,
                 }
     except Exception as e:
@@ -657,6 +665,7 @@ def build_case_payload(
     pkg_id: str,
     zip_file: str,
     domain_tag: str,
+    app_name: Optional[str],
     forms: Dict[str, dict],
     form_ids: List[str],
     edges: List[dict],
@@ -717,6 +726,7 @@ def build_case_payload(
             "pkg_id": pkg_id,
             "zip_file": zip_file,
             "domain_tag": domain_tag,
+            "app_name": app_name,
             "form_ids": [forms[f]["form_id"] for f in topo["build_order"]],
             "form_names": [forms[f]["form_name"] for f in topo["build_order"]],
         },
@@ -872,6 +882,7 @@ def main() -> int:
                 "pkg_id": pkg_id,
                 "zip_file": forms[members[0]]["zip_file"],
                 "domain_tag": forms[members[0]]["domain_tag"],
+                "app_name": forms[members[0]].get("app_name"),
                 "form_ids": members,
                 "forms": {m: forms[m] for m in members},
                 "edges": edges,
@@ -972,6 +983,7 @@ def main() -> int:
             pkg_id=c["pkg_id"],
             zip_file=c["zip_file"],
             domain_tag=c["domain_tag"],
+            app_name=c.get("app_name"),
             forms=c["forms"],
             form_ids=c["form_ids"],
             edges=c["edges"],
@@ -992,6 +1004,7 @@ def main() -> int:
             "pkg_id": c["pkg_id"],
             "zip_file": c["zip_file"],
             "domain_tag": c["domain_tag"],
+            "app_name": c.get("app_name"),
             "form_count": c["metrics"]["form_count"],
             "field_count": c["metrics"]["field_count"],
             "edge_count": c["metrics"]["edge_count"],

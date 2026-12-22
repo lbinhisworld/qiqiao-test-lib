@@ -79,7 +79,7 @@
           "required": false,
           "option_values": null,
           "has_formula": true,
-          "formula": "<REDACTED_PII>",
+          "formula": "VALUE(tablee2f1440d2d84463ebb9feeed7b57a048.key_1633923163328_69205)",
           "relation_type": null,
           "target_form_ids": null
         },

@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark_index.v1",
-  "generated_at": "2026-12-22T15:10:29+08:00",
+  "generated_at": "2026-12-22T15:14:31+08:00",
   "archive_dir": "/workspace/app-archive-33-readonly",
   "zip_count": 33,
   "apps_parsed_ok": 33,
@@ -97,6 +97,7 @@
       "pkg_id": "PKG-03",
       "zip_file": "20261215-1648781180.zip",
       "domain_tag": "设备巡检类",
+      "app_name": "物流设备预防性维护",
       "form_count": 1,
       "field_count": 5,
       "edge_count": 0,
@@ -107,7 +108,7 @@
         "二区agv电池加水"
       ],
       "has_cycle": false,
-      "case_sha256": "90c40e9149fda7d31e3c071b7cd2233900660efb1897f714b1018e88b7d5b945",
+      "case_sha256": "397757d95138f81b23d7ea00c3d397f98510067cfe180c0694e34d03fa9dc7f8",
       "golden_assertion_sha256": "382512d7a762711649da62553ff80d270744598cb0b2c8f2fe61278490a870fb",
       "golden_diff_ref_sha256": "d4942780b61a853426510235e2379735ac3f7ee9d8c281f9ffe30c3c0457e24f"
     },
@@ -118,6 +119,7 @@
       "pkg_id": "PKG-10",
       "zip_file": "20261215-60839790.zip",
       "domain_tag": "CRM类",
+      "app_name": "CRM+生产管理-制造业",
       "form_count": 1,
       "field_count": 5,
       "edge_count": 0,
@@ -128,7 +130,7 @@
         "业绩播报群机器人"
       ],
       "has_cycle": false,
-      "case_sha256": "956224a59b91cdde00187f97573f99a6010e5cfc0bc58a4cb002e5be067f0b7f",
+      "case_sha256": "e1201676751047efa06417c328cb8fa1e2f25358f5a823995f7169cbd2b55310",
       "golden_assertion_sha256": "00bf0490e75e352b87a22e30b738ffcd3f5f0a37d3b027a0bac891394f893e32",
       "golden_diff_ref_sha256": "9f7e9372832c5e712654e3738785c8ab7b2fced5ce92b33bc3a903817ab04290"
     },
@@ -139,6 +141,7 @@
       "pkg_id": "PKG-27",
       "zip_file": "20261215421375301.zip",
       "domain_tag": "CRM类",
+      "app_name": "百获教育CRM",
       "form_count": 1,
       "field_count": 5,
       "edge_count": 0,
@@ -149,9 +152,9 @@
         "期出"
       ],
       "has_cycle": false,
-      "case_sha256": "208a8f10825fa7536afdae330bedffc28645d7b895710d56c082e0d168e76197",
-      "golden_assertion_sha256": "324b6f3923873850a32d032fbf605f3b0db7a187367988bf2a600c4fcaf40673",
-      "golden_diff_ref_sha256": "4fa67f25905c5e87521350d5d4c6e99cd91754c83a373125f6ef7bf6d55706e4"
+      "case_sha256": "d94e9e6de1edd537876826a5e9387fb478ef850cd103528b3d6db3576d1fdce3",
+      "golden_assertion_sha256": "0cbdd62a1126ccdf3d373f1e0c1453224e5ebd62b45bbd27ea6a491a2c0b06ec",
+      "golden_diff_ref_sha256": "20e2cc989284a2920efc25a555b8c493370959e75792e766a2afdf8fc543e1ad"
     },
     {
       "case_id": "BM-FORM-04",
@@ -160,6 +163,7 @@
       "pkg_id": "PKG-10",
       "zip_file": "20261215-60839790.zip",
       "domain_tag": "CRM类",
+      "app_name": "CRM+生产管理-制造业",
       "form_count": 1,
       "field_count": 7,
       "edge_count": 0,
@@ -170,9 +174,9 @@
         "拆分比例业绩"
       ],
       "has_cycle": false,
-      "case_sha256": "09b9222545152719706e3aea97abe53d48aa2fa3b6c8f9258bdb73bd8e1edb76",
-      "golden_assertion_sha256": "117b9e773783aca7f3b7dad38a84e36c8749548e0c3e34c77323e724815c2184",
-      "golden_diff_ref_sha256": "fe6bc70471de0f19f80ae1b4a176d16cdafc785548cf5cfcb3fd61e5c4be99f0"
+      "case_sha256": "05016e2b7af44c75c61d5602627303f0e6d7cb5a6a65da7047c0155c2ea03162",
+      "golden_assertion_sha256": "19485da1e20b24d3e9e763284b183d8233945d8f7db53b5d627ff4d7dae27267",
+      "golden_diff_ref_sha256": "392b7ee69ffbf3774ab52907bbab6db47be7d701d54996efefa3ec81024e39a0"
     },
     {
       "case_id": "BM-FORM-05",
@@ -181,6 +185,7 @@
       "pkg_id": "PKG-20",
       "zip_file": "202612151747100251.zip",
       "domain_tag": "项目管理类",
+      "app_name": "朱周设计--项目管理",
       "form_count": 2,
       "field_count": 11,
       "edge_count": 2,
@@ -193,7 +198,7 @@
         "十点后未打卡人数据"
       ],
       "has_cycle": true,
-      "case_sha256": "2c79452cf9e948ba1bc8bd68b0c55ce5aa8337977649adebaeb40cbf0a4a9117",
+      "case_sha256": "d6cdf9a0141f71274a39b4abc755d4ad0d36a1ce5b4aa6246ee3fca479ee32a9",
       "golden_assertion_sha256": "e23ec6613e631dbeb1c0e72435919b9c139f6c4188f3bd69618b11ced4321200",
       "golden_diff_ref_sha256": "89beaa61a5915afecb85d33f034b0d32a864ae955fe1ff03ff044ce837ac419e"
     },
@@ -204,6 +209,7 @@
       "pkg_id": "PKG-10",
       "zip_file": "20261215-60839790.zip",
       "domain_tag": "CRM类",
+      "app_name": "CRM+生产管理-制造业",
       "form_count": 2,
       "field_count": 13,
       "edge_count": 1,
@@ -216,7 +222,7 @@
         "课程人员明细"
       ],
       "has_cycle": false,
-      "case_sha256": "58527b4ca35f4192d52939825e45c91260fce7804809e654196dfd5c8152a3fc",
+      "case_sha256": "a423fa33c75e5fe5cde449b94ef9c77cf7350d353fb3e57c8bbde68ae0b79f0c",
       "golden_assertion_sha256": "c3ad8ef2a07571ec1e42e0259d93ec244c805594f3d861008cfd034ce36aebd1",
       "golden_diff_ref_sha256": "af746066d25cd6083e3466d8635befbb67f975ca566669d25645b70dc72787d8"
     },
@@ -227,6 +233,7 @@
       "pkg_id": "PKG-21",
       "zip_file": "202612151752599906.zip",
       "domain_tag": "CRM类",
+      "app_name": "CRM（制造版）",
       "form_count": 3,
       "field_count": 8,
       "edge_count": 3,
@@ -241,7 +248,7 @@
         "部门人员列表"
       ],
       "has_cycle": false,
-      "case_sha256": "26112e2a212e87a8ba093b38507a87277f79ead7c65552962633c147d4ee25c8",
+      "case_sha256": "af94d3ba75fa62bf3c75c8d331571b85412b2336d2362408780d31f9fc28c3a9",
       "golden_assertion_sha256": "2b83076ac50c462e9fa60e943346ce23224dad4a284875df1d0a6ee51f9a9929",
       "golden_diff_ref_sha256": "722a62d171f4a01e702d263485b2240753135c3b33fbc248215bfdb2d456b7ce"
     },
@@ -252,6 +259,7 @@
       "pkg_id": "PKG-20",
       "zip_file": "202612151747100251.zip",
       "domain_tag": "项目管理类",
+      "app_name": "朱周设计--项目管理",
       "form_count": 3,
       "field_count": 16,
       "edge_count": 4,
@@ -266,7 +274,7 @@
         "考勤加班数据"
       ],
       "has_cycle": true,
-      "case_sha256": "701bda5824a8ceac8b6b4543b5289a6613739b089d40a49b82ffbf8bfb7c507f",
+      "case_sha256": "f72b31e0cff6d7d0f10fac0a06d8b6e5d7eaefef2137e3eb04269c650b506e1a",
       "golden_assertion_sha256": "ed43d863ef6deecb07357820d1860b1b8bfd78d689e6db131d21fc7bcc9dbe14",
       "golden_diff_ref_sha256": "014e4a1398e207a987611b3b0131768613c23d1539825abf757f378a1255327a"
     }

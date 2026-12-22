@@ -38,7 +38,7 @@
 
 #### 字段 `key_1700213166473_405469` / 结余金额
 
-公式原文: `<REDACTED_PII>`
+公式原文: `tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213101847_780506+tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213151823_6771-tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213160456_88893`
 
 ## golden_assertion 摘要
 

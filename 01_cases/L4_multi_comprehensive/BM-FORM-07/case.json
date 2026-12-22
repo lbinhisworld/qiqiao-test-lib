@@ -6,6 +6,7 @@
     "pkg_id": "PKG-21",
     "zip_file": "202612151752599906.zip",
     "domain_tag": "CRM类",
+    "app_name": "CRM（制造版）",
     "form_ids": [
       "ddd27fbffb27fec5df769d58b252bb93",
       "a0546d79ebd12d427c2460dc629df295",

@@ -6,6 +6,7 @@
     "pkg_id": "PKG-03",
     "zip_file": "20261215-1648781180.zip",
     "domain_tag": "设备巡检类",
+    "app_name": "物流设备预防性维护",
     "form_ids": [
       "b974285ffa17469c878ef67048ca20d0"
     ],

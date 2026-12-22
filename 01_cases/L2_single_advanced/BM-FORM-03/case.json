@@ -6,6 +6,7 @@
     "pkg_id": "PKG-27",
     "zip_file": "20261215421375301.zip",
     "domain_tag": "CRM类",
+    "app_name": "百获教育CRM",
     "form_ids": [
       "d59e91f21ef44e6a8f3929e678dba20d"
     ],
@@ -78,7 +79,7 @@
           "type": "number",
           "type_label": "数字",
           "required": false,
-          "formula": "<REDACTED_PII>"
+          "formula": "tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213101847_780506+tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213151823_6771-tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213160456_88893"
         }
       ]
     }
@@ -138,7 +139,7 @@
             "type": "number",
             "required": false,
             "options": null,
-            "formula": "<REDACTED_PII>",
+            "formula": "tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213101847_780506+tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213151823_6771-tabled59e91f21ef44e6a8f3929e678dba20d.key_1700213160456_88893",
             "relation": null
           }
         ]

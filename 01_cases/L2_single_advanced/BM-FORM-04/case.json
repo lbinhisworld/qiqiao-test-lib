@@ -6,6 +6,7 @@
     "pkg_id": "PKG-10",
     "zip_file": "20261215-60839790.zip",
     "domain_tag": "CRM类",
+    "app_name": "CRM+生产管理-制造业",
     "form_ids": [
       "e2f1440d2d84463ebb9feeed7b57a048"
     ],
@@ -86,7 +87,7 @@
           "type": "number",
           "type_label": "数字",
           "required": false,
-          "formula": "<REDACTED_PII>"
+          "formula": "VALUE(tablee2f1440d2d84463ebb9feeed7b57a048.key_1633923163328_69205)"
         },
         {
           "field_id": "key_1633931794275_421581",
@@ -179,7 +180,7 @@
             "type": "number",
             "required": false,
             "options": null,
-            "formula": "<REDACTED_PII>",
+            "formula": "VALUE(tablee2f1440d2d84463ebb9feeed7b57a048.key_1633923163328_69205)",
             "relation": null
           },
           {

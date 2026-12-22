@@ -6,6 +6,7 @@
     "pkg_id": "PKG-10",
     "zip_file": "20261215-60839790.zip",
     "domain_tag": "CRM类",
+    "app_name": "CRM+生产管理-制造业",
     "form_ids": [
       "e8bd8692d9f04e768c612baa57069cc4",
       "fac117ecf99e472898d03606a99e5132"
