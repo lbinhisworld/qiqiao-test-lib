@@ -1,0 +1,535 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-01",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-03",
+    "zip_file": "20261215-1648781180.zip",
+    "domain_tag": "设备巡检类",
+    "form_ids": [
+      "b974285ffa17469c878ef67048ca20d0"
+    ],
+    "form_names": [
+      "二区agv电池加水"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "b974285ffa17469c878ef67048ca20d0"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "b974285ffa17469c878ef67048ca20d0",
+      "form_name": "二区agv电池加水",
+      "form_type": "PRIVATE",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1646095113543_296415",
+          "field_name": "车身编号",
+          "title": "车身编号",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": true,
+          "options": [
+            {
+              "label": "4#AGV",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "6#AGV",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "12#AGV",
+              "value": "3",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "13#AGV",
+              "value": "4",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "14#AGV",
+              "value": "5",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "16#AGV",
+              "value": "6",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "1#AGV",
+              "value": "7",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "2#AGV",
+              "value": "8",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "3#AGV",
+              "value": "9",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "5#AGV",
+              "value": "10",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "7#AGV",
+              "value": "11",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "8#AGV",
+              "value": "12",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "11#AGV",
+              "value": "13",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "15#AGV",
+              "value": "14",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        },
+        {
+          "field_id": "key_1654067551738_4408",
+          "field_name": "铅酸蓄电池编号1",
+          "title": "铅酸蓄电池编号1",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": true,
+          "options": [
+            {
+              "label": "2109",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "1906",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "2010",
+              "value": "3",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "220113",
+              "value": "4",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "210728-1",
+              "value": "5",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "210713",
+              "value": "6",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "2009",
+              "value": "7",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "210728-2",
+              "value": "8",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "1603",
+              "value": "9",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "200714",
+              "value": "10",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "200526",
+              "value": "11",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "211213",
+              "value": "12",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "1906-1",
+              "value": "13",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "210713-1",
+              "value": "14",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "2202",
+              "value": "15",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        },
+        {
+          "field_id": "key_1637116301958_209168",
+          "field_name": "加水人员",
+          "title": "加水人员",
+          "type": "multiUserSelect",
+          "type_label": "多选人员",
+          "required": true
+        },
+        {
+          "field_id": "key_1637115501466_192109",
+          "field_name": "加水日期",
+          "title": "加水日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": true
+        },
+        {
+          "field_id": "key_1637116426580_475929",
+          "field_name": "加水确认",
+          "title": "加水确认",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": true,
+          "options": [
+            {
+              "label": "是",
+              "value": "1",
+              "isDefault": true,
+              "redacted": false
+            },
+            {
+              "label": "否",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "radio"
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "b974285ffa17469c878ef67048ca20d0",
+        "form_name": "二区agv电池加水",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1646095113543_296415",
+            "field_name": "车身编号",
+            "title": "车身编号",
+            "type": "singleSelect",
+            "required": true,
+            "options": [
+              {
+                "label": "4#AGV",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "6#AGV",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "12#AGV",
+                "value": "3",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "13#AGV",
+                "value": "4",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "14#AGV",
+                "value": "5",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "16#AGV",
+                "value": "6",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "1#AGV",
+                "value": "7",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "2#AGV",
+                "value": "8",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "3#AGV",
+                "value": "9",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "5#AGV",
+                "value": "10",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "7#AGV",
+                "value": "11",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "8#AGV",
+                "value": "12",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "11#AGV",
+                "value": "13",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "15#AGV",
+                "value": "14",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1654067551738_4408",
+            "field_name": "铅酸蓄电池编号1",
+            "title": "铅酸蓄电池编号1",
+            "type": "singleSelect",
+            "required": true,
+            "options": [
+              {
+                "label": "2109",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "1906",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "2010",
+                "value": "3",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "220113",
+                "value": "4",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "210728-1",
+                "value": "5",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "210713",
+                "value": "6",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "2009",
+                "value": "7",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "210728-2",
+                "value": "8",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "1603",
+                "value": "9",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "200714",
+                "value": "10",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "200526",
+                "value": "11",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "211213",
+                "value": "12",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "1906-1",
+                "value": "13",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "210713-1",
+                "value": "14",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "2202",
+                "value": "15",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1637116301958_209168",
+            "field_name": "加水人员",
+            "title": "加水人员",
+            "type": "multiUserSelect",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1637115501466_192109",
+            "field_name": "加水日期",
+            "title": "加水日期",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1637116426580_475929",
+            "field_name": "加水确认",
+            "title": "加水确认",
+            "type": "singleSelect",
+            "required": true,
+            "options": [
+              {
+                "label": "是",
+                "value": "1",
+                "isDefault": true,
+                "redacted": false
+              },
+              {
+                "label": "否",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "b974285ffa17469c878ef67048ca20d0"
+    ]
+  }
+}

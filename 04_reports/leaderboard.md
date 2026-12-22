@@ -1,0 +1,21 @@
+# Leaderboard（模板）
+
+三方对比：军团（知识库 + 肌肉） vs 纯 Computer Use vs 七巧原生 Creator。
+
+> 本表为空模板。数值须来自 `03_runs/` 中真实回填的 `run_result.v1`；在公式未由用户给定前，不要填写虚构总分。
+
+| Case | 梯度 | 军团 duration_s | 军团 structure_accuracy | 军团 HITL | 军团 PCI | CU duration_s | CU structure_accuracy | CU HITL | CU PCI | Creator duration_s | Creator structure_accuracy | Creator HITL | Creator PCI |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BM-FORM-01 | L1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-02 | L1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-03 | L2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-04 | L2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-05 | L3 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-06 | L3 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-07 | L4 |  |  |  |  |  |  |  |  |  |  |  |  |
+| BM-FORM-08 | L4 |  |  |  |  |  |  |  |  |  |  |  |  |
+
+## 备注
+
+- PCI / HITL / 官方加权总分公式：`undefined_by_user`（见 `run_result.v1.schema.json`）。
+- 结构准确率分项可由 `02_tools/evaluate_zip_diff.py` 产出。

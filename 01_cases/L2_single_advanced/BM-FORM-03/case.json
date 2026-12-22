@@ -1,0 +1,152 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-03",
+  "tier": "L2_single_advanced",
+  "source": {
+    "pkg_id": "PKG-27",
+    "zip_file": "20261215421375301.zip",
+    "domain_tag": "CRM类",
+    "form_ids": [
+      "d59e91f21ef44e6a8f3929e678dba20d"
+    ],
+    "form_names": [
+      "期出"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": true,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": true
+  },
+  "build_order": [
+    "d59e91f21ef44e6a8f3929e678dba20d"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "d59e91f21ef44e6a8f3929e678dba20d",
+      "form_name": "期出",
+      "form_type": "PUBLIC",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1700214955363_293311",
+          "field_name": "年份",
+          "title": "年份",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1700213101847_780506",
+          "field_name": "期初金额",
+          "title": "期初金额",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1700214018799_120665",
+          "field_name": "收入金额",
+          "title": "收入金额",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1700214017141_398057",
+          "field_name": "支出金额",
+          "title": "支出金额",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1700213166473_405469",
+          "field_name": "结余金额",
+          "title": "结余金额",
+          "type": "number",
+          "type_label": "数字",
+          "required": false,
+          "formula": "<REDACTED_PII>"
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "d59e91f21ef44e6a8f3929e678dba20d",
+        "form_name": "期出",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1700214955363_293311",
+            "field_name": "年份",
+            "title": "年份",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1700213101847_780506",
+            "field_name": "期初金额",
+            "title": "期初金额",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1700214018799_120665",
+            "field_name": "收入金额",
+            "title": "收入金额",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1700214017141_398057",
+            "field_name": "支出金额",
+            "title": "支出金额",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1700213166473_405469",
+            "field_name": "结余金额",
+            "title": "结余金额",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": "<REDACTED_PII>",
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "d59e91f21ef44e6a8f3929e678dba20d"
+    ]
+  }
+}

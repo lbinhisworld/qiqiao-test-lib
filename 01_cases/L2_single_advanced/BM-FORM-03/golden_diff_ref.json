@@ -1,0 +1,79 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-03",
+  "build_order": [
+    "d59e91f21ef44e6a8f3929e678dba20d"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "d59e91f21ef44e6a8f3929e678dba20d",
+      "form_name": "期出",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1700214955363_293311",
+          "field_name": "年份",
+          "title": "年份",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1700213101847_780506",
+          "field_name": "期初金额",
+          "title": "期初金额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1700214018799_120665",
+          "field_name": "收入金额",
+          "title": "收入金额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1700214017141_398057",
+          "field_name": "支出金额",
+          "title": "支出金额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1700213166473_405469",
+          "field_name": "结余金额",
+          "title": "结余金额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "<REDACTED_PII>",
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

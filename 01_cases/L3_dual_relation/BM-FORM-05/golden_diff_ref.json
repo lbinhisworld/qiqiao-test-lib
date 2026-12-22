@@ -1,0 +1,176 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-05",
+  "build_order": [
+    "cc5455d19e634a908ddd8fb5f01cec83",
+    "d6cf08f0dfff4b309100dfb4c37d6a43"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+      "form_name": "十点后未打卡主表",
+      "field_count": 3,
+      "fields": [
+        {
+          "field_id": "key_1646894742363_630383",
+          "field_name": "编号",
+          "title": "编号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646894749073_78083",
+          "field_name": "日期",
+          "title": "日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646895972083_79510",
+          "field_name": "加班未打卡明细",
+          "title": "22点后未打卡明细",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "d6cf08f0dfff4b309100dfb4c37d6a43"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+      "form_name": "十点后未打卡人数据",
+      "field_count": 8,
+      "fields": [
+        {
+          "field_id": "key_1646894285239_142436",
+          "field_name": "编号",
+          "title": "编号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646894285239_49284",
+          "field_name": "考勤主表",
+          "title": "未打卡主表",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "cc5455d19e634a908ddd8fb5f01cec83"
+          ]
+        },
+        {
+          "field_id": "key_1646894285239_65614",
+          "field_name": "用户id",
+          "title": "用户id",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646894285239_38002",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646894285239_183504",
+          "field_name": "日期",
+          "title": "日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646894285239_394622",
+          "field_name": "打卡时间",
+          "title": "打卡时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646894285239_1080",
+          "field_name": "考勤状态",
+          "title": "考勤状态",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1646900788700_446034",
+          "field_name": "打卡类型",
+          "title": "打卡类型",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+      "to_form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+      "edge_type": "subform",
+      "via_field_id": "key_1646895972083_79510"
+    },
+    {
+      "from_form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+      "to_form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1646894285239_49284"
+    }
+  ]
+}

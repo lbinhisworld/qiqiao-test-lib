@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lbinhisworld/qiqiao-test-lib/00_schema/run_result.v1.schema.json",
+  "title": "qiqiao-test-lib run_result.v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "party",
+    "case_id",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "run_result.v1"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "party": {
+      "type": "string",
+      "enum": [
+        "legion_kg_muscle",
+        "computer_use",
+        "qiqiao_creator"
+      ],
+      "description": "三方：军团（知识库+肌肉） / 纯 Computer Use / 七巧原生 Creator"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "export_zip_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "duration_seconds",
+        "structure_accuracy",
+        "hitl",
+        "pci"
+      ],
+      "properties": {
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "搭建耗时（秒）。计时起止点由跑分方自行记录；官方统一口径尚未由用户给出。"
+        },
+        "structure_accuracy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "结构准确率。evaluate_zip_diff.py 默认分项：(field_hits+type_hits+required_hits)/(3*field_total)。官方加权总分公式尚未由用户给出。"
+        },
+        "structure_accuracy_breakdown": {
+          "type": "object",
+          "description": "分项命中，便于回填与复算"
+        },
+        "hitl": {
+          "type": "object",
+          "description": "Human-In-The-Loop 相关回填。计数口径尚未由用户给出官方公式。",
+          "properties": {
+            "intervention_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "intervention_notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pci": {
+          "type": "object",
+          "description": "PCI 占位回填结构。含义与计算公式尚未由用户给出；先保留可回填字段，禁止假装已有官方公式。",
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "components": {
+              "type": "object"
+            },
+            "formula_status": {
+              "type": "string",
+              "const": "undefined_by_user",
+              "description": "标明 PCI 官方公式未定义"
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

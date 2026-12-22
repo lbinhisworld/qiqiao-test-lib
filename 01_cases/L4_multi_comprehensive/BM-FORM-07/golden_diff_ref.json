@@ -1,0 +1,156 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-07",
+  "build_order": [
+    "ddd27fbffb27fec5df769d58b252bb93",
+    "a0546d79ebd12d427c2460dc629df295",
+    "ac56844be03b360dc36214059110397d"
+  ],
+  "form_count": 3,
+  "forms": [
+    {
+      "form_id": "ddd27fbffb27fec5df769d58b252bb93",
+      "form_name": "部门表",
+      "field_count": 2,
+      "fields": [
+        {
+          "field_id": "key_1653907385441_425720",
+          "field_name": "部门",
+          "title": "部门ID",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653907387686_10972",
+          "field_name": "部门名称",
+          "title": "部门名称",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "a0546d79ebd12d427c2460dc629df295",
+      "form_name": "人员列表",
+      "field_count": 4,
+      "fields": [
+        {
+          "field_id": "key_1653907691350_90601",
+          "field_name": "员工姓名",
+          "title": "员工姓名",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653903559963_808718",
+          "field_name": "人员编号",
+          "title": "人员编号",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653907759540_2552",
+          "field_name": "手机号码",
+          "title": "手机号码",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1654045767930_100104",
+          "field_name": "所属部门编号",
+          "title": "所属部门编号",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "ddd27fbffb27fec5df769d58b252bb93"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "ac56844be03b360dc36214059110397d",
+      "form_name": "部门人员列表",
+      "field_count": 2,
+      "fields": [
+        {
+          "field_id": "key_1653907871261_185657",
+          "field_name": "员工",
+          "title": "员工",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a0546d79ebd12d427c2460dc629df295"
+          ]
+        },
+        {
+          "field_id": "key_1653907985252_57120",
+          "field_name": "部门",
+          "title": "部门",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "ddd27fbffb27fec5df769d58b252bb93"
+          ]
+        }
+      ]
+    }
+  ],
+  "edge_count": 3,
+  "edges": [
+    {
+      "from_form_id": "ac56844be03b360dc36214059110397d",
+      "to_form_id": "a0546d79ebd12d427c2460dc629df295",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1653907871261_185657"
+    },
+    {
+      "from_form_id": "ac56844be03b360dc36214059110397d",
+      "to_form_id": "ddd27fbffb27fec5df769d58b252bb93",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1653907985252_57120"
+    },
+    {
+      "from_form_id": "a0546d79ebd12d427c2460dc629df295",
+      "to_form_id": "ddd27fbffb27fec5df769d58b252bb93",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1654045767930_100104"
+    }
+  ]
+}

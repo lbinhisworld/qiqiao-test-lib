@@ -1,0 +1,417 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-06",
+  "tier": "L3_dual_relation",
+  "source": {
+    "pkg_id": "PKG-10",
+    "zip_file": "20261215-60839790.zip",
+    "domain_tag": "CRM类",
+    "form_ids": [
+      "e8bd8692d9f04e768c612baa57069cc4",
+      "fac117ecf99e472898d03606a99e5132"
+    ],
+    "form_names": [
+      "课程信息",
+      "课程人员明细"
+    ]
+  },
+  "metrics": {
+    "form_count": 2,
+    "field_count": 13,
+    "edge_count": 1,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": true,
+    "relation_edge_types": [
+      "foreignSelection"
+    ],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "e8bd8692d9f04e768c612baa57069cc4",
+    "fac117ecf99e472898d03606a99e5132"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [
+    {
+      "from_form_id": "fac117ecf99e472898d03606a99e5132",
+      "to_form_id": "e8bd8692d9f04e768c612baa57069cc4",
+      "via_field_id": "key_1661480713533_352882",
+      "via_field_title": "课程名称",
+      "edge_type": "foreignSelection"
+    }
+  ],
+  "forms_spec": [
+    {
+      "form_id": "e8bd8692d9f04e768c612baa57069cc4",
+      "form_name": "课程信息",
+      "form_type": "PRIVATE",
+      "field_count": 10,
+      "fields": [
+        {
+          "field_id": "key_1661480479911_2875",
+          "field_name": "课程id",
+          "title": "课程id",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480481689_601338",
+          "field_name": "课程名称",
+          "title": "课程名称",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480517749_247973",
+          "field_name": "课程来源",
+          "title": "课程来源",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": false,
+          "options": [
+            {
+              "label": "自建",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "购买",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        },
+        {
+          "field_id": "key_1661480519193_218683",
+          "field_name": "授课方式",
+          "title": "授课方式",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": false,
+          "options": [
+            {
+              "label": "必学课",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "选学",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "专题课",
+              "value": "3",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        },
+        {
+          "field_id": "key_1661480583011_52131",
+          "field_name": "讲师名称",
+          "title": "讲师名称",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480593270_240124",
+          "field_name": "课件数量",
+          "title": "课件数量",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480608976_149036",
+          "field_name": "开课日期",
+          "title": "开课日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480622057_371994",
+          "field_name": "学习人数",
+          "title": "学习人数",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480632214_584536",
+          "field_name": "完课人数",
+          "title": "完课人数",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480650693_439951",
+          "field_name": "课程考试平均成绩",
+          "title": "课程考试平均成绩",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        }
+      ]
+    },
+    {
+      "form_id": "fac117ecf99e472898d03606a99e5132",
+      "form_name": "课程人员明细",
+      "form_type": "PRIVATE",
+      "field_count": 3,
+      "fields": [
+        {
+          "field_id": "key_1661480713533_352882",
+          "field_name": "课程名称",
+          "title": "课程名称",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": false,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "e8bd8692d9f04e768c612baa57069cc4"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1661480481689_601338",
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1661480728745_23516",
+          "field_name": "员工",
+          "title": "员工",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1661480746298_36726",
+          "field_name": "部门",
+          "title": "部门",
+          "type": "singleDepartmentSelect",
+          "type_label": "单选部门",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 2,
+    "forms": [
+      {
+        "form_id": "e8bd8692d9f04e768c612baa57069cc4",
+        "form_name": "课程信息",
+        "field_count": 10,
+        "fields": [
+          {
+            "field_id": "key_1661480479911_2875",
+            "field_name": "课程id",
+            "title": "课程id",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480481689_601338",
+            "field_name": "课程名称",
+            "title": "课程名称",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480517749_247973",
+            "field_name": "课程来源",
+            "title": "课程来源",
+            "type": "singleSelect",
+            "required": false,
+            "options": [
+              {
+                "label": "自建",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "购买",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480519193_218683",
+            "field_name": "授课方式",
+            "title": "授课方式",
+            "type": "singleSelect",
+            "required": false,
+            "options": [
+              {
+                "label": "必学课",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "选学",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "专题课",
+                "value": "3",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480583011_52131",
+            "field_name": "讲师名称",
+            "title": "讲师名称",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480593270_240124",
+            "field_name": "课件数量",
+            "title": "课件数量",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480608976_149036",
+            "field_name": "开课日期",
+            "title": "开课日期",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480622057_371994",
+            "field_name": "学习人数",
+            "title": "学习人数",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480632214_584536",
+            "field_name": "完课人数",
+            "title": "完课人数",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480650693_439951",
+            "field_name": "课程考试平均成绩",
+            "title": "课程考试平均成绩",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      },
+      {
+        "form_id": "fac117ecf99e472898d03606a99e5132",
+        "form_name": "课程人员明细",
+        "field_count": 3,
+        "fields": [
+          {
+            "field_id": "key_1661480713533_352882",
+            "field_name": "课程名称",
+            "title": "课程名称",
+            "type": "foreignSelection",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "e8bd8692d9f04e768c612baa57069cc4"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1661480728745_23516",
+            "field_name": "员工",
+            "title": "员工",
+            "type": "singleUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1661480746298_36726",
+            "field_name": "部门",
+            "title": "部门",
+            "type": "singleDepartmentSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from_form_id": "fac117ecf99e472898d03606a99e5132",
+        "to_form_id": "e8bd8692d9f04e768c612baa57069cc4",
+        "via_field_id": "key_1661480713533_352882",
+        "via_field_title": "课程名称",
+        "edge_type": "foreignSelection"
+      }
+    ],
+    "build_order": [
+      "e8bd8692d9f04e768c612baa57069cc4",
+      "fac117ecf99e472898d03606a99e5132"
+    ]
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "schema_version": "benchmark_index.v1",
+  "generated_at": "2026-12-22T15:10:29+08:00",
+  "archive_dir": "/workspace/app-archive-33-readonly",
+  "zip_count": 33,
+  "apps_parsed_ok": 33,
+  "forms_valid_total": 1805,
+  "forms_skipped_total": 14,
+  "tier_candidate_counts": {
+    "L1_single_basic": 134,
+    "L2_single_advanced": 30,
+    "L3_dual_relation": 25,
+    "L4_multi_comprehensive": 45
+  },
+  "selection_log": {
+    "L1_single_basic": {
+      "candidate_count_raw": 134,
+      "candidate_count_filtered": 66,
+      "picked": 2,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+    },
+    "L2_single_advanced": {
+      "candidate_count_raw": 30,
+      "candidate_count_filtered": 28,
+      "picked": 2,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+    },
+    "L3_dual_relation": {
+      "candidate_count_raw": 25,
+      "candidate_count_filtered": 25,
+      "picked": 2,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+    },
+    "L4_multi_comprehensive": {
+      "candidate_count_raw": 45,
+      "candidate_count_filtered": 45,
+      "picked": 2,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+    }
+  },
+  "tier_rules": {
+    "note": "以下阈值为本次构建采用的可复现规则，不是用户另行给定的数字。",
+    "L1_single_basic": "1 表；无跨表边；字段类型均不在 ADVANCED_TYPES；无公式；无真实 usage_condition",
+    "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
+    "L3_dual_relation": "连通分量恰好 2 表",
+    "L4_multi_comprehensive": "连通分量 >= 3 表",
+    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+    "skip_form_regex": "(测试|test|临时|demo|空白|空表|探针|临时表|sandbox|sample)",
+    "relation_edge_types": [
+      "childFormAssociation",
+      "foreignSelection",
+      "multiFormAssociation",
+      "relatedQuery",
+      "subform"
+    ]
+  },
+  "pkg_map": {
+    "PKG-01": "20261215-120583700.zip",
+    "PKG-02": "20261215-1404780796.zip",
+    "PKG-03": "20261215-1648781180.zip",
+    "PKG-04": "20261215-1688723837.zip",
+    "PKG-05": "20261215-1892767427.zip",
+    "PKG-06": "20261215-2013361514.zip",
+    "PKG-07": "20261215-2123581475.zip",
+    "PKG-08": "20261215-267851634.zip",
+    "PKG-09": "20261215-410322041.zip",
+    "PKG-10": "20261215-60839790.zip",
+    "PKG-11": "20261215-756683911.zip",
+    "PKG-12": "20261215-894480448.zip",
+    "PKG-13": "202612151036457016.zip",
+    "PKG-14": "202612151234025117.zip",
+    "PKG-15": "202612151285799291.zip",
+    "PKG-16": "20261215129426714.zip",
+    "PKG-17": "202612151378861318.zip",
+    "PKG-18": "202612151487669296.zip",
+    "PKG-19": "202612151522028985.zip",
+    "PKG-20": "202612151747100251.zip",
+    "PKG-21": "202612151752599906.zip",
+    "PKG-22": "20261215201266216.zip",
+    "PKG-23": "202612152057871056.zip",
+    "PKG-24": "202612152074686727.zip",
+    "PKG-25": "20261215307106176.zip",
+    "PKG-26": "20261215396549489.zip",
+    "PKG-27": "20261215421375301.zip",
+    "PKG-28": "20261215466765081.zip",
+    "PKG-29": "20261215469823347.zip",
+    "PKG-30": "20261215485876549.zip",
+    "PKG-31": "20261215670918138.zip",
+    "PKG-32": "20261215798934863.zip",
+    "PKG-33": "20261215836087557.zip"
+  },
+  "cases": [
+    {
+      "case_id": "BM-FORM-01",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-01",
+      "pkg_id": "PKG-03",
+      "zip_file": "20261215-1648781180.zip",
+      "domain_tag": "设备巡检类",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "b974285ffa17469c878ef67048ca20d0"
+      ],
+      "form_names": [
+        "二区agv电池加水"
+      ],
+      "has_cycle": false,
+      "case_sha256": "90c40e9149fda7d31e3c071b7cd2233900660efb1897f714b1018e88b7d5b945",
+      "golden_assertion_sha256": "382512d7a762711649da62553ff80d270744598cb0b2c8f2fe61278490a870fb",
+      "golden_diff_ref_sha256": "d4942780b61a853426510235e2379735ac3f7ee9d8c281f9ffe30c3c0457e24f"
+    },
+    {
+      "case_id": "BM-FORM-02",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-02",
+      "pkg_id": "PKG-10",
+      "zip_file": "20261215-60839790.zip",
+      "domain_tag": "CRM类",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "a489b86cb72f428ba7e784c1c478b15f"
+      ],
+      "form_names": [
+        "业绩播报群机器人"
+      ],
+      "has_cycle": false,
+      "case_sha256": "956224a59b91cdde00187f97573f99a6010e5cfc0bc58a4cb002e5be067f0b7f",
+      "golden_assertion_sha256": "00bf0490e75e352b87a22e30b738ffcd3f5f0a37d3b027a0bac891394f893e32",
+      "golden_diff_ref_sha256": "9f7e9372832c5e712654e3738785c8ab7b2fced5ce92b33bc3a903817ab04290"
+    },
+    {
+      "case_id": "BM-FORM-03",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-03",
+      "pkg_id": "PKG-27",
+      "zip_file": "20261215421375301.zip",
+      "domain_tag": "CRM类",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "d59e91f21ef44e6a8f3929e678dba20d"
+      ],
+      "form_names": [
+        "期出"
+      ],
+      "has_cycle": false,
+      "case_sha256": "208a8f10825fa7536afdae330bedffc28645d7b895710d56c082e0d168e76197",
+      "golden_assertion_sha256": "324b6f3923873850a32d032fbf605f3b0db7a187367988bf2a600c4fcaf40673",
+      "golden_diff_ref_sha256": "4fa67f25905c5e87521350d5d4c6e99cd91754c83a373125f6ef7bf6d55706e4"
+    },
+    {
+      "case_id": "BM-FORM-04",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-04",
+      "pkg_id": "PKG-10",
+      "zip_file": "20261215-60839790.zip",
+      "domain_tag": "CRM类",
+      "form_count": 1,
+      "field_count": 7,
+      "edge_count": 0,
+      "build_order": [
+        "e2f1440d2d84463ebb9feeed7b57a048"
+      ],
+      "form_names": [
+        "拆分比例业绩"
+      ],
+      "has_cycle": false,
+      "case_sha256": "09b9222545152719706e3aea97abe53d48aa2fa3b6c8f9258bdb73bd8e1edb76",
+      "golden_assertion_sha256": "117b9e773783aca7f3b7dad38a84e36c8749548e0c3e34c77323e724815c2184",
+      "golden_diff_ref_sha256": "fe6bc70471de0f19f80ae1b4a176d16cdafc785548cf5cfcb3fd61e5c4be99f0"
+    },
+    {
+      "case_id": "BM-FORM-05",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-05",
+      "pkg_id": "PKG-20",
+      "zip_file": "202612151747100251.zip",
+      "domain_tag": "项目管理类",
+      "form_count": 2,
+      "field_count": 11,
+      "edge_count": 2,
+      "build_order": [
+        "cc5455d19e634a908ddd8fb5f01cec83",
+        "d6cf08f0dfff4b309100dfb4c37d6a43"
+      ],
+      "form_names": [
+        "十点后未打卡主表",
+        "十点后未打卡人数据"
+      ],
+      "has_cycle": true,
+      "case_sha256": "2c79452cf9e948ba1bc8bd68b0c55ce5aa8337977649adebaeb40cbf0a4a9117",
+      "golden_assertion_sha256": "e23ec6613e631dbeb1c0e72435919b9c139f6c4188f3bd69618b11ced4321200",
+      "golden_diff_ref_sha256": "89beaa61a5915afecb85d33f034b0d32a864ae955fe1ff03ff044ce837ac419e"
+    },
+    {
+      "case_id": "BM-FORM-06",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-06",
+      "pkg_id": "PKG-10",
+      "zip_file": "20261215-60839790.zip",
+      "domain_tag": "CRM类",
+      "form_count": 2,
+      "field_count": 13,
+      "edge_count": 1,
+      "build_order": [
+        "e8bd8692d9f04e768c612baa57069cc4",
+        "fac117ecf99e472898d03606a99e5132"
+      ],
+      "form_names": [
+        "课程信息",
+        "课程人员明细"
+      ],
+      "has_cycle": false,
+      "case_sha256": "58527b4ca35f4192d52939825e45c91260fce7804809e654196dfd5c8152a3fc",
+      "golden_assertion_sha256": "c3ad8ef2a07571ec1e42e0259d93ec244c805594f3d861008cfd034ce36aebd1",
+      "golden_diff_ref_sha256": "af746066d25cd6083e3466d8635befbb67f975ca566669d25645b70dc72787d8"
+    },
+    {
+      "case_id": "BM-FORM-07",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-07",
+      "pkg_id": "PKG-21",
+      "zip_file": "202612151752599906.zip",
+      "domain_tag": "CRM类",
+      "form_count": 3,
+      "field_count": 8,
+      "edge_count": 3,
+      "build_order": [
+        "ddd27fbffb27fec5df769d58b252bb93",
+        "a0546d79ebd12d427c2460dc629df295",
+        "ac56844be03b360dc36214059110397d"
+      ],
+      "form_names": [
+        "部门表",
+        "人员列表",
+        "部门人员列表"
+      ],
+      "has_cycle": false,
+      "case_sha256": "26112e2a212e87a8ba093b38507a87277f79ead7c65552962633c147d4ee25c8",
+      "golden_assertion_sha256": "2b83076ac50c462e9fa60e943346ce23224dad4a284875df1d0a6ee51f9a9929",
+      "golden_diff_ref_sha256": "722a62d171f4a01e702d263485b2240753135c3b33fbc248215bfdb2d456b7ce"
+    },
+    {
+      "case_id": "BM-FORM-08",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-08",
+      "pkg_id": "PKG-20",
+      "zip_file": "202612151747100251.zip",
+      "domain_tag": "项目管理类",
+      "form_count": 3,
+      "field_count": 16,
+      "edge_count": 4,
+      "build_order": [
+        "a34608779c8a4dceade140bd1c354c60",
+        "b60681eb767444b689b719c621bc5210",
+        "b68972196bc8448dbd6ccdbe0f0ab1f3"
+      ],
+      "form_names": [
+        "考勤数据主表",
+        "考勤数据",
+        "考勤加班数据"
+      ],
+      "has_cycle": true,
+      "case_sha256": "701bda5824a8ceac8b6b4543b5289a6613739b089d40a49b82ffbf8bfb7c507f",
+      "golden_assertion_sha256": "ed43d863ef6deecb07357820d1860b1b8bfd78d689e6db131d21fc7bcc9dbe14",
+      "golden_diff_ref_sha256": "014e4a1398e207a987611b3b0131768613c23d1539825abf757f378a1255327a"
+    }
+  ],
+  "parse_results": [
+    {
+      "pkg_id": "PKG-01",
+      "zip_file": "20261215-120583700.zip",
+      "status": "ok",
+      "domain_tag": "设备巡检类",
+      "form_count": 26,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-02",
+      "zip_file": "20261215-1404780796.zip",
+      "status": "ok",
+      "domain_tag": "其他",
+      "form_count": 128,
+      "skipped_count": 1,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-03",
+      "zip_file": "20261215-1648781180.zip",
+      "status": "ok",
+      "domain_tag": "设备巡检类",
+      "form_count": 15,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-04",
+      "zip_file": "20261215-1688723837.zip",
+      "status": "ok",
+      "domain_tag": "其他",
+      "form_count": 22,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-05",
+      "zip_file": "20261215-1892767427.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 41,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-06",
+      "zip_file": "20261215-2013361514.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 26,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-07",
+      "zip_file": "20261215-2123581475.zip",
+      "status": "ok",
+      "domain_tag": "其他",
+      "form_count": 18,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-08",
+      "zip_file": "20261215-267851634.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 15,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-09",
+      "zip_file": "20261215-410322041.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 15,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-10",
+      "zip_file": "20261215-60839790.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 184,
+      "skipped_count": 1,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-11",
+      "zip_file": "20261215-756683911.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 112,
+      "skipped_count": 1,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-12",
+      "zip_file": "20261215-894480448.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 27,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-13",
+      "zip_file": "202612151036457016.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 202,
+      "skipped_count": 1,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-14",
+      "zip_file": "202612151234025117.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 13,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-15",
+      "zip_file": "202612151285799291.zip",
+      "status": "ok",
+      "domain_tag": "设备巡检类",
+      "form_count": 32,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-16",
+      "zip_file": "20261215129426714.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 39,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-17",
+      "zip_file": "202612151378861318.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 34,
+      "skipped_count": 3,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-18",
+      "zip_file": "202612151487669296.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 136,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-19",
+      "zip_file": "202612151522028985.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 50,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-20",
+      "zip_file": "202612151747100251.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 66,
+      "skipped_count": 1,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-21",
+      "zip_file": "202612151752599906.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 56,
+      "skipped_count": 4,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-22",
+      "zip_file": "20261215201266216.zip",
+      "status": "ok",
+      "domain_tag": "其他",
+      "form_count": 6,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-23",
+      "zip_file": "202612152057871056.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 45,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-24",
+      "zip_file": "202612152074686727.zip",
+      "status": "ok",
+      "domain_tag": "设备巡检类",
+      "form_count": 19,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-25",
+      "zip_file": "20261215307106176.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 30,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-26",
+      "zip_file": "20261215396549489.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 96,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-27",
+      "zip_file": "20261215421375301.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 26,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-28",
+      "zip_file": "20261215466765081.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 33,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-29",
+      "zip_file": "20261215469823347.zip",
+      "status": "ok",
+      "domain_tag": "设备巡检类",
+      "form_count": 24,
+      "skipped_count": 2,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-30",
+      "zip_file": "20261215485876549.zip",
+      "status": "ok",
+      "domain_tag": "其他",
+      "form_count": 38,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-31",
+      "zip_file": "20261215670918138.zip",
+      "status": "ok",
+      "domain_tag": "CRM类",
+      "form_count": 154,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-32",
+      "zip_file": "20261215798934863.zip",
+      "status": "ok",
+      "domain_tag": "设备巡检类",
+      "form_count": 3,
+      "skipped_count": 0,
+      "error": null
+    },
+    {
+      "pkg_id": "PKG-33",
+      "zip_file": "20261215836087557.zip",
+      "status": "ok",
+      "domain_tag": "项目管理类",
+      "form_count": 74,
+      "skipped_count": 0,
+      "error": null
+    }
+  ]
+}

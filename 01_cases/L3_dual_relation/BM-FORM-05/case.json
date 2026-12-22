@@ -1,0 +1,409 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-05",
+  "tier": "L3_dual_relation",
+  "source": {
+    "pkg_id": "PKG-20",
+    "zip_file": "202612151747100251.zip",
+    "domain_tag": "项目管理类",
+    "form_ids": [
+      "cc5455d19e634a908ddd8fb5f01cec83",
+      "d6cf08f0dfff4b309100dfb4c37d6a43"
+    ],
+    "form_names": [
+      "十点后未打卡主表",
+      "十点后未打卡人数据"
+    ]
+  },
+  "metrics": {
+    "form_count": 2,
+    "field_count": 11,
+    "edge_count": 2,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": true,
+    "relation_edge_types": [
+      "foreignSelection",
+      "subform"
+    ],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "cc5455d19e634a908ddd8fb5f01cec83",
+    "d6cf08f0dfff4b309100dfb4c37d6a43"
+  ],
+  "build_order_meta": {
+    "has_cycle": true,
+    "cycles": [
+      [
+        "cc5455d19e634a908ddd8fb5f01cec83",
+        "d6cf08f0dfff4b309100dfb4c37d6a43",
+        "cc5455d19e634a908ddd8fb5f01cec83"
+      ]
+    ],
+    "cycle_rule": "检测到环：先输出无环前缀（Kahn），剩余环内节点按 form_id 字典序追加；执行方需允许环内表先建空壳再回填关联。"
+  },
+  "edges": [
+    {
+      "from_form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+      "to_form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+      "via_field_id": "key_1646895972083_79510",
+      "via_field_title": "22点后未打卡明细",
+      "edge_type": "subform"
+    },
+    {
+      "from_form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+      "to_form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+      "via_field_id": "key_1646894285239_49284",
+      "via_field_title": "未打卡主表",
+      "edge_type": "foreignSelection"
+    }
+  ],
+  "forms_spec": [
+    {
+      "form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+      "form_name": "十点后未打卡主表",
+      "form_type": "PRIVATE",
+      "field_count": 3,
+      "fields": [
+        {
+          "field_id": "key_1646894742363_630383",
+          "field_name": "编号",
+          "title": "编号",
+          "type": "generateCode",
+          "type_label": "流水号",
+          "required": false
+        },
+        {
+          "field_id": "key_1646894749073_78083",
+          "field_name": "日期",
+          "title": "日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1646895972083_79510",
+          "field_name": "加班未打卡明细",
+          "title": "22点后未打卡明细",
+          "type": "subform",
+          "type_label": "子表单",
+          "required": false,
+          "relation": {
+            "relation_type": "subform",
+            "target_form_ids": [
+              "d6cf08f0dfff4b309100dfb4c37d6a43"
+            ],
+            "association_type": null,
+            "related_field": null,
+            "display_fields": [
+              {
+                "id": "key_1646894285239_38002",
+                "widgetType": "singleUserSelect",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1646894285239_183504",
+                "widgetType": "date",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1646900788700_446034",
+                "widgetType": "textBox",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1646894285239_1080",
+                "widgetType": "textBox",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              }
+            ],
+            "write_mappings": []
+          }
+        }
+      ]
+    },
+    {
+      "form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+      "form_name": "十点后未打卡人数据",
+      "form_type": "PRIVATE",
+      "field_count": 8,
+      "fields": [
+        {
+          "field_id": "key_1646894285239_142436",
+          "field_name": "编号",
+          "title": "编号",
+          "type": "generateCode",
+          "type_label": "流水号",
+          "required": false
+        },
+        {
+          "field_id": "key_1646894285239_49284",
+          "field_name": "考勤主表",
+          "title": "未打卡主表",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": false,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "cc5455d19e634a908ddd8fb5f01cec83"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1646894742363_630383",
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1646894285239_65614",
+          "field_name": "用户id",
+          "title": "用户id",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1646894285239_38002",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1646894285239_183504",
+          "field_name": "日期",
+          "title": "日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1646894285239_394622",
+          "field_name": "打卡时间",
+          "title": "打卡时间",
+          "type": "datetime",
+          "type_label": "日期时间",
+          "required": false
+        },
+        {
+          "field_id": "key_1646894285239_1080",
+          "field_name": "考勤状态",
+          "title": "考勤状态",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1646900788700_446034",
+          "field_name": "打卡类型",
+          "title": "打卡类型",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 2,
+    "forms": [
+      {
+        "form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+        "form_name": "十点后未打卡主表",
+        "field_count": 3,
+        "fields": [
+          {
+            "field_id": "key_1646894742363_630383",
+            "field_name": "编号",
+            "title": "编号",
+            "type": "generateCode",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646894749073_78083",
+            "field_name": "日期",
+            "title": "日期",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646895972083_79510",
+            "field_name": "加班未打卡明细",
+            "title": "22点后未打卡明细",
+            "type": "subform",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "subform",
+              "target_form_ids": [
+                "d6cf08f0dfff4b309100dfb4c37d6a43"
+              ],
+              "display_fields": [
+                {
+                  "id": "key_1646894285239_38002",
+                  "widgetType": "singleUserSelect",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1646894285239_183504",
+                  "widgetType": "date",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1646900788700_446034",
+                  "widgetType": "textBox",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1646894285239_1080",
+                  "widgetType": "textBox",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                }
+              ],
+              "write_mappings": []
+            }
+          }
+        ]
+      },
+      {
+        "form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+        "form_name": "十点后未打卡人数据",
+        "field_count": 8,
+        "fields": [
+          {
+            "field_id": "key_1646894285239_142436",
+            "field_name": "编号",
+            "title": "编号",
+            "type": "generateCode",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646894285239_49284",
+            "field_name": "考勤主表",
+            "title": "未打卡主表",
+            "type": "foreignSelection",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "cc5455d19e634a908ddd8fb5f01cec83"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1646894285239_65614",
+            "field_name": "用户id",
+            "title": "用户id",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646894285239_38002",
+            "field_name": "姓名",
+            "title": "姓名",
+            "type": "singleUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646894285239_183504",
+            "field_name": "日期",
+            "title": "日期",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646894285239_394622",
+            "field_name": "打卡时间",
+            "title": "打卡时间",
+            "type": "datetime",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646894285239_1080",
+            "field_name": "考勤状态",
+            "title": "考勤状态",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1646900788700_446034",
+            "field_name": "打卡类型",
+            "title": "打卡类型",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from_form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+        "to_form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+        "via_field_id": "key_1646895972083_79510",
+        "via_field_title": "22点后未打卡明细",
+        "edge_type": "subform"
+      },
+      {
+        "from_form_id": "d6cf08f0dfff4b309100dfb4c37d6a43",
+        "to_form_id": "cc5455d19e634a908ddd8fb5f01cec83",
+        "via_field_id": "key_1646894285239_49284",
+        "via_field_title": "未打卡主表",
+        "edge_type": "foreignSelection"
+      }
+    ],
+    "build_order": [
+      "cc5455d19e634a908ddd8fb5f01cec83",
+      "d6cf08f0dfff4b309100dfb4c37d6a43"
+    ]
+  }
+}
