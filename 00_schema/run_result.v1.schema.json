@@ -78,22 +78,157 @@
         },
         "hitl": {
           "type": "object",
-          "description": "Human-In-The-Loop 相关回填。计数口径尚未由用户给出官方公式。",
+          "description": "HITL（人工介入次数）。计次窗口：单次 Case 从输入 spec.md 开始，到最终导出 .zip 结束。计入的是人类为帮系统脱困、纠偏、补信息或代操作而介入的有效打断次数。每发生 1 次计入事件记 +1。空与 0 严格区分：null 表示未采集；0 表示已观察且该类事件没有发生。四个分项任一为 null 时，total_interventions 必须为 null，禁止用 0 凑齐后再求和。四个分项都已采集时，total_interventions 等于四项之和。",
+          "required": [
+            "total_interventions",
+            "breakdown",
+            "human_wait_seconds"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "intervention_count": {
+            "total_interventions": {
               "type": [
                 "integer",
                 "null"
               ],
-              "minimum": 0
+              "minimum": 0,
+              "description": "有效人工打断总次数。仅当 breakdown 四项都已采集时等于四项之和；任一分项未采集则为 null。"
             },
-            "intervention_notes": {
-              "type": "array",
-              "items": {
-                "type": "string"
+            "breakdown": {
+              "type": "object",
+              "required": [
+                "clarification",
+                "correction",
+                "takeover",
+                "recovery_prompt"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "clarification": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "澄清/拍板。触发熔断呈报《卡点咨询函》或开工前澄清问题，由人类回答或拍板解锁下一步。每次 +1。未采集为 null。"
+                },
+                "correction": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "纠偏/叫停。系统陷入错误路径打转或偏离要求，由人类发指令叫停或纠正方向。每次 +1。未采集为 null。"
+                },
+                "takeover": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "人工接管/代操作。系统在 UI 控件或弹窗处卡死，由人类直接接管鼠标或键盘完成点击、拖拽或填值。每次 +1。未采集为 null。"
+                },
+                "recovery_prompt": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "补齐环境/重试指令。因登录态过期或意外报错停手，由人类人工续期或手动下令继续。每次 +1。未采集为 null。"
+                }
+              }
+            },
+            "human_wait_seconds": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "人类介入期间的等待秒数。未采集为 null；已观察且没有等待为 0。不并入 total_interventions。"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "breakdown": {
+                    "properties": {
+                      "clarification": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "total_interventions": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "breakdown": {
+                    "properties": {
+                      "correction": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "total_interventions": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "breakdown": {
+                    "properties": {
+                      "takeover": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "total_interventions": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "breakdown": {
+                    "properties": {
+                      "recovery_prompt": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "total_interventions": {
+                    "type": "null"
+                  }
+                }
               }
             }
-          }
+          ]
         },
         "pci": {
           "type": "object",

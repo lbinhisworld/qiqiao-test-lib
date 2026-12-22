@@ -23,6 +23,10 @@
   <h1>qiqiao-test-lib · 横向对比看板（空母版）</h1>
   <p>离线、无外部依赖。三方：<strong>军团（知识库 + 肌肉）</strong> / <strong>纯 Computer Use</strong> / <strong>七巧原生 Creator</strong>。本页不内置虚构跑分；请将 <code>03_runs/</code> 回填结果粘贴到下方表格或用脚本替换 <code>window.RUNS</code>。</p>
   <div class="card">
+    <p><strong>HITL</strong> 列填写 <code>hitl.total_interventions</code>。计次窗口从输入 <code>spec.md</code> 到导出 <code>.zip</code>。计入 <code>clarification</code>、<code>correction</code>、<code>takeover</code>、<code>recovery_prompt</code>，每发生 1 次记 +1。不计入开局标准发令 T0、终局导出 zip 交给裁判算分，以及未打扰人类的后台静默自愈；静默自愈若引发返工，只计入 PCI 的 <code>prediction_errors_count</code>。</p>
+    <p>空与 0 严格区分：表格中的 “—” 表示未采集，不是 0。四个分项任一未采集时，HITL 总数保持空，不填 0。</p>
+  </div>
+  <div class="card">
     <table id="board">
       <thead>
         <tr>

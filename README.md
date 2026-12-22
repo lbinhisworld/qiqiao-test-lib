@@ -74,7 +74,10 @@ python3 02_tools/evaluate_zip_diff.py \
 
 - `duration_seconds`（耗时）
 - `structure_accuracy`（结构准确率；脚本默认分项见 `evaluate_zip_diff.py`）
-- `hitl`（人工介入计数占位）
+- `hitl`（人工介入次数）。计次窗口是单次 Case 从输入 `spec.md` 开始，到最终导出 `.zip` 结束。计入的是人类为帮系统脱困、纠偏、补信息或代操作而介入的有效打断次数，每发生 1 次记 `+1`。
+  - 计入的 4 类：`clarification`（澄清/拍板：熔断呈报《卡点咨询函》或开工前澄清，由人类回答或拍板解锁下一步）；`correction`（纠偏/叫停：系统打转或偏离要求，由人类叫停或纠正方向）；`takeover`（人工接管/代操作：UI 控件或弹窗处卡死，由人类接管鼠标或键盘完成点击、拖拽或填值）；`recovery_prompt`（补齐环境/重试指令：登录态过期或意外报错停手后，由人类续期或手动下令继续）。
+  - 不计入：开局把同一份 `spec.md` 贴给三方启动测试的那 1 次标准发令（`T0`）；终局验收时人类导出 `.zip` 交给 `evaluate_zip_diff.py` 算分；系统后台静默自愈且未打扰人类。静默自愈若引发返工，只计入 PCI 的 `prediction_errors_count`。
+  - 回填结构：`total_interventions`、`breakdown.clarification` / `correction` / `takeover` / `recovery_prompt`、`human_wait_seconds`。空与 0 严格区分：`null` 表示未采集，`0` 表示已观察且没有发生。四个分项任一为 `null` 时，`total_interventions` 保持 `null`；四项都已采集时，总数等于四项之和。
 - `pci`（Prompt Context Inflation）。口径与七巧军团司令所用《军团智能体设计规范》v0.1.11 §4.2 一致：
   `PCI = 100 × llm_wakeup_count + 0.2 × capsule_total_chars + 15 × visual_screenshots_taken + 150 × prediction_errors_count`
   四因子分别是推理唤醒次数、上下文胶囊字符数、实际看图张数、预期误差/返工次数。缺一项不算完整 PCI，未采集项保持空，禁止填 0。单位字段平均 PCI = 完整 PCI / 本 Case 字段数。

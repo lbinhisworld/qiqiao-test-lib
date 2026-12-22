@@ -18,5 +18,7 @@
 ## 备注
 
 - PCI 口径与七巧军团司令一致：`PCI = 100 × llm_wakeup_count + 0.2 × capsule_total_chars + 15 × visual_screenshots_taken + 150 × prediction_errors_count`。四因子缺一项不算完整 PCI，未采集项不填 0。
-- HITL / 官方加权总分公式：`undefined_by_user`（见 `run_result.v1.schema.json`）。
+- HITL 为 `hitl.total_interventions`。计次窗口从输入 `spec.md` 到导出 `.zip`。计入 `clarification`、`correction`、`takeover`、`recovery_prompt`，每发生 1 次记 `+1`。不计入开局标准发令 `T0`、终局导出 `.zip` 交给裁判算分，以及未打扰人类的后台静默自愈；静默自愈若引发返工，只计入 PCI 的 `prediction_errors_count`。
+- HITL 空与 0 严格区分：空白或 `null` 表示未采集，`0` 表示已观察且没有介入。四个分项任一未采集时，总数保持空，不填 0。
+- 官方加权总分公式：`undefined_by_user`（见 `run_result.v1.schema.json`）。
 - 结构准确率分项可由 `02_tools/evaluate_zip_diff.py` 产出。

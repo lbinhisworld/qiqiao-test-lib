@@ -197,7 +197,7 @@ def compare(golden: dict, actual_forms: Dict[str, dict]) -> Dict[str, Any]:
         "details_preview": details[:50],
         "scoring_note": (
             "structure_accuracy = (field_hits + type_hits + required_hits) / (3 * field_total)；"
-            "耗时/HITL 及官方加权总分公式尚未由用户给出，本脚本不伪造。PCI 口径见 run_result.v1.schema.json，与军团司令规范 v0.1.11 §4.2 一致；本脚本不计算 PCI。"
+            "耗时及官方加权总分公式尚未由用户给出，本脚本不伪造。HITL 计次口径见 run_result.v1.schema.json；本脚本不计算 HITL。PCI 口径见 run_result.v1.schema.json，与军团司令规范 v0.1.11 §4.2 一致；本脚本不计算 PCI。"
         ),
     }
 
