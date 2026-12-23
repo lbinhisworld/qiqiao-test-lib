@@ -1,0 +1,364 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-28",
+  "build_order": [
+    "d64837d2f6ae41fabf229b56ee173dcf",
+    "ee5e9b9c33844de29e7378a4b97d5f73"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "d64837d2f6ae41fabf229b56ee173dcf",
+      "form_name": "经销商跟进记录",
+      "field_count": 6,
+      "fields": [
+        {
+          "field_id": "key_1624346864669_559678",
+          "field_name": "跟进人",
+          "title": "跟进人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624327559118_49312",
+          "field_name": "跟进阶段",
+          "title": "跟进阶段",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "选项一",
+              "value": "1"
+            },
+            {
+              "label": "选项二",
+              "value": "2"
+            },
+            {
+              "label": "选项三",
+              "value": "3"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1628646565656_786",
+          "field_name": "跟进日期",
+          "title": "跟进日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624327617992_297683",
+          "field_name": "跟进详情",
+          "title": "跟进详情",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624327644793_337770",
+          "field_name": "附件",
+          "title": "附件",
+          "type": "fileupload",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624327654972_197535",
+          "field_name": "外键选择1",
+          "title": "经销商订单号",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "ee5e9b9c33844de29e7378a4b97d5f73"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "ee5e9b9c33844de29e7378a4b97d5f73",
+      "form_name": "经销商",
+      "field_count": 11,
+      "fields": [
+        {
+          "field_id": "key_1624326864532_244842",
+          "field_name": "经销商订单号",
+          "title": "经销商订单号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1625906347980_291280",
+          "field_name": "客户一级来源",
+          "title": "客户一级来源",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "电商",
+              "value": "1"
+            },
+            {
+              "label": "传统渠道",
+              "value": "2"
+            },
+            {
+              "label": "第三方合作渠道",
+              "value": "3"
+            },
+            {
+              "label": "其他渠道",
+              "value": "4"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1625906397996_296024",
+          "field_name": "客户二级来源",
+          "title": "客户二级来源",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "百度",
+              "value": "1"
+            },
+            {
+              "label": "今日头条",
+              "value": "2"
+            },
+            {
+              "label": "官网",
+              "value": "3"
+            },
+            {
+              "label": "京东",
+              "value": "4"
+            },
+            {
+              "label": "淘宝",
+              "value": "5"
+            },
+            {
+              "label": "抖音",
+              "value": "6"
+            },
+            {
+              "label": "公众号",
+              "value": "7"
+            },
+            {
+              "label": "户外广告",
+              "value": "8"
+            },
+            {
+              "label": "展会交流会",
+              "value": "9"
+            },
+            {
+              "label": "同行资讯",
+              "value": "10"
+            },
+            {
+              "label": "报纸传单",
+              "value": "11"
+            },
+            {
+              "label": "装修公司",
+              "value": "12"
+            },
+            {
+              "label": "设计师带单",
+              "value": "13"
+            },
+            {
+              "label": "异业联盟",
+              "value": "14"
+            },
+            {
+              "label": "慧亚",
+              "value": "15"
+            },
+            {
+              "label": "熟人推荐/老带新",
+              "value": "16"
+            },
+            {
+              "label": "关系户",
+              "value": "17"
+            },
+            {
+              "label": "内部员工",
+              "value": "18"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1628488054538_364787",
+          "field_name": "客户三级来源",
+          "title": "客户三级来源",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "百度搜索推广",
+              "value": "1"
+            },
+            {
+              "label": "百度信息流",
+              "value": "2"
+            },
+            {
+              "label": "百度其他",
+              "value": "3"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1623046836077_497059",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1623046854727_344814",
+          "field_name": "手机号",
+          "title": "手机号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1623046874392_38795",
+          "field_name": "客户地址",
+          "title": "客户地址",
+          "type": "address",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1623047234038_37174",
+          "field_name": "经销商跟进人",
+          "title": "经销商跟进人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624263431605_143361",
+          "field_name": "设计师跟进",
+          "title": "设计师跟进",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624263391868_688949",
+          "field_name": "区域经理跟进人",
+          "title": "区域经理跟进人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1624327762359_20370",
+          "field_name": "跟进详情",
+          "title": "跟进详情",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "d64837d2f6ae41fabf229b56ee173dcf"
+          ]
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "d64837d2f6ae41fabf229b56ee173dcf",
+      "to_form_id": "ee5e9b9c33844de29e7378a4b97d5f73",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1624327654972_197535"
+    },
+    {
+      "from_form_id": "ee5e9b9c33844de29e7378a4b97d5f73",
+      "to_form_id": "d64837d2f6ae41fabf229b56ee173dcf",
+      "edge_type": "subform",
+      "via_field_id": "key_1624327762359_20370"
+    }
+  ]
+}

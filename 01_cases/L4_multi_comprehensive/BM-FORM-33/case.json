@@ -1,0 +1,630 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-33",
+  "tier": "L4_multi_comprehensive",
+  "source": {
+    "pkg_id": "PKG-17",
+    "zip_file": "202612151378861318.zip",
+    "domain_tag": "项目管理类",
+    "app_name": "研发项目管理系统",
+    "form_ids": [
+      "f43122d5d9ea4ee8bf61937be754a42e",
+      "e1e5b51d61334cfdb3e63e8663dc2936",
+      "f324bbf9867d4919b7eb37068602f51b"
+    ],
+    "form_names": [
+      "样机库存表",
+      "样机借用申请单",
+      "样机入库单"
+    ]
+  },
+  "metrics": {
+    "form_count": 3,
+    "field_count": 19,
+    "edge_count": 3,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": true,
+    "relation_edge_types": [
+      "childFormAssociation",
+      "foreignSelection"
+    ],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "f43122d5d9ea4ee8bf61937be754a42e",
+    "e1e5b51d61334cfdb3e63e8663dc2936",
+    "f324bbf9867d4919b7eb37068602f51b"
+  ],
+  "build_order_meta": {
+    "has_cycle": true,
+    "cycles": [
+      [
+        "e1e5b51d61334cfdb3e63e8663dc2936",
+        "f324bbf9867d4919b7eb37068602f51b",
+        "e1e5b51d61334cfdb3e63e8663dc2936"
+      ]
+    ],
+    "cycle_rule": "检测到环：先输出无环前缀（Kahn），剩余环内节点按 form_id 字典序追加；执行方需允许环内表先建空壳再回填关联。"
+  },
+  "edges": [
+    {
+      "from_form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+      "to_form_id": "f324bbf9867d4919b7eb37068602f51b",
+      "via_field_id": "key_1644394362699_366838",
+      "via_field_title": "添加样机",
+      "edge_type": "childFormAssociation"
+    },
+    {
+      "from_form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+      "to_form_id": "f43122d5d9ea4ee8bf61937be754a42e",
+      "via_field_id": "key_1645179728168_684485",
+      "via_field_title": "外键选择1",
+      "edge_type": "foreignSelection"
+    },
+    {
+      "from_form_id": "f324bbf9867d4919b7eb37068602f51b",
+      "to_form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+      "via_field_id": "key_1645177614505_505368",
+      "via_field_title": "外键选择1",
+      "edge_type": "foreignSelection"
+    }
+  ],
+  "forms_spec": [
+    {
+      "form_id": "f43122d5d9ea4ee8bf61937be754a42e",
+      "form_name": "样机库存表",
+      "form_type": "PRIVATE",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1645179037056_14983",
+          "field_name": "客户",
+          "title": "客户",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1645179048004_80339",
+          "field_name": "机型",
+          "title": "机型",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1645179059826_198690",
+          "field_name": "板型",
+          "title": "板型",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1645179118082_15231",
+          "field_name": "样机内存",
+          "title": "样机内存",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1645179102455_344283",
+          "field_name": "库存数量",
+          "title": "库存数量",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        }
+      ]
+    },
+    {
+      "form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+      "form_name": "样机借用申请单",
+      "form_type": "PRIVATE",
+      "field_count": 7,
+      "fields": [
+        {
+          "field_id": "key_1645007863997_85241",
+          "field_name": "人员",
+          "title": "人员",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1645007875879_20522",
+          "field_name": "部门",
+          "title": "部门",
+          "type": "singleDepartmentSelect",
+          "type_label": "单选部门",
+          "required": false
+        },
+        {
+          "field_id": "key_1644392687981_141842",
+          "field_name": "借用原因",
+          "title": "借用原因",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": true,
+          "options": [
+            {
+              "label": "软件测试",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "硬件测试",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "GMS测试",
+              "value": "3",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "驱动测试",
+              "value": "4",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "radio"
+        },
+        {
+          "field_id": "key_1644392635119_6990",
+          "field_name": "借用数量",
+          "title": "借用数量",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1644394362699_366838",
+          "field_name": "添加样机",
+          "title": "添加样机",
+          "type": "childFormAssociation",
+          "type_label": "子表单关联",
+          "required": true,
+          "relation": {
+            "relation_type": "childFormAssociation",
+            "target_form_ids": [
+              "f324bbf9867d4919b7eb37068602f51b"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": null,
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1644393196813_45051",
+          "field_name": "备注",
+          "title": "备注",
+          "type": "textarea",
+          "type_label": "多行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1645179728168_684485",
+          "field_name": "外键选择1",
+          "title": "外键选择1",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": false,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "f43122d5d9ea4ee8bf61937be754a42e"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1645179037056_14983",
+            "display_fields": [],
+            "write_mappings": [
+              {
+                "thisFormField": "key_1645179740641_431380",
+                "associationTableField": "",
+                "userField": null
+              },
+              {
+                "thisFormField": "key_1645179742657_91761",
+                "associationTableField": "",
+                "userField": null
+              },
+              {
+                "thisFormField": "key_1645179744140_351065",
+                "associationTableField": "",
+                "userField": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "form_id": "f324bbf9867d4919b7eb37068602f51b",
+      "form_name": "样机入库单",
+      "form_type": "PRIVATE",
+      "field_count": 7,
+      "fields": [
+        {
+          "field_id": "key_1644391860901_402791",
+          "field_name": "客户",
+          "title": "客户",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1644391862324_300063",
+          "field_name": "机型",
+          "title": "机型",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1644391865157_663744",
+          "field_name": "板型",
+          "title": "板型",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1644392005922_65235",
+          "field_name": "样机内存",
+          "title": "样机内存",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1644392008236_442920",
+          "field_name": "入库数量",
+          "title": "入库数量",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1644392313669_22271",
+          "field_name": "备注",
+          "title": "备注",
+          "type": "textarea",
+          "type_label": "多行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1645177614505_505368",
+          "field_name": "外键选择1",
+          "title": "外键选择1",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": false,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "e1e5b51d61334cfdb3e63e8663dc2936"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1645007863997_85241",
+            "display_fields": [],
+            "write_mappings": []
+          }
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 3,
+    "forms": [
+      {
+        "form_id": "f43122d5d9ea4ee8bf61937be754a42e",
+        "form_name": "样机库存表",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1645179037056_14983",
+            "field_name": "客户",
+            "title": "客户",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645179048004_80339",
+            "field_name": "机型",
+            "title": "机型",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645179059826_198690",
+            "field_name": "板型",
+            "title": "板型",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645179118082_15231",
+            "field_name": "样机内存",
+            "title": "样机内存",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645179102455_344283",
+            "field_name": "库存数量",
+            "title": "库存数量",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      },
+      {
+        "form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+        "form_name": "样机借用申请单",
+        "field_count": 7,
+        "fields": [
+          {
+            "field_id": "key_1645007863997_85241",
+            "field_name": "人员",
+            "title": "人员",
+            "type": "singleUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645007875879_20522",
+            "field_name": "部门",
+            "title": "部门",
+            "type": "singleDepartmentSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644392687981_141842",
+            "field_name": "借用原因",
+            "title": "借用原因",
+            "type": "singleSelect",
+            "required": true,
+            "options": [
+              {
+                "label": "软件测试",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "硬件测试",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "GMS测试",
+                "value": "3",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "驱动测试",
+                "value": "4",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644392635119_6990",
+            "field_name": "借用数量",
+            "title": "借用数量",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644394362699_366838",
+            "field_name": "添加样机",
+            "title": "添加样机",
+            "type": "childFormAssociation",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "childFormAssociation",
+              "target_form_ids": [
+                "f324bbf9867d4919b7eb37068602f51b"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1644393196813_45051",
+            "field_name": "备注",
+            "title": "备注",
+            "type": "textarea",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645179728168_684485",
+            "field_name": "外键选择1",
+            "title": "外键选择1",
+            "type": "foreignSelection",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "f43122d5d9ea4ee8bf61937be754a42e"
+              ],
+              "display_fields": [],
+              "write_mappings": [
+                {
+                  "thisFormField": "key_1645179740641_431380",
+                  "associationTableField": "",
+                  "userField": null
+                },
+                {
+                  "thisFormField": "key_1645179742657_91761",
+                  "associationTableField": "",
+                  "userField": null
+                },
+                {
+                  "thisFormField": "key_1645179744140_351065",
+                  "associationTableField": "",
+                  "userField": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "form_id": "f324bbf9867d4919b7eb37068602f51b",
+        "form_name": "样机入库单",
+        "field_count": 7,
+        "fields": [
+          {
+            "field_id": "key_1644391860901_402791",
+            "field_name": "客户",
+            "title": "客户",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644391862324_300063",
+            "field_name": "机型",
+            "title": "机型",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644391865157_663744",
+            "field_name": "板型",
+            "title": "板型",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644392005922_65235",
+            "field_name": "样机内存",
+            "title": "样机内存",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644392008236_442920",
+            "field_name": "入库数量",
+            "title": "入库数量",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1644392313669_22271",
+            "field_name": "备注",
+            "title": "备注",
+            "type": "textarea",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1645177614505_505368",
+            "field_name": "外键选择1",
+            "title": "外键选择1",
+            "type": "foreignSelection",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "e1e5b51d61334cfdb3e63e8663dc2936"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from_form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+        "to_form_id": "f324bbf9867d4919b7eb37068602f51b",
+        "via_field_id": "key_1644394362699_366838",
+        "via_field_title": "添加样机",
+        "edge_type": "childFormAssociation"
+      },
+      {
+        "from_form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+        "to_form_id": "f43122d5d9ea4ee8bf61937be754a42e",
+        "via_field_id": "key_1645179728168_684485",
+        "via_field_title": "外键选择1",
+        "edge_type": "foreignSelection"
+      },
+      {
+        "from_form_id": "f324bbf9867d4919b7eb37068602f51b",
+        "to_form_id": "e1e5b51d61334cfdb3e63e8663dc2936",
+        "via_field_id": "key_1645177614505_505368",
+        "via_field_title": "外键选择1",
+        "edge_type": "foreignSelection"
+      }
+    ],
+    "build_order": [
+      "f43122d5d9ea4ee8bf61937be754a42e",
+      "e1e5b51d61334cfdb3e63e8663dc2936",
+      "f324bbf9867d4919b7eb37068602f51b"
+    ]
+  }
+}

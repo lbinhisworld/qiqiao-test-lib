@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark_index.v1",
-  "generated_at": "2026-12-23T19:21:39+08:00",
+  "generated_at": "2026-12-23T19:31:20+08:00",
   "archive_dir": "/workspace/app-archive-33-readonly",
   "zip_count": 33,
   "apps_parsed_ok": 33,
@@ -29,14 +29,138 @@
     "L3_dual_relation": {
       "candidate_count_raw": 25,
       "candidate_count_filtered": 25,
-      "picked": 2,
-      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+      "picked": 10,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 10 个，不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表；另跳过与本梯度已选 Case 物理结构相同的候选（忽略公式/条件中嵌入的表 ID、字段 key 等源 ID，并忽略 build_order 中并列分支的先后），不硬塞重复题。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+      "skipped_structure_duplicates": [
+        {
+          "pkg_id": "PKG-26",
+          "form_ids": [
+            "ae21e1ab6cd3b90b49e50b93e4c30e27",
+            "b27e5594925995c595549f4577ad5b81"
+          ],
+          "form_names": [
+            "课程信息",
+            "课程人员明细"
+          ],
+          "same_as": {
+            "pkg_id": "PKG-10",
+            "form_names": [
+              "课程信息",
+              "课程人员明细"
+            ]
+          }
+        },
+        {
+          "pkg_id": "PKG-31",
+          "form_ids": [
+            "bcda2300cd3449c28b6dddb34ad8e8c7",
+            "e0f0c3bb4c1c4718818ab82edb2d11b6"
+          ],
+          "form_names": [
+            "课程信息",
+            "课程人员明细"
+          ],
+          "same_as": {
+            "pkg_id": "PKG-10",
+            "form_names": [
+              "课程信息",
+              "课程人员明细"
+            ]
+          }
+        },
+        {
+          "pkg_id": "PKG-18",
+          "form_ids": [
+            "bc7dfc5a7ae64de0a7c828367ab634e0",
+            "f908c297261b4e2bb91c0626d7a981c7"
+          ],
+          "form_names": [
+            "发票上传",
+            "发票信息"
+          ],
+          "same_as": {
+            "pkg_id": "PKG-11",
+            "form_names": [
+              "发票上传",
+              "发票信息"
+            ]
+          }
+        }
+      ]
     },
     "L4_multi_comprehensive": {
       "candidate_count_raw": 45,
       "candidate_count_filtered": 45,
-      "picked": 2,
-      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+      "picked": 10,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 10 个，不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表；另跳过与本梯度已选 Case 物理结构相同的候选（忽略公式/条件中嵌入的表 ID、字段 key 等源 ID，并忽略 build_order 中并列分支的先后），不硬塞重复题。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+      "skipped_structure_duplicates": [
+        {
+          "pkg_id": "PKG-26",
+          "form_ids": [
+            "a5d3863d5461a475c33e4ba82692c368",
+            "ab832c3a1670567be4cbe5012cae7594",
+            "bbc869871f6caafc93b60f3e9abab6ae"
+          ],
+          "form_names": [
+            "考试信息",
+            "考试人员明细",
+            "考试成绩"
+          ],
+          "same_as": {
+            "pkg_id": "PKG-10",
+            "form_names": [
+              "考试信息",
+              "考试成绩",
+              "考试人员明细"
+            ]
+          }
+        },
+        {
+          "pkg_id": "PKG-31",
+          "form_ids": [
+            "b0c40ed31af94d719fd85fbab2dc4602",
+            "b398d539520c483198e6f489d2317357",
+            "ec79840bf4b0440fbe40bdd45bc78b82"
+          ],
+          "form_names": [
+            "考试信息",
+            "考试成绩",
+            "考试人员明细"
+          ],
+          "same_as": {
+            "pkg_id": "PKG-10",
+            "form_names": [
+              "考试信息",
+              "考试成绩",
+              "考试人员明细"
+            ]
+          }
+        },
+        {
+          "pkg_id": "PKG-31",
+          "form_ids": [
+            "a94819b0fc294dc4bda89095b24491ce",
+            "bc8c8b5c03b74a80933514a8169bccb6",
+            "cab0b3515c6f4b5d961becb8517bfcd5",
+            "d8ec1e7e01024e7c85e77799f9dde7eb"
+          ],
+          "form_names": [
+            "考核模板",
+            "考核指标",
+            "绩效考核",
+            "绩效考核评分"
+          ],
+          "same_as": {
+            "pkg_id": "PKG-26",
+            "form_names": [
+              "绩效考核",
+              "考核模板",
+              "绩效考核评分",
+              "考核指标"
+            ]
+          }
+        }
+      ]
     }
   },
   "tier_rules": {
@@ -45,7 +169,7 @@
     "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
     "L3_dual_relation": "连通分量恰好 2 表",
     "L4_multi_comprehensive": "连通分量 >= 3 表",
-    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表；L2 同样扩充到 10 个（BM-FORM-17..BM-FORM-24），并额外跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致）。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表；L2 同样扩充到 10 个（BM-FORM-17..BM-FORM-24），并额外跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致）；L3、L4 同样各扩充到 10 个（L3 为 BM-FORM-25..BM-FORM-32，L4 为 BM-FORM-33..BM-FORM-40），并跳过与本梯度已选 Case 物理结构相同的候选（忽略公式/条件中嵌入的表 ID、字段 key 等源 ID，并忽略 build_order 中并列分支的先后）。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
     "skip_form_regex": "(测试|test|临时|demo|空白|空表|探针|临时表|sandbox|sample)",
     "relation_edge_types": [
       "childFormAssociation",
@@ -630,6 +754,460 @@
       "case_sha256": "2bd45f98ba396e9e46f411e4c129b5e098b26bbb420eb89b7774c009e1e69225",
       "golden_assertion_sha256": "d0cbdd73921a68f2921a9bbf3d71262c705a1419609a9f8835abfb69315cd495",
       "golden_diff_ref_sha256": "f37b04067dd2dae170ad398d5f72a2e74dabde3d26eec067999df1340d5e936b"
+    },
+    {
+      "case_id": "BM-FORM-25",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-25",
+      "pkg_id": "PKG-02",
+      "zip_file": "20261215-1404780796.zip",
+      "domain_tag": "其他",
+      "app_name": "百盛人事系统",
+      "form_count": 2,
+      "field_count": 15,
+      "edge_count": 2,
+      "build_order": [
+        "a8aa69bf567e4b61a3100f367fba234d",
+        "aea17bc14cba4d1cbb07894d5aff2c09"
+      ],
+      "form_names": [
+        "季度课程",
+        "课程明细"
+      ],
+      "has_cycle": true,
+      "case_sha256": "79a8e7bc8fff143f1ed1a0ef713b073c507782f0e7940ea79ff045644d098788",
+      "golden_assertion_sha256": "7457f53db0c740a2a4a8838ec376aceffe88bd9ae90f5475032e2980bae1e462",
+      "golden_diff_ref_sha256": "7f8d88e9e8254bf266fb1a6170572e601094bbaa08828e4748cbdb55af129770"
+    },
+    {
+      "case_id": "BM-FORM-26",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-26",
+      "pkg_id": "PKG-21",
+      "zip_file": "202612151752599906.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM（制造版）",
+      "form_count": 2,
+      "field_count": 15,
+      "edge_count": 2,
+      "build_order": [
+        "a4889a51af0f630533e163f93e19d0b5",
+        "ada404084a179e6563878fb5b57fb0bd"
+      ],
+      "form_names": [
+        "任务管理表",
+        "任务完成明细表"
+      ],
+      "has_cycle": true,
+      "case_sha256": "ff2659f27268a0ebe69dbd5420b5af9919df2feb1db64d442d508be6ebec4766",
+      "golden_assertion_sha256": "a60ee0413a4d0cbfb8755e89e7f84e595cef6ca9b1f71f9a8a399935cbb2edba",
+      "golden_diff_ref_sha256": "1e3448a51e65faeab808a54045eef0aa1574e7d390240ab3a865774a2b6f409b"
+    },
+    {
+      "case_id": "BM-FORM-27",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-27",
+      "pkg_id": "PKG-28",
+      "zip_file": "20261215466765081.zip",
+      "domain_tag": "CRM类",
+      "app_name": "壹博医院CRM+",
+      "form_count": 2,
+      "field_count": 15,
+      "edge_count": 2,
+      "build_order": [
+        "e18b83f86af14fde87095ff8ab061cf8",
+        "ea6391d0d2a449ed8c51c8e399315914"
+      ],
+      "form_names": [
+        "kpi完成情况",
+        "日报"
+      ],
+      "has_cycle": true,
+      "case_sha256": "aa9b85615c8199d9c5d5884af1553ecfd909741a5e85b270dda4a33cc82f2e76",
+      "golden_assertion_sha256": "54d0e934090d76e0f38362bb83a91add0cc741a6cbe292622320b5fe4697bbe8",
+      "golden_diff_ref_sha256": "7a75d4bc8f59e5ee214d2e81db15fb3585d26991c8c0ce41f9fe841ae4f46a01"
+    },
+    {
+      "case_id": "BM-FORM-28",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-28",
+      "pkg_id": "PKG-09",
+      "zip_file": "20261215-410322041.zip",
+      "domain_tag": "CRM类",
+      "app_name": "坚美定制CRM管理系统",
+      "form_count": 2,
+      "field_count": 17,
+      "edge_count": 2,
+      "build_order": [
+        "d64837d2f6ae41fabf229b56ee173dcf",
+        "ee5e9b9c33844de29e7378a4b97d5f73"
+      ],
+      "form_names": [
+        "经销商跟进记录",
+        "经销商"
+      ],
+      "has_cycle": true,
+      "case_sha256": "604c3bee2587657ebd4f99c26088b710285d842cb3d01939e220c8cdfe651919",
+      "golden_assertion_sha256": "b0a606481a603e54af3638c04190990a88f031b2b4cc3fde2925099feb191d36",
+      "golden_diff_ref_sha256": "217b781408cab16c7dd942c75ee51701e760e1abfa2f500f1879339a9a992243"
+    },
+    {
+      "case_id": "BM-FORM-29",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-29",
+      "pkg_id": "PKG-11",
+      "zip_file": "20261215-756683911.zip",
+      "domain_tag": "CRM类",
+      "app_name": "中科国御CRM",
+      "form_count": 2,
+      "field_count": 17,
+      "edge_count": 2,
+      "build_order": [
+        "69b105f185f9f20eb2464d0d",
+        "69b1065946961044891b47e0"
+      ],
+      "form_names": [
+        "发票上传",
+        "发票信息"
+      ],
+      "has_cycle": true,
+      "case_sha256": "fb5604b9cc248ec8590c8943a8ce86fb7f4d51bfcc78d4babebf6943dc86a916",
+      "golden_assertion_sha256": "9c6d2c0534877ffc39b8030528c02f586e4bb620543434081953d87b42213d17",
+      "golden_diff_ref_sha256": "8a912b0c7161f4ee2dff93d4d064d3fac9000cd88ff9696cdd89ef11de2496f3"
+    },
+    {
+      "case_id": "BM-FORM-30",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-30",
+      "pkg_id": "PKG-18",
+      "zip_file": "202612151487669296.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM【开发内测中】",
+      "form_count": 2,
+      "field_count": 19,
+      "edge_count": 1,
+      "build_order": [
+        "c9f0e4f9000f47a18a3db51b720fa0b7",
+        "ab619c20ad414b8d986e4bc5939ff136"
+      ],
+      "form_names": [
+        "资质台账",
+        "资质申请"
+      ],
+      "has_cycle": false,
+      "case_sha256": "c42d3b9b11f9741c642d89495dbbd2351fa90508cd2bed994e683ae3937ce903",
+      "golden_assertion_sha256": "b2d8ded5e7774beee1027f1a8411cae8c527a7cbc7a181999629eceb3661a5c4",
+      "golden_diff_ref_sha256": "075c905ae9405a48d4611d591a4e6f40598f30dbe3e20597a88cea17b2a3f710"
+    },
+    {
+      "case_id": "BM-FORM-31",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-31",
+      "pkg_id": "PKG-16",
+      "zip_file": "20261215129426714.zip",
+      "domain_tag": "项目管理类",
+      "app_name": "坚美-工程项目信息管理系统",
+      "form_count": 2,
+      "field_count": 27,
+      "edge_count": 1,
+      "build_order": [
+        "c427425df6eb4de1b86c1fc7fdaa2bd1",
+        "c1f59602a7bd48aaac8745d41d7993f0"
+      ],
+      "form_names": [
+        "基地直发明细",
+        "基地直发"
+      ],
+      "has_cycle": false,
+      "case_sha256": "359f9e7dedbe9938c7d02263f708ba5856e729bc2b14b3f84446a0ac2bbade94",
+      "golden_assertion_sha256": "4199f4f75b0a807df019169935bbf244c2b1741dd14a107c418b105dadc03b8d",
+      "golden_diff_ref_sha256": "5d72c06ea39b460939f51b080f0368c44ddae20041cb754027abb0955f098979"
+    },
+    {
+      "case_id": "BM-FORM-32",
+      "tier": "L3_dual_relation",
+      "path": "01_cases/L3_dual_relation/BM-FORM-32",
+      "pkg_id": "PKG-22",
+      "zip_file": "20261215201266216.zip",
+      "domain_tag": "其他",
+      "app_name": "人力资源-人事信息系统",
+      "form_count": 2,
+      "field_count": 29,
+      "edge_count": 1,
+      "build_order": [
+        "ff3c8ac9ad044826860d29afed12d60e",
+        "f7ae87b2756845ac85fa9d4d28212211"
+      ],
+      "form_names": [
+        "合同信息管理",
+        "绩效信息管理"
+      ],
+      "has_cycle": false,
+      "case_sha256": "735e79fb90e1c4faf99d2b8291d34b852a5ed100c25b1ccfbf810d4cb051115b",
+      "golden_assertion_sha256": "2167f5dfab4266fd6140b8382784d56a0718ecac95a43a19028fbf06c7867944",
+      "golden_diff_ref_sha256": "a15edfd68887bf004b2d7a3b8be241ef122e9025ddcc9465cbd4b4d3005c6b26"
+    },
+    {
+      "case_id": "BM-FORM-33",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-33",
+      "pkg_id": "PKG-17",
+      "zip_file": "202612151378861318.zip",
+      "domain_tag": "项目管理类",
+      "app_name": "研发项目管理系统",
+      "form_count": 3,
+      "field_count": 19,
+      "edge_count": 3,
+      "build_order": [
+        "f43122d5d9ea4ee8bf61937be754a42e",
+        "e1e5b51d61334cfdb3e63e8663dc2936",
+        "f324bbf9867d4919b7eb37068602f51b"
+      ],
+      "form_names": [
+        "样机库存表",
+        "样机借用申请单",
+        "样机入库单"
+      ],
+      "has_cycle": true,
+      "case_sha256": "bd696dd97ee30b0f67cc833feac284b6deb7568dfa827713fd150b5556ec252a",
+      "golden_assertion_sha256": "1854fed724c19d70476817b7d5f751524e2574e8f346122fc1a5630cf66a5875",
+      "golden_diff_ref_sha256": "1fa2772dac7b4f46915f4b5eb3e188dbcc827d749f9ded08e094cdf0962c2b0f"
+    },
+    {
+      "case_id": "BM-FORM-34",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-34",
+      "pkg_id": "PKG-23",
+      "zip_file": "202612152057871056.zip",
+      "domain_tag": "CRM类",
+      "app_name": "卓远CRM",
+      "form_count": 3,
+      "field_count": 31,
+      "edge_count": 4,
+      "build_order": [
+        "e6b111296a6a4b30903ed50287a6df47",
+        "b49b49c9f0564c0a9904c5e67cdcc2ad",
+        "d292c8a9a039404082bc5452836cb97b"
+      ],
+      "form_names": [
+        "报价产品",
+        "报价单",
+        "选择报价产品"
+      ],
+      "has_cycle": true,
+      "case_sha256": "bd03ce827f6ea516a4998bfde0da435040442bd379d88ebefcca82da7a7997cf",
+      "golden_assertion_sha256": "f8c6adad956eb25773ab14490ad5eee770c05e7b853d85734fcb47328befdcbd",
+      "golden_diff_ref_sha256": "92a617f5f37f41fe464d9a6ec8aaf701837f4cb9ba20b9487da8548d08115a53"
+    },
+    {
+      "case_id": "BM-FORM-35",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-35",
+      "pkg_id": "PKG-10",
+      "zip_file": "20261215-60839790.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM+生产管理-制造业",
+      "form_count": 3,
+      "field_count": 34,
+      "edge_count": 2,
+      "build_order": [
+        "aaa854735cd54fe4a636981825be9c78",
+        "a3ceb4e6c5e74eb7a27d485837c1b460",
+        "ebaeb8e17d2f41f090782cfa44be9133"
+      ],
+      "form_names": [
+        "考试信息",
+        "考试成绩",
+        "考试人员明细"
+      ],
+      "has_cycle": false,
+      "case_sha256": "20212d9a094e84c0b19831d94fbe97965eace3debc49101afe52caac9d428cf6",
+      "golden_assertion_sha256": "af06749884754b26c3036d475c2b10cb02fa976df5ec366853c3654eb6bff3bc",
+      "golden_diff_ref_sha256": "6c6ded66195c6ac63fe541b7b929452ca60f9664bd4746cd9fe2bdf4959d2e7e"
+    },
+    {
+      "case_id": "BM-FORM-36",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-36",
+      "pkg_id": "PKG-26",
+      "zip_file": "20261215396549489.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM+【标准版】V1.0（0923）",
+      "form_count": 4,
+      "field_count": 32,
+      "edge_count": 7,
+      "build_order": [
+        "a4d0a189103bf5ec2bb0615d22dd32ed",
+        "a90725334efcf9e21c0f5caa51690028",
+        "ae72f8d4c68dcc218db7597938670dd2",
+        "b77b4c65d857baf53033e51fb1877e6f"
+      ],
+      "form_names": [
+        "绩效考核",
+        "考核模板",
+        "绩效考核评分",
+        "考核指标"
+      ],
+      "has_cycle": true,
+      "case_sha256": "8dda4e87a0a20521b6978a128817101bb66f5fb9421cb48b192b2dae2ef229e9",
+      "golden_assertion_sha256": "aa930bb59736f5bf7ae0f27510289a3fc84a6905b2b2ca1ecf7305cf816dcaeb",
+      "golden_diff_ref_sha256": "96d662307ffde4faf3b6c5a7dd30cc8cd492af906b6db4f8ce844e535e83ca14"
+    },
+    {
+      "case_id": "BM-FORM-37",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-37",
+      "pkg_id": "PKG-11",
+      "zip_file": "20261215-756683911.zip",
+      "domain_tag": "CRM类",
+      "app_name": "中科国御CRM",
+      "form_count": 4,
+      "field_count": 34,
+      "edge_count": 5,
+      "build_order": [
+        "69ba69063af66428329f99e3",
+        "a5344990d48344ea9ffc75cac0f22163",
+        "ac2d56b7189f46da83563ee2d9bf642a",
+        "be0d8be21b8d4956a62dde40940095bc"
+      ],
+      "form_names": [
+        "考勤月报",
+        "考勤日报",
+        "考勤状态信息",
+        "考勤日报假勤信息"
+      ],
+      "has_cycle": true,
+      "case_sha256": "d0d0e628f874ff981cc617ad5e457addfa20ea5836d750c0651a2baa32af596a",
+      "golden_assertion_sha256": "2205c820a1c6415e07d4337b52b75a74cd0ab6c449199e293956e9ca7af9636b",
+      "golden_diff_ref_sha256": "a95218b54e217c6fb48ea6792450d20766d86bbc5e6739d9b12dc07e37e00cef"
+    },
+    {
+      "case_id": "BM-FORM-38",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-38",
+      "pkg_id": "PKG-02",
+      "zip_file": "20261215-1404780796.zip",
+      "domain_tag": "其他",
+      "app_name": "百盛人事系统",
+      "form_count": 9,
+      "field_count": 403,
+      "edge_count": 32,
+      "build_order": [
+        "a0c3cde4d6ae431f8eba236aa99ab067",
+        "a5cf97ba8fc444778524686fd28cb7de",
+        "bd534f8e36bc43d196ed3ef372cefc4b",
+        "c5917f35cf4c4e34b8702a87524a828d",
+        "c6a44d6661a747f795f2d90df2dc93b7",
+        "d8ba74cdaf8e4cb1881a829c74484040",
+        "de6edd37f069482495a5f7b1cdfb3aa5",
+        "e4c2f46bd8bf43e4be37eee63d079f68",
+        "f5866816331e43c5a529e5b8a4bd2838"
+      ],
+      "form_names": [
+        "绩效考核计划表",
+        "绩效考核打分表万隆非",
+        "考核计划表_非在编",
+        "加分项表单",
+        "绩效考核打分表",
+        "主管级以下重点工作",
+        "主管级以下常规工作",
+        "部长级以上运营维度",
+        "绩效考核计划表万隆非"
+      ],
+      "has_cycle": true,
+      "case_sha256": "fe1c387031b9f50c6bc28f0b03a52882a2e9b5c966809f948ef41abdc9b6c069",
+      "golden_assertion_sha256": "9276bca0bd7ec352c079cda22e29587cc5e61dffa67ee7e7810cbdca136c69c7",
+      "golden_diff_ref_sha256": "fdfed21e5b07222d381f648eddde61131c8cfb468ee13541e0a13f5420bbb8fa"
+    },
+    {
+      "case_id": "BM-FORM-39",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-39",
+      "pkg_id": "PKG-08",
+      "zip_file": "20261215-267851634.zip",
+      "domain_tag": "项目管理类",
+      "app_name": "【模】绩效考核【项目】",
+      "form_count": 12,
+      "field_count": 77,
+      "edge_count": 20,
+      "build_order": [
+        "e4451e71949c4ad191b059e16e70059b",
+        "6392db5bd0b7b25bfd4525bc",
+        "6392dbef67fa3253944ba998",
+        "a0b68f62195143be828c1228c032cb1a",
+        "aa32600de9144199ab42a84b738fad04",
+        "b3958bfbb33e4df6a0530ca48391f7e6",
+        "b72271d9ce324913a0a0f0384f4bebed",
+        "bc69afd7f01c48b790857973615c8a4c",
+        "cb7fa6d5a1764c63a7c9c3938172a3b3",
+        "ce408325d5064aed975cdf5c66f86e72",
+        "e1192f1e7fbe4fc78ce14e7ef9e9c1cb",
+        "fa2cb846175b4081b0ce43ee5cbbc4f4"
+      ],
+      "form_names": [
+        "项目关键指标库",
+        "项目_部门指标",
+        "设置指标",
+        "部门季度考核表",
+        "员工季度考核表",
+        "计算表",
+        "项目关键指标库中间",
+        "项目关键指标录入",
+        "kpi部门指标自建表",
+        "kpi部门指标部门重点",
+        "kpi员工指标自建日常",
+        "kpi员工指标自建表"
+      ],
+      "has_cycle": true,
+      "case_sha256": "dbf698ceedcc6cfe89b2a411bbd75d7a62b16166f37b04039124e18659a6817b",
+      "golden_assertion_sha256": "469a18f445ca72168129f173067be7b347ce851fa5f383b675595421ec082e55",
+      "golden_diff_ref_sha256": "e2ddf411053096402c833b8f9810eb82064b60a7222ac821a5438666ceb6d147"
+    },
+    {
+      "case_id": "BM-FORM-40",
+      "tier": "L4_multi_comprehensive",
+      "path": "01_cases/L4_multi_comprehensive/BM-FORM-40",
+      "pkg_id": "PKG-33",
+      "zip_file": "20261215836087557.zip",
+      "domain_tag": "项目管理类",
+      "app_name": "PLM项目管理-町洋",
+      "form_count": 13,
+      "field_count": 121,
+      "edge_count": 30,
+      "build_order": [
+        "a8a2092c0ec647d4844f4684469c5e6c",
+        "b3011aef60ca47e1b93f435be060c55b",
+        "b63f590630554ba187742da8abfecdb5",
+        "b7bcd17ff2dc4f8dae78702709eec77f",
+        "ba19343ffc85440fa61d88fc0e27b658",
+        "c3477365ef9348fca72b8a74951b9e9e",
+        "c36cc8ec77a34cedb3c76ef74fa9c836",
+        "cf18fbea1522444ba9b6bce274a0b176",
+        "d92cf0faf1b5433fbc2252d20595f4b4",
+        "df4c4725a72b446787b942b6332d49cb",
+        "edbfd0cc29e546fc98035b1531a2ad81",
+        "ee8a63f6858a4af7aa82f85b80d616fb",
+        "f8e3d537a3f942448e365e1f78963c4c"
+      ],
+      "form_names": [
+        "巡检方案表",
+        "保养方案表",
+        "保养方案明细",
+        "巡检任务表",
+        "保养单明细",
+        "报修单",
+        "设备信息表",
+        "巡检单",
+        "保养单",
+        "设备扫码数据表",
+        "保养任务表",
+        "巡检单明细",
+        "巡检方案明细"
+      ],
+      "has_cycle": true,
+      "case_sha256": "d70bd68d1263da72c9223082176331936651c53927548498034d64a9f352a8ee",
+      "golden_assertion_sha256": "507223a3b50ac9ac2a4e4c50c92e85d98b52bf3e1d81847fdf7977e1ffde458f",
+      "golden_diff_ref_sha256": "644ff3e39423064c51667d5ebecb061e0f2e079fdefc3e173bef5f796d040256"
     }
   ],
   "parse_results": [

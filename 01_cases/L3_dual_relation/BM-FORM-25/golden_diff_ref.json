@@ -1,0 +1,262 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-25",
+  "build_order": [
+    "a8aa69bf567e4b61a3100f367fba234d",
+    "aea17bc14cba4d1cbb07894d5aff2c09"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "a8aa69bf567e4b61a3100f367fba234d",
+      "form_name": "季度课程",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1720776786901_72674",
+          "field_name": "所属年份",
+          "title": "所属年份",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720767415835_510503",
+          "field_name": "季度",
+          "title": "季度",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "第一季度",
+              "value": "1"
+            },
+            {
+              "label": "第二季度",
+              "value": "2"
+            },
+            {
+              "label": "第三季度",
+              "value": "3"
+            },
+            {
+              "label": "第四季度",
+              "value": "4"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720779783487_489922",
+          "field_name": "日期区间",
+          "title": "月份",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720767402570_143011",
+          "field_name": "所属公司",
+          "title": "所属公司",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "职能部门",
+              "value": "1"
+            },
+            {
+              "label": "百盛经纪",
+              "value": "2"
+            },
+            {
+              "label": "万隆商业",
+              "value": "3"
+            },
+            {
+              "label": "兴泰物业",
+              "value": "4"
+            },
+            {
+              "label": "乐泰业务",
+              "value": "5"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720776824533_88006",
+          "field_name": "所属部门",
+          "title": "所属部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720779802570_26080",
+          "field_name": "应学课程",
+          "title": "应学节数",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720777974957_525437",
+          "field_name": "课程完成明细",
+          "title": "课程完成明细",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "aea17bc14cba4d1cbb07894d5aff2c09"
+          ]
+        },
+        {
+          "field_id": "key_1720779869367_208112",
+          "field_name": "部门人数",
+          "title": "部门人数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720776891193_440556",
+          "field_name": "部门完成率",
+          "title": "部门季度完成率",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "SUM(tablea8aa69bf567e4b61a3100f367fba234d.key_1720777974957_525437.key_1720781036859_145318)/tablea8aa69bf567e4b61a3100f367fba234d.key_1720779869367_208112",
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "aea17bc14cba4d1cbb07894d5aff2c09",
+      "form_name": "课程明细",
+      "field_count": 6,
+      "fields": [
+        {
+          "field_id": "key_1720777876451_57996",
+          "field_name": "关联课程",
+          "title": "关联课程",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a8aa69bf567e4b61a3100f367fba234d"
+          ]
+        },
+        {
+          "field_id": "key_1720777898415_5716",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720779900904_103969",
+          "field_name": "已完成课程",
+          "title": "课程名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720777912003_117398",
+          "field_name": "课程名称",
+          "title": "未完成课程名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720777934395_834060",
+          "field_name": "完成率",
+          "title": "课程学习进度",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1720781036859_145318",
+          "field_name": "完成率_",
+          "title": "季度完成率",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "tableaea17bc14cba4d1cbb07894d5aff2c09.key_1720777934395_834060",
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "aea17bc14cba4d1cbb07894d5aff2c09",
+      "to_form_id": "a8aa69bf567e4b61a3100f367fba234d",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1720777876451_57996"
+    },
+    {
+      "from_form_id": "a8aa69bf567e4b61a3100f367fba234d",
+      "to_form_id": "aea17bc14cba4d1cbb07894d5aff2c09",
+      "edge_type": "subform",
+      "via_field_id": "key_1720777974957_525437"
+    }
+  ]
+}

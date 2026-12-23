@@ -1,0 +1,224 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-27",
+  "build_order": [
+    "e18b83f86af14fde87095ff8ab061cf8",
+    "ea6391d0d2a449ed8c51c8e399315914"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "e18b83f86af14fde87095ff8ab061cf8",
+      "form_name": "kpi完成情况",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1668150835575_146764",
+          "field_name": "所属日报",
+          "title": "所属日报",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "ea6391d0d2a449ed8c51c8e399315914"
+          ]
+        },
+        {
+          "field_id": "key_1668150880178_6011",
+          "field_name": "主要指标",
+          "title": "主要指标",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668150882503_388617",
+          "field_name": "目标值",
+          "title": "目标值",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668477876886_537628",
+          "field_name": "完成状态",
+          "title": "完成状态",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668150886657_278357",
+          "field_name": "完成进度",
+          "title": "完成进度",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "ea6391d0d2a449ed8c51c8e399315914",
+      "form_name": "日报",
+      "field_count": 10,
+      "fields": [
+        {
+          "field_id": "key_1668150753979_21372",
+          "field_name": "日报编号",
+          "title": "日报编号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668494652028_2354",
+          "field_name": "填写人",
+          "title": "填写人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668494657091_259290",
+          "field_name": "填写部门",
+          "title": "填写部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668494659769_64206",
+          "field_name": "填写日期",
+          "title": "填写日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668755034577_320581",
+          "field_name": "所属领导",
+          "title": "所属部门领导",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668150937642_53358",
+          "field_name": "kpi完成情况",
+          "title": "KPI完成情况：",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "e18b83f86af14fde87095ff8ab061cf8"
+          ]
+        },
+        {
+          "field_id": "key_1668150779900_87172",
+          "field_name": "主要工作内容及结果",
+          "title": "主要工作内容及结果",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668150780465_6819",
+          "field_name": "未完成事项原因及预计完成时间",
+          "title": "未完成事项原因及预计完成时间",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668150781665_138543",
+          "field_name": "潜在风险点及应对方案",
+          "title": "潜在风险点及应对方案",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1668150780992_635411",
+          "field_name": "明日下周下月计划事项",
+          "title": "明日/下周/下月计划事项：",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "e18b83f86af14fde87095ff8ab061cf8",
+      "to_form_id": "ea6391d0d2a449ed8c51c8e399315914",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1668150835575_146764"
+    },
+    {
+      "from_form_id": "ea6391d0d2a449ed8c51c8e399315914",
+      "to_form_id": "e18b83f86af14fde87095ff8ab061cf8",
+      "edge_type": "subform",
+      "via_field_id": "key_1668150937642_53358"
+    }
+  ]
+}

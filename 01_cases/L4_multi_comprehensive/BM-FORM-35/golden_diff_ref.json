@@ -1,0 +1,496 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-35",
+  "build_order": [
+    "aaa854735cd54fe4a636981825be9c78",
+    "a3ceb4e6c5e74eb7a27d485837c1b460",
+    "ebaeb8e17d2f41f090782cfa44be9133"
+  ],
+  "form_count": 3,
+  "forms": [
+    {
+      "form_id": "aaa854735cd54fe4a636981825be9c78",
+      "form_name": "考试信息",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1661479091294_272301",
+          "field_name": "考试id",
+          "title": "考试id",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479099022_40587",
+          "field_name": "考试名称",
+          "title": "考试名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479135142_836228",
+          "field_name": "已答人数",
+          "title": "已答人数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479172785_191304",
+          "field_name": "未达人数",
+          "title": "未达人数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479196959_72904",
+          "field_name": "完成率",
+          "title": "完成率",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479210699_127335",
+          "field_name": "通过人数",
+          "title": "通过人数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479221419_115335",
+          "field_name": "未通过人数",
+          "title": "未通过人数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479237253_546327",
+          "field_name": "通过率",
+          "title": "通过率",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479278457_119324",
+          "field_name": "是否是外部考试",
+          "title": "是否是外部考试",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "是",
+              "value": "1"
+            },
+            {
+              "label": "否",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "a3ceb4e6c5e74eb7a27d485837c1b460",
+      "form_name": "考试成绩",
+      "field_count": 16,
+      "fields": [
+        {
+          "field_id": "key_1661398243720_367503",
+          "field_name": "学员",
+          "title": "学员",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480370071_506660",
+          "field_name": "考试名称",
+          "title": "考试名称",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "aaa854735cd54fe4a636981825be9c78"
+          ]
+        },
+        {
+          "field_id": "key_1661398283923_248469",
+          "field_name": "考试时长",
+          "title": "考试时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398320131_154998",
+          "field_name": "考试总分",
+          "title": "考试总分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398335530_111821",
+          "field_name": "考试及格分",
+          "title": "考试及格分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398347140_40897",
+          "field_name": "参考总人数",
+          "title": "参考总人数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480253124_475904",
+          "field_name": "及格率",
+          "title": "及格率",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480265922_717785",
+          "field_name": "考试最高分",
+          "title": "考试最高分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480291294_514524",
+          "field_name": "平均分",
+          "title": "平均分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398396808_45700",
+          "field_name": "排名名次",
+          "title": "排名名次",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398387756_333868",
+          "field_name": "考试成绩",
+          "title": "考试成绩",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480318868_523286",
+          "field_name": "得分",
+          "title": "得分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398459151_6336",
+          "field_name": "交卷时间",
+          "title": "交卷时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398474758_136517",
+          "field_name": "用时",
+          "title": "用时",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398411438_523335",
+          "field_name": "是否通过",
+          "title": "是否通过",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "不通过",
+              "value": "1"
+            },
+            {
+              "label": "通过",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661398445068_288163",
+          "field_name": "补考成绩",
+          "title": "补考成绩",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "ebaeb8e17d2f41f090782cfa44be9133",
+      "form_name": "考试人员明细",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1661479841493_32260",
+          "field_name": "考试名称",
+          "title": "考试名称",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "aaa854735cd54fe4a636981825be9c78"
+          ]
+        },
+        {
+          "field_id": "key_1661479935759_241156",
+          "field_name": "员工",
+          "title": "员工",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479949216_432215",
+          "field_name": "部门",
+          "title": "部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479958611_139921",
+          "field_name": "得分",
+          "title": "得分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661479966509_724827",
+          "field_name": "考试状态",
+          "title": "考试状态",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "未考",
+              "value": "1"
+            },
+            {
+              "label": "已考",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480008738_6175",
+          "field_name": "是否通过",
+          "title": "是否通过",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "是",
+              "value": "1"
+            },
+            {
+              "label": "否",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480084281_102802",
+          "field_name": "交卷时间",
+          "title": "交卷时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480102037_52741",
+          "field_name": "考试用时",
+          "title": "考试用时",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1661480104675_174870",
+          "field_name": "考试排名",
+          "title": "考试排名",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "ebaeb8e17d2f41f090782cfa44be9133",
+      "to_form_id": "aaa854735cd54fe4a636981825be9c78",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1661479841493_32260"
+    },
+    {
+      "from_form_id": "a3ceb4e6c5e74eb7a27d485837c1b460",
+      "to_form_id": "aaa854735cd54fe4a636981825be9c78",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1661480370071_506660"
+    }
+  ]
+}

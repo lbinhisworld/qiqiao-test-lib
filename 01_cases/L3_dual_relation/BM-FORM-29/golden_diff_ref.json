@@ -1,0 +1,261 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-29",
+  "build_order": [
+    "69b105f185f9f20eb2464d0d",
+    "69b1065946961044891b47e0"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "69b105f185f9f20eb2464d0d",
+      "form_name": "发票上传",
+      "field_count": 6,
+      "fields": [
+        {
+          "field_id": "key_1773209080721_81689",
+          "field_name": "上传人",
+          "title": "上传人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209082379_496092",
+          "field_name": "所属部门",
+          "title": "所属部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209084193_310175",
+          "field_name": "上传日期",
+          "title": "上传日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209125610_3247",
+          "field_name": "上传发票文件",
+          "title": "上传发票文件",
+          "type": "fileupload",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209139410_63128",
+          "field_name": "发票识别",
+          "title": "发票识别",
+          "type": "aiButton",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209348222_292008",
+          "field_name": "发票明细",
+          "title": "发票明细",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "69b1065946961044891b47e0"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "69b1065946961044891b47e0",
+      "form_name": "发票信息",
+      "field_count": 11,
+      "fields": [
+        {
+          "field_id": "key_1773209181327_701792",
+          "field_name": "关联发票上传",
+          "title": "关联发票上传",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "69b105f185f9f20eb2464d0d"
+          ]
+        },
+        {
+          "field_id": "key_1773209293026_121432",
+          "field_name": "发票类型",
+          "title": "发票类型",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "选项一",
+              "value": "1"
+            },
+            {
+              "label": "选项二",
+              "value": "2"
+            },
+            {
+              "label": "选项三",
+              "value": "3"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209203429_376575",
+          "field_name": "发票名",
+          "title": "发票名",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209204977_577304",
+          "field_name": "发票号码",
+          "title": "发票号码",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209225733_133226",
+          "field_name": "税号",
+          "title": "税号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209232553_76228",
+          "field_name": "含税金额",
+          "title": "含税金额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209238426_268754",
+          "field_name": "税率",
+          "title": "税率",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209244786_356053",
+          "field_name": "税额",
+          "title": "税额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209267426_311933",
+          "field_name": "不含税金额",
+          "title": "不含税金额",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209280105_27312",
+          "field_name": "销售方",
+          "title": "销售方",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773209316709_437795",
+          "field_name": "备注",
+          "title": "备注",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "69b1065946961044891b47e0",
+      "to_form_id": "69b105f185f9f20eb2464d0d",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1773209181327_701792"
+    },
+    {
+      "from_form_id": "69b105f185f9f20eb2464d0d",
+      "to_form_id": "69b1065946961044891b47e0",
+      "edge_type": "subform",
+      "via_field_id": "key_1773209348222_292008"
+    }
+  ]
+}

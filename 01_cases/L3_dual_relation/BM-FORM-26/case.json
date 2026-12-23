@@ -1,0 +1,496 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-26",
+  "tier": "L3_dual_relation",
+  "source": {
+    "pkg_id": "PKG-21",
+    "zip_file": "202612151752599906.zip",
+    "domain_tag": "CRM类",
+    "app_name": "CRM（制造版）",
+    "form_ids": [
+      "a4889a51af0f630533e163f93e19d0b5",
+      "ada404084a179e6563878fb5b57fb0bd"
+    ],
+    "form_names": [
+      "任务管理表",
+      "任务完成明细表"
+    ]
+  },
+  "metrics": {
+    "form_count": 2,
+    "field_count": 15,
+    "edge_count": 2,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": true,
+    "relation_edge_types": [
+      "foreignSelection",
+      "subform"
+    ],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "a4889a51af0f630533e163f93e19d0b5",
+    "ada404084a179e6563878fb5b57fb0bd"
+  ],
+  "build_order_meta": {
+    "has_cycle": true,
+    "cycles": [
+      [
+        "a4889a51af0f630533e163f93e19d0b5",
+        "ada404084a179e6563878fb5b57fb0bd",
+        "a4889a51af0f630533e163f93e19d0b5"
+      ]
+    ],
+    "cycle_rule": "检测到环：先输出无环前缀（Kahn），剩余环内节点按 form_id 字典序追加；执行方需允许环内表先建空壳再回填关联。"
+  },
+  "edges": [
+    {
+      "from_form_id": "a4889a51af0f630533e163f93e19d0b5",
+      "to_form_id": "ada404084a179e6563878fb5b57fb0bd",
+      "via_field_id": "key_1653465810571_162291",
+      "via_field_title": "任务跟进明细",
+      "edge_type": "subform"
+    },
+    {
+      "from_form_id": "ada404084a179e6563878fb5b57fb0bd",
+      "to_form_id": "a4889a51af0f630533e163f93e19d0b5",
+      "via_field_id": "key_1653465912184_368",
+      "via_field_title": "任务名称",
+      "edge_type": "foreignSelection"
+    }
+  ],
+  "forms_spec": [
+    {
+      "form_id": "a4889a51af0f630533e163f93e19d0b5",
+      "form_name": "任务管理表",
+      "form_type": "PRIVATE",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1653460816220_347563",
+          "field_name": "任务内容编码",
+          "title": "任务内容编码",
+          "type": "generateCode",
+          "type_label": "流水号",
+          "required": false
+        },
+        {
+          "field_id": "key_1653464480527_171964",
+          "field_name": "任务名称",
+          "title": "任务名称",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1653460229641_73973",
+          "field_name": "新增客户数量",
+          "title": "新增客户数量",
+          "type": "number",
+          "type_label": "数字",
+          "required": true
+        },
+        {
+          "field_id": "key_1653460231040_47383",
+          "field_name": "新增项目数",
+          "title": "新增项目数",
+          "type": "number",
+          "type_label": "数字",
+          "required": true
+        },
+        {
+          "field_id": "key_1653460232457_2945",
+          "field_name": "拜访客户数",
+          "title": "拜访客户数",
+          "type": "number",
+          "type_label": "数字",
+          "required": true
+        },
+        {
+          "field_id": "key_1653464572397_647377",
+          "field_name": "任务结束日期",
+          "title": "任务结束日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": true
+        },
+        {
+          "field_id": "key_1653464549809_231762",
+          "field_name": "任务开始日期",
+          "title": "任务开始日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": true
+        },
+        {
+          "field_id": "key_1653460599970_587901",
+          "field_name": "任务归属部门",
+          "title": "任务归属部门",
+          "type": "multiDepartmentSelect",
+          "type_label": "多选部门",
+          "required": true
+        },
+        {
+          "field_id": "key_1653465810571_162291",
+          "field_name": "任务跟进明细",
+          "title": "任务跟进明细",
+          "type": "subform",
+          "type_label": "子表单",
+          "required": true,
+          "relation": {
+            "relation_type": "subform",
+            "target_form_ids": [
+              "ada404084a179e6563878fb5b57fb0bd"
+            ],
+            "association_type": null,
+            "related_field": null,
+            "display_fields": [
+              {
+                "id": "key_1653465682821_95464",
+                "widgetType": "singleUserSelect",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1653465376032_286294",
+                "widgetType": "number",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1653465377372_11770",
+                "widgetType": "number",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1653465378377_768173",
+                "widgetType": "number",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              },
+              {
+                "id": "key_1653465437187_99122",
+                "widgetType": "date",
+                "permissionType": "MODIFY",
+                "title": null,
+                "fieldName": null
+              }
+            ],
+            "write_mappings": []
+          }
+        }
+      ]
+    },
+    {
+      "form_id": "ada404084a179e6563878fb5b57fb0bd",
+      "form_name": "任务完成明细表",
+      "form_type": "PRIVATE",
+      "field_count": 6,
+      "fields": [
+        {
+          "field_id": "key_1653465912184_368",
+          "field_name": "任务名称",
+          "title": "任务名称",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": true,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "a4889a51af0f630533e163f93e19d0b5"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1653464480527_171964",
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1653465682821_95464",
+          "field_name": "任务跟进人员",
+          "title": "任务跟进人员",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": true
+        },
+        {
+          "field_id": "key_1653465376032_286294",
+          "field_name": "新增客户数量",
+          "title": "新增客户数量",
+          "type": "number",
+          "type_label": "数字",
+          "required": true
+        },
+        {
+          "field_id": "key_1653465377372_11770",
+          "field_name": "新增项目数量",
+          "title": "新增项目数量",
+          "type": "number",
+          "type_label": "数字",
+          "required": true
+        },
+        {
+          "field_id": "key_1653465378377_768173",
+          "field_name": "拜访客户数",
+          "title": "拜访客户数",
+          "type": "number",
+          "type_label": "数字",
+          "required": true
+        },
+        {
+          "field_id": "key_1653465437187_99122",
+          "field_name": "任务跟进日期",
+          "title": "任务跟进日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 2,
+    "forms": [
+      {
+        "form_id": "a4889a51af0f630533e163f93e19d0b5",
+        "form_name": "任务管理表",
+        "field_count": 9,
+        "fields": [
+          {
+            "field_id": "key_1653460816220_347563",
+            "field_name": "任务内容编码",
+            "title": "任务内容编码",
+            "type": "generateCode",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653464480527_171964",
+            "field_name": "任务名称",
+            "title": "任务名称",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653460229641_73973",
+            "field_name": "新增客户数量",
+            "title": "新增客户数量",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653460231040_47383",
+            "field_name": "新增项目数",
+            "title": "新增项目数",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653460232457_2945",
+            "field_name": "拜访客户数",
+            "title": "拜访客户数",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653464572397_647377",
+            "field_name": "任务结束日期",
+            "title": "任务结束日期",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653464549809_231762",
+            "field_name": "任务开始日期",
+            "title": "任务开始日期",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653460599970_587901",
+            "field_name": "任务归属部门",
+            "title": "任务归属部门",
+            "type": "multiDepartmentSelect",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653465810571_162291",
+            "field_name": "任务跟进明细",
+            "title": "任务跟进明细",
+            "type": "subform",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "subform",
+              "target_form_ids": [
+                "ada404084a179e6563878fb5b57fb0bd"
+              ],
+              "display_fields": [
+                {
+                  "id": "key_1653465682821_95464",
+                  "widgetType": "singleUserSelect",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1653465376032_286294",
+                  "widgetType": "number",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1653465377372_11770",
+                  "widgetType": "number",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1653465378377_768173",
+                  "widgetType": "number",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                },
+                {
+                  "id": "key_1653465437187_99122",
+                  "widgetType": "date",
+                  "permissionType": "MODIFY",
+                  "title": null,
+                  "fieldName": null
+                }
+              ],
+              "write_mappings": []
+            }
+          }
+        ]
+      },
+      {
+        "form_id": "ada404084a179e6563878fb5b57fb0bd",
+        "form_name": "任务完成明细表",
+        "field_count": 6,
+        "fields": [
+          {
+            "field_id": "key_1653465912184_368",
+            "field_name": "任务名称",
+            "title": "任务名称",
+            "type": "foreignSelection",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "a4889a51af0f630533e163f93e19d0b5"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1653465682821_95464",
+            "field_name": "任务跟进人员",
+            "title": "任务跟进人员",
+            "type": "singleUserSelect",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653465376032_286294",
+            "field_name": "新增客户数量",
+            "title": "新增客户数量",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653465377372_11770",
+            "field_name": "新增项目数量",
+            "title": "新增项目数量",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653465378377_768173",
+            "field_name": "拜访客户数",
+            "title": "拜访客户数",
+            "type": "number",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1653465437187_99122",
+            "field_name": "任务跟进日期",
+            "title": "任务跟进日期",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from_form_id": "a4889a51af0f630533e163f93e19d0b5",
+        "to_form_id": "ada404084a179e6563878fb5b57fb0bd",
+        "via_field_id": "key_1653465810571_162291",
+        "via_field_title": "任务跟进明细",
+        "edge_type": "subform"
+      },
+      {
+        "from_form_id": "ada404084a179e6563878fb5b57fb0bd",
+        "to_form_id": "a4889a51af0f630533e163f93e19d0b5",
+        "via_field_id": "key_1653465912184_368",
+        "via_field_title": "任务名称",
+        "edge_type": "foreignSelection"
+      }
+    ],
+    "build_order": [
+      "a4889a51af0f630533e163f93e19d0b5",
+      "ada404084a179e6563878fb5b57fb0bd"
+    ]
+  }
+}

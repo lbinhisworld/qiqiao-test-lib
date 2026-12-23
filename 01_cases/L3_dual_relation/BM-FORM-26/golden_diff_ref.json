@@ -1,0 +1,224 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-26",
+  "build_order": [
+    "a4889a51af0f630533e163f93e19d0b5",
+    "ada404084a179e6563878fb5b57fb0bd"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "a4889a51af0f630533e163f93e19d0b5",
+      "form_name": "任务管理表",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1653460816220_347563",
+          "field_name": "任务内容编码",
+          "title": "任务内容编码",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653464480527_171964",
+          "field_name": "任务名称",
+          "title": "任务名称",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653460229641_73973",
+          "field_name": "新增客户数量",
+          "title": "新增客户数量",
+          "type": "number",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653460231040_47383",
+          "field_name": "新增项目数",
+          "title": "新增项目数",
+          "type": "number",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653460232457_2945",
+          "field_name": "拜访客户数",
+          "title": "拜访客户数",
+          "type": "number",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653464572397_647377",
+          "field_name": "任务结束日期",
+          "title": "任务结束日期",
+          "type": "date",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653464549809_231762",
+          "field_name": "任务开始日期",
+          "title": "任务开始日期",
+          "type": "date",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653460599970_587901",
+          "field_name": "任务归属部门",
+          "title": "任务归属部门",
+          "type": "multiDepartmentSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653465810571_162291",
+          "field_name": "任务跟进明细",
+          "title": "任务跟进明细",
+          "type": "subform",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "ada404084a179e6563878fb5b57fb0bd"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "ada404084a179e6563878fb5b57fb0bd",
+      "form_name": "任务完成明细表",
+      "field_count": 6,
+      "fields": [
+        {
+          "field_id": "key_1653465912184_368",
+          "field_name": "任务名称",
+          "title": "任务名称",
+          "type": "foreignSelection",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a4889a51af0f630533e163f93e19d0b5"
+          ]
+        },
+        {
+          "field_id": "key_1653465682821_95464",
+          "field_name": "任务跟进人员",
+          "title": "任务跟进人员",
+          "type": "singleUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653465376032_286294",
+          "field_name": "新增客户数量",
+          "title": "新增客户数量",
+          "type": "number",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653465377372_11770",
+          "field_name": "新增项目数量",
+          "title": "新增项目数量",
+          "type": "number",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653465378377_768173",
+          "field_name": "拜访客户数",
+          "title": "拜访客户数",
+          "type": "number",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1653465437187_99122",
+          "field_name": "任务跟进日期",
+          "title": "任务跟进日期",
+          "type": "date",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 2,
+  "edges": [
+    {
+      "from_form_id": "a4889a51af0f630533e163f93e19d0b5",
+      "to_form_id": "ada404084a179e6563878fb5b57fb0bd",
+      "edge_type": "subform",
+      "via_field_id": "key_1653465810571_162291"
+    },
+    {
+      "from_form_id": "ada404084a179e6563878fb5b57fb0bd",
+      "to_form_id": "a4889a51af0f630533e163f93e19d0b5",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1653465912184_368"
+    }
+  ]
+}

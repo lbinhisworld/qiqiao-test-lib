@@ -1,0 +1,483 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-36",
+  "build_order": [
+    "a4d0a189103bf5ec2bb0615d22dd32ed",
+    "a90725334efcf9e21c0f5caa51690028",
+    "ae72f8d4c68dcc218db7597938670dd2",
+    "b77b4c65d857baf53033e51fb1877e6f"
+  ],
+  "form_count": 4,
+  "forms": [
+    {
+      "form_id": "a4d0a189103bf5ec2bb0615d22dd32ed",
+      "form_name": "绩效考核",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1662451528704_15778",
+          "field_name": "单号",
+          "title": "单号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451708498_47437",
+          "field_name": "考核月",
+          "title": "考核月",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451570059_588819",
+          "field_name": "姓名",
+          "title": "被考核人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451573250_70798",
+          "field_name": "部门",
+          "title": "所属考核部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662453091870_409289",
+          "field_name": "考核模板",
+          "title": "考核模板",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a90725334efcf9e21c0f5caa51690028"
+          ]
+        },
+        {
+          "field_id": "key_1662453010943_307869",
+          "field_name": "考核评分明细",
+          "title": "考核评分明细",
+          "type": "multiFormAssociation",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "multiFormAssociation",
+          "target_form_ids": [
+            "ae72f8d4c68dcc218db7597938670dd2",
+            "b77b4c65d857baf53033e51fb1877e6f"
+          ]
+        },
+        {
+          "field_id": "key_1662453219465_233732",
+          "field_name": "自评总分",
+          "title": "自评总分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "AVERAGE(tablea4d0a189103bf5ec2bb0615d22dd32ed.key_1662453010943_307869.key_1662452810468_96587)",
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662453244024_246994",
+          "field_name": "评分总分",
+          "title": "评分总分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "AVERAGE(tablea4d0a189103bf5ec2bb0615d22dd32ed.key_1662453010943_307869.key_1662452667161_81435)",
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451632075_74762",
+          "field_name": "绩效考核得分",
+          "title": "绩效考核得分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "SUM(tablea4d0a189103bf5ec2bb0615d22dd32ed.key_1662453010943_307869.key_1662452688609_396793)",
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "a90725334efcf9e21c0f5caa51690028",
+      "form_name": "考核模板",
+      "field_count": 6,
+      "fields": [
+        {
+          "field_id": "key_1662452038691_271675",
+          "field_name": "考核模板编号",
+          "title": "考核模板编号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452071378_143720",
+          "field_name": "考核模板名称",
+          "title": "考核模板名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452107774_711641",
+          "field_name": "考核部门",
+          "title": "考核部门",
+          "type": "multiDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452110207_63703",
+          "field_name": "被考核人范围",
+          "title": "被考核人范围",
+          "type": "multiUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452261849_515171",
+          "field_name": "考核指标明细",
+          "title": "考核指标明细",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "b77b4c65d857baf53033e51fb1877e6f"
+          ]
+        },
+        {
+          "field_id": "key_1662452148730_85287",
+          "field_name": "总权重",
+          "title": "总权重",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "SUM(tablea90725334efcf9e21c0f5caa51690028.key_1662452261849_515171.key_1662451452530_482140)*100",
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "ae72f8d4c68dcc218db7597938670dd2",
+      "form_name": "绩效考核评分",
+      "field_count": 10,
+      "fields": [
+        {
+          "field_id": "key_1662452568644_14258",
+          "field_name": "绩效考核",
+          "title": "绩效考核",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a4d0a189103bf5ec2bb0615d22dd32ed"
+          ]
+        },
+        {
+          "field_id": "key_1662452625950_10953",
+          "field_name": "考核指标",
+          "title": "考核指标",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "b77b4c65d857baf53033e51fb1877e6f"
+          ]
+        },
+        {
+          "field_id": "key_1662452568643_156839",
+          "field_name": "类别",
+          "title": "类别",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452568644_220901",
+          "field_name": "考核指标权重",
+          "title": "考核指标权重",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452568644_788467",
+          "field_name": "评分标准",
+          "title": "评分标准",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452810468_96587",
+          "field_name": "自评分",
+          "title": "自评分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452799649_40740",
+          "field_name": "情况说明",
+          "title": "情况说明",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452667161_81435",
+          "field_name": "考核评分",
+          "title": "考核评分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452873693_53111",
+          "field_name": "评语备注",
+          "title": "评语备注",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662452688609_396793",
+          "field_name": "考核得分",
+          "title": "考核得分",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "tableae72f8d4c68dcc218db7597938670dd2.key_1662452568644_220901*tableae72f8d4c68dcc218db7597938670dd2.key_1662452667161_81435",
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "b77b4c65d857baf53033e51fb1877e6f",
+      "form_name": "考核指标",
+      "field_count": 7,
+      "fields": [
+        {
+          "field_id": "key_1662452186735_142711",
+          "field_name": "考核模板",
+          "title": "考核模板",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a90725334efcf9e21c0f5caa51690028"
+          ]
+        },
+        {
+          "field_id": "key_1662451969997_103392",
+          "field_name": "类别",
+          "title": "类别",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451397636_189049",
+          "field_name": "考核指标",
+          "title": "考核指标",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451452530_482140",
+          "field_name": "考核指标权重",
+          "title": "考核指标权重",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662451979807_39685",
+          "field_name": "评分标准",
+          "title": "评分标准",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662516229932_13314",
+          "field_name": "适用部门",
+          "title": "考核部门",
+          "type": "multiDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662516227129_51973",
+          "field_name": "被考核范围",
+          "title": "被考核人范围",
+          "type": "multiUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 7,
+  "edges": [
+    {
+      "from_form_id": "ae72f8d4c68dcc218db7597938670dd2",
+      "to_form_id": "a4d0a189103bf5ec2bb0615d22dd32ed",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1662452568644_14258"
+    },
+    {
+      "from_form_id": "ae72f8d4c68dcc218db7597938670dd2",
+      "to_form_id": "b77b4c65d857baf53033e51fb1877e6f",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1662452625950_10953"
+    },
+    {
+      "from_form_id": "a90725334efcf9e21c0f5caa51690028",
+      "to_form_id": "b77b4c65d857baf53033e51fb1877e6f",
+      "edge_type": "subform",
+      "via_field_id": "key_1662452261849_515171"
+    },
+    {
+      "from_form_id": "b77b4c65d857baf53033e51fb1877e6f",
+      "to_form_id": "a90725334efcf9e21c0f5caa51690028",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1662452186735_142711"
+    },
+    {
+      "from_form_id": "a4d0a189103bf5ec2bb0615d22dd32ed",
+      "to_form_id": "a90725334efcf9e21c0f5caa51690028",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1662453091870_409289"
+    },
+    {
+      "from_form_id": "a4d0a189103bf5ec2bb0615d22dd32ed",
+      "to_form_id": "ae72f8d4c68dcc218db7597938670dd2",
+      "edge_type": "multiFormAssociation",
+      "via_field_id": "key_1662453010943_307869"
+    },
+    {
+      "from_form_id": "a4d0a189103bf5ec2bb0615d22dd32ed",
+      "to_form_id": "b77b4c65d857baf53033e51fb1877e6f",
+      "edge_type": "multiFormAssociation",
+      "via_field_id": "key_1662453010943_307869"
+    }
+  ]
+}

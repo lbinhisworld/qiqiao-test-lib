@@ -1,0 +1,538 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-37",
+  "build_order": [
+    "69ba69063af66428329f99e3",
+    "a5344990d48344ea9ffc75cac0f22163",
+    "ac2d56b7189f46da83563ee2d9bf642a",
+    "be0d8be21b8d4956a62dde40940095bc"
+  ],
+  "form_count": 4,
+  "forms": [
+    {
+      "form_id": "69ba69063af66428329f99e3",
+      "form_name": "考勤月报",
+      "field_count": 13,
+      "fields": [
+        {
+          "field_id": "key_1773987934018_155292",
+          "field_name": "考勤月份",
+          "title": "考勤月份",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987946102_141838",
+          "field_name": "人员",
+          "title": "人员",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987954258_37243",
+          "field_name": "部门",
+          "title": "部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987960057_110521",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987964633_122696",
+          "field_name": "应出勤天数",
+          "title": "应出勤天数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987972125_42360",
+          "field_name": "实际出勤天数",
+          "title": "实际出勤天数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987986764_361756",
+          "field_name": "标准工作时长",
+          "title": "标准工作时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773987980528_3232",
+          "field_name": "请假时长",
+          "title": "请假时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773988006237_10441",
+          "field_name": "迟到时长",
+          "title": "迟到时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773988014691_22805",
+          "field_name": "早退时长",
+          "title": "早退时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773988022129_38626",
+          "field_name": "旷工时长",
+          "title": "旷工时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773988050775_584759",
+          "field_name": "加班时长",
+          "title": "加班时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773988064910_195717",
+          "field_name": "考勤日报",
+          "title": "考勤日报",
+          "type": "relatedQuery",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "relatedQuery",
+          "target_form_ids": [
+            "a5344990d48344ea9ffc75cac0f22163"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "a5344990d48344ea9ffc75cac0f22163",
+      "form_name": "考勤日报",
+      "field_count": 13,
+      "fields": [
+        {
+          "field_id": "key_1772087999742_138556",
+          "field_name": "日报编号",
+          "title": "日报编号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088064623_36855",
+          "field_name": "考勤日期",
+          "title": "考勤日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088362774_58691",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088504991_562292",
+          "field_name": "部门",
+          "title": "部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088584359_344957",
+          "field_name": "第一次打卡",
+          "title": "第一次打卡（上班）",
+          "type": "time",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088596088_462048",
+          "field_name": "第二次打卡",
+          "title": "第二次打卡",
+          "type": "time",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088607537_74480",
+          "field_name": "第三次打卡",
+          "title": "第三次打卡",
+          "type": "time",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088626569_647668",
+          "field_name": "第四次打卡",
+          "title": "第四次打卡（下班)",
+          "type": "time",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772090511144_364316",
+          "field_name": "打卡次数",
+          "title": "打卡次数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088803763_293234",
+          "field_name": "实际工作时长",
+          "title": "实际工作时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772088784541_496912",
+          "field_name": "标准工作时长",
+          "title": "标准工作时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772092167631_15679",
+          "field_name": "考勤状态信息",
+          "title": "考勤状态信息",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "ac2d56b7189f46da83563ee2d9bf642a"
+          ]
+        },
+        {
+          "field_id": "key_1772092240347_189808",
+          "field_name": "考勤假勤信息",
+          "title": "考勤假勤信息",
+          "type": "subform",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "subform",
+          "target_form_ids": [
+            "be0d8be21b8d4956a62dde40940095bc"
+          ]
+        }
+      ]
+    },
+    {
+      "form_id": "ac2d56b7189f46da83563ee2d9bf642a",
+      "form_name": "考勤状态信息",
+      "field_count": 4,
+      "fields": [
+        {
+          "field_id": "key_1772091271887_41192",
+          "field_name": "所属考勤日报",
+          "title": "所属考勤日报",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a5344990d48344ea9ffc75cac0f22163"
+          ]
+        },
+        {
+          "field_id": "key_1772091363850_246563",
+          "field_name": "状态",
+          "title": "状态",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "迟到",
+              "value": "1"
+            },
+            {
+              "label": "早退",
+              "value": "2"
+            },
+            {
+              "label": "缺卡",
+              "value": "3"
+            },
+            {
+              "label": "旷工",
+              "value": "4"
+            },
+            {
+              "label": "加班",
+              "value": "5"
+            },
+            {
+              "label": "正常",
+              "value": "6"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772091968844_166609",
+          "field_name": "异常次数",
+          "title": "异常次数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772091989811_133620",
+          "field_name": "异常时长",
+          "title": "异常时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "be0d8be21b8d4956a62dde40940095bc",
+      "form_name": "考勤日报假勤信息",
+      "field_count": 4,
+      "fields": [
+        {
+          "field_id": "key_1772091524770_86508",
+          "field_name": "所属考勤日报",
+          "title": "所属考勤日报",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "a5344990d48344ea9ffc75cac0f22163"
+          ]
+        },
+        {
+          "field_id": "key_1772091544663_40995",
+          "field_name": "类型",
+          "title": "类型",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "请假",
+              "value": "1"
+            },
+            {
+              "label": "补卡",
+              "value": "2"
+            },
+            {
+              "label": "出差",
+              "value": "3"
+            },
+            {
+              "label": "外出",
+              "value": "4"
+            },
+            {
+              "label": "外勤",
+              "value": "5"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772091738716_256594",
+          "field_name": "当日假勤次数",
+          "title": "当日假勤次数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1772091757548_224642",
+          "field_name": "当日假勤时长",
+          "title": "当日假勤时长",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 5,
+  "edges": [
+    {
+      "from_form_id": "69ba69063af66428329f99e3",
+      "to_form_id": "a5344990d48344ea9ffc75cac0f22163",
+      "edge_type": "relatedQuery",
+      "via_field_id": "key_1773988064910_195717"
+    },
+    {
+      "from_form_id": "a5344990d48344ea9ffc75cac0f22163",
+      "to_form_id": "ac2d56b7189f46da83563ee2d9bf642a",
+      "edge_type": "subform",
+      "via_field_id": "key_1772092167631_15679"
+    },
+    {
+      "from_form_id": "a5344990d48344ea9ffc75cac0f22163",
+      "to_form_id": "be0d8be21b8d4956a62dde40940095bc",
+      "edge_type": "subform",
+      "via_field_id": "key_1772092240347_189808"
+    },
+    {
+      "from_form_id": "be0d8be21b8d4956a62dde40940095bc",
+      "to_form_id": "a5344990d48344ea9ffc75cac0f22163",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1772091524770_86508"
+    },
+    {
+      "from_form_id": "ac2d56b7189f46da83563ee2d9bf642a",
+      "to_form_id": "a5344990d48344ea9ffc75cac0f22163",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1772091271887_41192"
+    }
+  ]
+}

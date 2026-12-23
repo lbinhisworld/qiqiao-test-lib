@@ -1,0 +1,393 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-32",
+  "build_order": [
+    "ff3c8ac9ad044826860d29afed12d60e",
+    "f7ae87b2756845ac85fa9d4d28212211"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "ff3c8ac9ad044826860d29afed12d60e",
+      "form_name": "合同信息管理",
+      "field_count": 20,
+      "fields": [
+        {
+          "field_id": "key_1634103626643_464418",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103628192_33698",
+          "field_name": "性别",
+          "title": "性别",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634105312991_74330",
+          "field_name": "出生日期",
+          "title": "出生日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103704437_235983",
+          "field_name": "单行文本1",
+          "title": "籍贯",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1635301593854_537409",
+          "field_name": "身份证号",
+          "title": "身份证号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1635301611764_11284",
+          "field_name": "银行卡号",
+          "title": "银行卡号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103726354_74166",
+          "field_name": "所属银行",
+          "title": "所属银行",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103739668_53290",
+          "field_name": "开户地",
+          "title": "开户地",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103749234_428403",
+          "field_name": "基本工资",
+          "title": "基本工资（月薪）",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103767435_537923",
+          "field_name": "任职日期",
+          "title": "任职日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103777483_80472",
+          "field_name": "离职日期",
+          "title": "离职日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103783766_120849",
+          "field_name": "手机号码",
+          "title": "手机号码",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564171105_49772",
+          "field_name": "职位",
+          "title": "职位",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564307583_339782",
+          "field_name": "岗位津贴",
+          "title": "岗位津贴",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564322463_13858",
+          "field_name": "值班费",
+          "title": "值班费",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564293264_91129",
+          "field_name": "住宿补贴",
+          "title": "住宿补贴",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564331930_51653",
+          "field_name": "餐补",
+          "title": "餐补",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564342261_2052",
+          "field_name": "交通补助",
+          "title": "交通补助",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564355159_688674",
+          "field_name": "话补",
+          "title": "话补",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642564361105_198369",
+          "field_name": "社保补贴",
+          "title": "社保补贴",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "f7ae87b2756845ac85fa9d4d28212211",
+      "form_name": "绩效信息管理",
+      "field_count": 9,
+      "fields": [
+        {
+          "field_id": "key_1634526083169_226480",
+          "field_name": "绩效日期",
+          "title": "绩效月份",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1642583773255_1390",
+          "field_name": "姓名1",
+          "title": "姓名",
+          "type": "foreignSelection",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "ff3c8ac9ad044826860d29afed12d60e"
+          ]
+        },
+        {
+          "field_id": "key_1634103991203_46142",
+          "field_name": "奖惩类型",
+          "title": "奖惩类型",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "奖励",
+              "value": "1"
+            },
+            {
+              "label": "惩罚",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634103978201_475660",
+          "field_name": "姓名",
+          "title": "姓名",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634104029802_597375",
+          "field_name": "事件标题",
+          "title": "事件标题",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634104042809_342335",
+          "field_name": "惩奖分数",
+          "title": "惩奖分数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634104070966_188733",
+          "field_name": "附件上传",
+          "title": "附件上传",
+          "type": "fileupload",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634104093681_323727",
+          "field_name": "备注事宜",
+          "title": "备注事宜",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1634104107689_153039",
+          "field_name": "审批人",
+          "title": "审批人",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 1,
+  "edges": [
+    {
+      "from_form_id": "f7ae87b2756845ac85fa9d4d28212211",
+      "to_form_id": "ff3c8ac9ad044826860d29afed12d60e",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1642583773255_1390"
+    }
+  ]
+}

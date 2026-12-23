@@ -1,0 +1,360 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-31",
+  "build_order": [
+    "c427425df6eb4de1b86c1fc7fdaa2bd1",
+    "c1f59602a7bd48aaac8745d41d7993f0"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "c427425df6eb4de1b86c1fc7fdaa2bd1",
+      "form_name": "基地直发明细",
+      "field_count": 12,
+      "fields": [
+        {
+          "field_id": "key_1650880962472_54998",
+          "field_name": "billcode",
+          "title": "单号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650869936581_8439",
+          "field_name": "billtype",
+          "title": "单据类型",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868477489_180073",
+          "field_name": "mattypel3name",
+          "title": "窗型",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868523597_106656",
+          "field_name": "matcode",
+          "title": "物料编码",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868539615_125224",
+          "field_name": "matname",
+          "title": "物料名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868582279_32770",
+          "field_name": "qty",
+          "title": "数量",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868642766_56760",
+          "field_name": "orderno",
+          "title": "批号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868685903_46409",
+          "field_name": "unitbasic",
+          "title": "库存单位",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1651219318054_28988",
+          "field_name": "实际收获数量",
+          "title": "实际收货数量",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868747145_467517",
+          "field_name": "model",
+          "title": "规格",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650868781386_167795",
+          "field_name": "model2",
+          "title": "规格2",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1654562734065_189573",
+          "field_name": "spmemo",
+          "title": "物料进度备注",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "c1f59602a7bd48aaac8745d41d7993f0",
+      "form_name": "基地直发",
+      "field_count": 15,
+      "fields": [
+        {
+          "field_id": "key_1650765263405_167428",
+          "field_name": "billcode",
+          "title": "单号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769198757_10444",
+          "field_name": "billtype",
+          "title": "单据类型",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769304901_90480",
+          "field_name": "engineer",
+          "title": "工程名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769413687_181562",
+          "field_name": "delivertime",
+          "title": "出货时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769747829_164848",
+          "field_name": "orderno",
+          "title": "销售订单",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769650943_36724",
+          "field_name": "remarks",
+          "title": "备注",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769501879_57094",
+          "field_name": "carno",
+          "title": "车牌",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1650769573795_87681",
+          "field_name": "orderdate",
+          "title": "下单时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1651216777740_8528",
+          "field_name": "签收",
+          "title": "签收状态",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1654758084936_32160",
+          "field_name": "签收人",
+          "title": "签收人",
+          "type": "multiUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1652150568765_673596",
+          "field_name": "司机是否确认",
+          "title": "司机确认",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1652423730848_181800",
+          "field_name": "暂放区域",
+          "title": "暂放区域",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1652423745340_198957",
+          "field_name": "上楼区域",
+          "title": "上楼存放区域",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1652423802264_57594",
+          "field_name": "存放位置上传",
+          "title": "存放照片上传",
+          "type": "fileupload",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1654821828560_33098",
+          "field_name": "关联查询1",
+          "title": "明细表",
+          "type": "relatedQuery",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "relatedQuery",
+          "target_form_ids": [
+            "c427425df6eb4de1b86c1fc7fdaa2bd1"
+          ]
+        }
+      ]
+    }
+  ],
+  "edge_count": 1,
+  "edges": [
+    {
+      "from_form_id": "c1f59602a7bd48aaac8745d41d7993f0",
+      "to_form_id": "c427425df6eb4de1b86c1fc7fdaa2bd1",
+      "edge_type": "relatedQuery",
+      "via_field_id": "key_1654821828560_33098"
+    }
+  ]
+}

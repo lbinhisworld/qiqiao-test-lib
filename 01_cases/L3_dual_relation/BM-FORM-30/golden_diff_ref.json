@@ -1,0 +1,329 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-30",
+  "build_order": [
+    "c9f0e4f9000f47a18a3db51b720fa0b7",
+    "ab619c20ad414b8d986e4bc5939ff136"
+  ],
+  "form_count": 2,
+  "forms": [
+    {
+      "form_id": "c9f0e4f9000f47a18a3db51b720fa0b7",
+      "form_name": "资质台账",
+      "field_count": 11,
+      "fields": [
+        {
+          "field_id": "key_1773111597563_391071",
+          "field_name": "资质类型",
+          "title": "资质类型",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "公司资质",
+              "value": "1"
+            },
+            {
+              "label": "人员资质",
+              "value": "2"
+            },
+            {
+              "label": "知识产权资质",
+              "value": "3"
+            },
+            {
+              "label": "国保测证书",
+              "value": "4"
+            },
+            {
+              "label": "产品检测报告",
+              "value": "5"
+            },
+            {
+              "label": "用户项目证书",
+              "value": "6"
+            },
+            {
+              "label": "其他",
+              "value": "7"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112056158_17423",
+          "field_name": "所有人",
+          "title": "所有人",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1774602718736_108612",
+          "field_name": "资质状态",
+          "title": "资质状态",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "未过期",
+              "value": "1"
+            },
+            {
+              "label": "已过期",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773111578777_154140",
+          "field_name": "资质名称",
+          "title": "资质名称",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773111667939_540398",
+          "field_name": "资质编号",
+          "title": "资质编号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773111612228_392489",
+          "field_name": "是否可借阅",
+          "title": "是否可借阅",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "是",
+              "value": "1"
+            },
+            {
+              "label": "否",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773111960644_285864",
+          "field_name": "有效期_起",
+          "title": "有效期_起",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1774602751061_113563",
+          "field_name": "有效类型",
+          "title": "有效类型",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "有有效期",
+              "value": "1"
+            },
+            {
+              "label": "长期有效",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773111961913_471028",
+          "field_name": "有效期_止",
+          "title": "有效期_止",
+          "type": "date",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112007629_27074",
+          "field_name": "资质文件",
+          "title": "资质文件",
+          "type": "fileupload",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773111589451_756690",
+          "field_name": "说明",
+          "title": "说明",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    },
+    {
+      "form_id": "ab619c20ad414b8d986e4bc5939ff136",
+      "form_name": "资质申请",
+      "field_count": 8,
+      "fields": [
+        {
+          "field_id": "key_1773112186151_16089",
+          "field_name": "申请人",
+          "title": "申请人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112189092_278099",
+          "field_name": "申请日期",
+          "title": "申请日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112205689_59357",
+          "field_name": "关联资质",
+          "title": "关联资质",
+          "type": "foreignSelection",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": "foreignSelection",
+          "target_form_ids": [
+            "c9f0e4f9000f47a18a3db51b720fa0b7"
+          ]
+        },
+        {
+          "field_id": "key_1773112203215_46974",
+          "field_name": "申请事由",
+          "title": "申请事由",
+          "type": "textarea",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112232050_6629",
+          "field_name": "资质文件",
+          "title": "资质文件",
+          "type": "fileupload",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112242794_517",
+          "field_name": "可下载人员",
+          "title": "可下载人员",
+          "type": "multiUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1777000296861_188902",
+          "field_name": "下载权限关闭时间",
+          "title": "下载权限关闭时间",
+          "type": "datetime",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773112254330_218493",
+          "field_name": "是否已开下载权限",
+          "title": "是否已开下载权限",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "是",
+              "value": "1"
+            },
+            {
+              "label": "否",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 1,
+  "edges": [
+    {
+      "from_form_id": "ab619c20ad414b8d986e4bc5939ff136",
+      "to_form_id": "c9f0e4f9000f47a18a3db51b720fa0b7",
+      "edge_type": "foreignSelection",
+      "via_field_id": "key_1773112205689_59357"
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-34",
+  "tier": "L4_multi_comprehensive",
+  "source": {
+    "pkg_id": "PKG-23",
+    "zip_file": "202612152057871056.zip",
+    "domain_tag": "CRM类",
+    "app_name": "卓远CRM",
+    "form_ids": [
+      "e6b111296a6a4b30903ed50287a6df47",
+      "b49b49c9f0564c0a9904c5e67cdcc2ad",
+      "d292c8a9a039404082bc5452836cb97b"
+    ],
+    "form_names": [
+      "报价产品",
+      "报价单",
+      "选择报价产品"
+    ]
+  },
+  "metrics": {
+    "form_count": 3,
+    "field_count": 31,
+    "edge_count": 4,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": true,
+    "relation_edge_types": [
+      "foreignSelection",
+      "multiFormAssociation"
+    ],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "e6b111296a6a4b30903ed50287a6df47",
+    "b49b49c9f0564c0a9904c5e67cdcc2ad",
+    "d292c8a9a039404082bc5452836cb97b"
+  ],
+  "build_order_meta": {
+    "has_cycle": true,
+    "cycles": [
+      [
+        "b49b49c9f0564c0a9904c5e67cdcc2ad",
+        "d292c8a9a039404082bc5452836cb97b",
+        "b49b49c9f0564c0a9904c5e67cdcc2ad"
+      ]
+    ],
+    "cycle_rule": "检测到环：先输出无环前缀（Kahn），剩余环内节点按 form_id 字典序追加；执行方需允许环内表先建空壳再回填关联。"
+  },
+  "edges": [
+    {
+      "from_form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+      "to_form_id": "d292c8a9a039404082bc5452836cb97b",
+      "via_field_id": "key_1774577614308_485995",
+      "via_field_title": "选择报价产品",
+      "edge_type": "multiFormAssociation"
+    },
+    {
+      "from_form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+      "to_form_id": "e6b111296a6a4b30903ed50287a6df47",
+      "via_field_id": "key_1774577614308_485995",
+      "via_field_title": "选择报价产品",
+      "edge_type": "multiFormAssociation"
+    },
+    {
+      "from_form_id": "d292c8a9a039404082bc5452836cb97b",
+      "to_form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+      "via_field_id": "key_1774577436407_90156",
+      "via_field_title": "报价单",
+      "edge_type": "foreignSelection"
+    },
+    {
+      "from_form_id": "d292c8a9a039404082bc5452836cb97b",
+      "to_form_id": "e6b111296a6a4b30903ed50287a6df47",
+      "via_field_id": "key_1774577438780_548377",
+      "via_field_title": "产品名称",
+      "edge_type": "foreignSelection"
+    }
+  ],
+  "forms_spec": [
+    {
+      "form_id": "e6b111296a6a4b30903ed50287a6df47",
+      "form_name": "报价产品",
+      "form_type": "PRIVATE",
+      "field_count": 13,
+      "fields": [
+        {
+          "field_id": "key_1770196736841_66904",
+          "field_name": "报价产品",
+          "title": "报价产品",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1770196824327_361840",
+          "field_name": "产品图片",
+          "title": "产品图片",
+          "type": "imageUpload",
+          "type_label": "图片上传",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432396868_700741",
+          "field_name": "产品型号",
+          "title": "产品型号",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432398452_73081",
+          "field_name": "产品功率",
+          "title": "产品功率",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432399775_305252",
+          "field_name": "产品净重",
+          "title": "产品净重",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774578853087_317547",
+          "field_name": "产品承重",
+          "title": "产品承重",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432401348_527886",
+          "field_name": "产品尺寸",
+          "title": "产品尺寸",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432439443_84246",
+          "field_name": "系统配置",
+          "title": "系统配置",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432448301_51349",
+          "field_name": "游戏数量",
+          "title": "游戏数量",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432446436_59344",
+          "field_name": "电脑配置",
+          "title": "电脑配置",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432468123_1206",
+          "field_name": "眼镜配置",
+          "title": "眼镜配置",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432482532_22650",
+          "field_name": "玩家数量",
+          "title": "玩家数量",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774432491628_593744",
+          "field_name": "其他",
+          "title": "其他",
+          "type": "textarea",
+          "type_label": "多行文本",
+          "required": false
+        }
+      ]
+    },
+    {
+      "form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+      "form_name": "报价单",
+      "form_type": "PRIVATE",
+      "field_count": 3,
+      "fields": [
+        {
+          "field_id": "key_1774577402253_64818",
+          "field_name": "报价单号",
+          "title": "报价单号",
+          "type": "generateCode",
+          "type_label": "流水号",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577614308_485995",
+          "field_name": "选择报价产品",
+          "title": "选择报价产品",
+          "type": "multiFormAssociation",
+          "type_label": "多表关联",
+          "required": true,
+          "relation": {
+            "relation_type": "multiFormAssociation",
+            "target_form_ids": [
+              "d292c8a9a039404082bc5452836cb97b",
+              "e6b111296a6a4b30903ed50287a6df47"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": null,
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1774583593509_104683",
+          "field_name": "报价单",
+          "title": "报价单",
+          "type": "fileupload",
+          "type_label": "附件",
+          "required": false
+        }
+      ]
+    },
+    {
+      "form_id": "d292c8a9a039404082bc5452836cb97b",
+      "form_name": "选择报价产品",
+      "form_type": "PRIVATE",
+      "field_count": 15,
+      "fields": [
+        {
+          "field_id": "key_1774577436407_90156",
+          "field_name": "报价单",
+          "title": "报价单",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": false,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "b49b49c9f0564c0a9904c5e67cdcc2ad"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1774577402253_64818",
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1774577438780_548377",
+          "field_name": "产品名称",
+          "title": "产品名称",
+          "type": "foreignSelection",
+          "type_label": "外键选择",
+          "required": false,
+          "relation": {
+            "relation_type": "foreignSelection",
+            "target_form_ids": [
+              "e6b111296a6a4b30903ed50287a6df47"
+            ],
+            "association_type": "formInSameApplication",
+            "related_field": "key_1770196736841_66904",
+            "display_fields": [],
+            "write_mappings": []
+          }
+        },
+        {
+          "field_id": "key_1774577129366_7518170",
+          "field_name": "报价产品",
+          "title": "报价产品",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1774577129366_9188141",
+          "field_name": "产品图片",
+          "title": "产品图片",
+          "type": "imageUpload",
+          "type_label": "图片上传",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_3332452",
+          "field_name": "产品型号",
+          "title": "产品型号",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_2026433",
+          "field_name": "产品功率",
+          "title": "产品功率",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_4137374",
+          "field_name": "产品净重",
+          "title": "产品净重",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774578891036_42955",
+          "field_name": "产品承重",
+          "title": "产品承重",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_989375",
+          "field_name": "产品尺寸",
+          "title": "产品尺寸",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_3356686",
+          "field_name": "系统配置",
+          "title": "系统配置",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_5754097",
+          "field_name": "游戏数量",
+          "title": "游戏数量",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_4116758",
+          "field_name": "电脑配置",
+          "title": "电脑配置",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129366_5213819",
+          "field_name": "眼镜配置",
+          "title": "眼镜配置",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577129367_3125890",
+          "field_name": "玩家数量",
+          "title": "玩家数量",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1774577185750_579493",
+          "field_name": "其他",
+          "title": "其他",
+          "type": "textarea",
+          "type_label": "多行文本",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 3,
+    "forms": [
+      {
+        "form_id": "e6b111296a6a4b30903ed50287a6df47",
+        "form_name": "报价产品",
+        "field_count": 13,
+        "fields": [
+          {
+            "field_id": "key_1770196736841_66904",
+            "field_name": "报价产品",
+            "title": "报价产品",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1770196824327_361840",
+            "field_name": "产品图片",
+            "title": "产品图片",
+            "type": "imageUpload",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432396868_700741",
+            "field_name": "产品型号",
+            "title": "产品型号",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432398452_73081",
+            "field_name": "产品功率",
+            "title": "产品功率",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432399775_305252",
+            "field_name": "产品净重",
+            "title": "产品净重",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774578853087_317547",
+            "field_name": "产品承重",
+            "title": "产品承重",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432401348_527886",
+            "field_name": "产品尺寸",
+            "title": "产品尺寸",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432439443_84246",
+            "field_name": "系统配置",
+            "title": "系统配置",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432448301_51349",
+            "field_name": "游戏数量",
+            "title": "游戏数量",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432446436_59344",
+            "field_name": "电脑配置",
+            "title": "电脑配置",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432468123_1206",
+            "field_name": "眼镜配置",
+            "title": "眼镜配置",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432482532_22650",
+            "field_name": "玩家数量",
+            "title": "玩家数量",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774432491628_593744",
+            "field_name": "其他",
+            "title": "其他",
+            "type": "textarea",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      },
+      {
+        "form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+        "form_name": "报价单",
+        "field_count": 3,
+        "fields": [
+          {
+            "field_id": "key_1774577402253_64818",
+            "field_name": "报价单号",
+            "title": "报价单号",
+            "type": "generateCode",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577614308_485995",
+            "field_name": "选择报价产品",
+            "title": "选择报价产品",
+            "type": "multiFormAssociation",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "multiFormAssociation",
+              "target_form_ids": [
+                "d292c8a9a039404082bc5452836cb97b",
+                "e6b111296a6a4b30903ed50287a6df47"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1774583593509_104683",
+            "field_name": "报价单",
+            "title": "报价单",
+            "type": "fileupload",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      },
+      {
+        "form_id": "d292c8a9a039404082bc5452836cb97b",
+        "form_name": "选择报价产品",
+        "field_count": 15,
+        "fields": [
+          {
+            "field_id": "key_1774577436407_90156",
+            "field_name": "报价单",
+            "title": "报价单",
+            "type": "foreignSelection",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "b49b49c9f0564c0a9904c5e67cdcc2ad"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1774577438780_548377",
+            "field_name": "产品名称",
+            "title": "产品名称",
+            "type": "foreignSelection",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": {
+              "relation_type": "foreignSelection",
+              "target_form_ids": [
+                "e6b111296a6a4b30903ed50287a6df47"
+              ],
+              "display_fields": [],
+              "write_mappings": []
+            }
+          },
+          {
+            "field_id": "key_1774577129366_7518170",
+            "field_name": "报价产品",
+            "title": "报价产品",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_9188141",
+            "field_name": "产品图片",
+            "title": "产品图片",
+            "type": "imageUpload",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_3332452",
+            "field_name": "产品型号",
+            "title": "产品型号",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_2026433",
+            "field_name": "产品功率",
+            "title": "产品功率",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_4137374",
+            "field_name": "产品净重",
+            "title": "产品净重",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774578891036_42955",
+            "field_name": "产品承重",
+            "title": "产品承重",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_989375",
+            "field_name": "产品尺寸",
+            "title": "产品尺寸",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_3356686",
+            "field_name": "系统配置",
+            "title": "系统配置",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_5754097",
+            "field_name": "游戏数量",
+            "title": "游戏数量",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_4116758",
+            "field_name": "电脑配置",
+            "title": "电脑配置",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129366_5213819",
+            "field_name": "眼镜配置",
+            "title": "眼镜配置",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577129367_3125890",
+            "field_name": "玩家数量",
+            "title": "玩家数量",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1774577185750_579493",
+            "field_name": "其他",
+            "title": "其他",
+            "type": "textarea",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from_form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+        "to_form_id": "d292c8a9a039404082bc5452836cb97b",
+        "via_field_id": "key_1774577614308_485995",
+        "via_field_title": "选择报价产品",
+        "edge_type": "multiFormAssociation"
+      },
+      {
+        "from_form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+        "to_form_id": "e6b111296a6a4b30903ed50287a6df47",
+        "via_field_id": "key_1774577614308_485995",
+        "via_field_title": "选择报价产品",
+        "edge_type": "multiFormAssociation"
+      },
+      {
+        "from_form_id": "d292c8a9a039404082bc5452836cb97b",
+        "to_form_id": "b49b49c9f0564c0a9904c5e67cdcc2ad",
+        "via_field_id": "key_1774577436407_90156",
+        "via_field_title": "报价单",
+        "edge_type": "foreignSelection"
+      },
+      {
+        "from_form_id": "d292c8a9a039404082bc5452836cb97b",
+        "to_form_id": "e6b111296a6a4b30903ed50287a6df47",
+        "via_field_id": "key_1774577438780_548377",
+        "via_field_title": "产品名称",
+        "edge_type": "foreignSelection"
+      }
+    ],
+    "build_order": [
+      "e6b111296a6a4b30903ed50287a6df47",
+      "b49b49c9f0564c0a9904c5e67cdcc2ad",
+      "d292c8a9a039404082bc5452836cb97b"
+    ]
+  }
+}

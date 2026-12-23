@@ -789,6 +789,136 @@ def golden_diff_ref_from_case(case: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+# ---- L3/L4 追加选题的结构去重（忽略源 ID 差异，且不依赖 build_order 中并列分支的先后）----
+_SRC_ID_RE = re.compile(
+    r"table[0-9a-f]{24,32}|key_\d+_\d+|col_\d+_\d+|(?<![0-9A-Za-z_])[0-9a-f]{24,32}(?![0-9A-Za-z_])"
+)
+
+
+def _norm_ids(x: Any) -> Any:
+    if isinstance(x, str):
+        return _SRC_ID_RE.sub("<ID>", x)
+    if isinstance(x, list):
+        return [_norm_ids(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _norm_ids(v) for k, v in x.items()}
+    return x
+
+
+def _ordered_structure_sig(fields_by_id: Dict[str, list], order: List[str], edges: List[dict]) -> str:
+    """按给定表顺序生成结构签名：字段名、类型、必填、选项、公式、可见/可用条件、外键过滤、
+    关联类型与目标、显示/写入映射、子表关系；公式与条件中的源 ID 归一化；
+    关联目标表与关联字段改写为「表在顺序中的位置 + 字段名 + 类型」。"""
+    pos = {fid: i for i, fid in enumerate(order)}
+    fmap = {}
+    for fid in order:
+        for f in fields_by_id[fid]:
+            fmap[f["field_id"]] = [pos[fid], f.get("field_name"), f.get("type")]
+
+    def ref_field(k: Any) -> Any:
+        if k in (None, ""):
+            return k
+        return fmap.get(k, "<EXT>")
+
+    def ref_form(t: Any) -> Any:
+        return pos.get(t, "<EXT>")
+
+    out_forms = []
+    for fid in order:
+        rows = []
+        for f in fields_by_id[fid]:
+            rel = f.get("relation")
+            relsig = None
+            if rel:
+                relsig = {
+                    "relation_type": rel.get("relation_type"),
+                    "targets": [ref_form(t) for t in (rel.get("target_form_ids") or [])],
+                    "association_type": rel.get("association_type"),
+                    "related_field": ref_field(rel.get("related_field")),
+                    "display_fields": [
+                        {
+                            "field": ref_field(df.get("id")),
+                            "widgetType": df.get("widgetType"),
+                            "permissionType": df.get("permissionType"),
+                        }
+                        for df in (rel.get("display_fields") or [])
+                    ],
+                    "write_mappings": [
+                        {
+                            k: (ref_field(v) if isinstance(v, str) and (v.startswith("key_") or v.startswith("col_")) else _norm_ids(v))
+                            for k, v in wm.items()
+                        }
+                        for wm in (rel.get("write_mappings") or [])
+                    ],
+                }
+            rows.append({
+                "field_name": f.get("field_name"),
+                "type": f.get("type"),
+                "required": f.get("required"),
+                "options": _norm_ids(f.get("options")),
+                "formula": _norm_ids(f.get("formula")),
+                "usage_condition": _norm_ids(f.get("usage_condition")),
+                "filter_conditions": _norm_ids(f.get("filter_conditions")),
+                "relation": relsig,
+            })
+        out_forms.append(rows)
+    es = sorted(
+        [
+            [
+                pos.get(e["from_form_id"], "<EXT>"),
+                pos.get(e["to_form_id"], "<EXT>"),
+                e["edge_type"],
+                (fmap.get(e.get("via_field_id")) or [None, None])[1],
+            ]
+            for e in edges
+        ],
+        key=lambda x: json.dumps(x, ensure_ascii=False),
+    )
+    return json.dumps({"forms": out_forms, "edges": es}, ensure_ascii=False, sort_keys=True)
+
+
+def structure_sig_normalized(fields_by_id: Dict[str, list], ids: List[str], edges: List[dict], order: List[str]) -> str:
+    """与表顺序无关的结构签名：先按图结构给各表着色分组，再枚举同组内表的排列，取字典序最小签名。
+    排列数过大时退回按 build_order 的签名。"""
+    import itertools
+    import math
+
+    def h(x: str) -> str:
+        return hashlib.sha1(x.encode("utf-8")).hexdigest()[:16]
+
+    col = {
+        fid: h(json.dumps([[f.get("field_name"), f.get("type"), f.get("required")] for f in fields_by_id[fid]], ensure_ascii=False))
+        for fid in ids
+    }
+    idset = set(ids)
+    for _ in range(len(ids) + 1):
+        new = {}
+        for fid in ids:
+            nb = sorted(
+                [("out", e["edge_type"], col[e["to_form_id"]]) for e in edges if e["from_form_id"] == fid and e["to_form_id"] in idset]
+                + [("in", e["edge_type"], col[e["from_form_id"]]) for e in edges if e["to_form_id"] == fid and e["from_form_id"] in idset],
+                key=repr,
+            )
+            new[fid] = h(json.dumps([col[fid], nb], ensure_ascii=False))
+        col = new
+    classes: Dict[str, List[str]] = {}
+    for fid in ids:
+        classes.setdefault(col[fid], []).append(fid)
+    keys = sorted(classes)
+    total = 1
+    for k in keys:
+        total *= math.factorial(len(classes[k]))
+    if total > 200000:
+        return "FALLBACK:" + _ordered_structure_sig(fields_by_id, order, edges)
+    best = None
+    for combo in itertools.product(*[list(itertools.permutations(classes[k])) for k in keys]):
+        o = [f for grp in combo for f in grp]
+        s = _ordered_structure_sig(fields_by_id, o, edges)
+        if best is None or s < best:
+            best = s
+    return best or ""
+
+
 TIER_DIRS = {
     "L1_single_basic": "L1_single_basic",
     "L2_single_advanced": "L2_single_advanced",
@@ -801,8 +931,10 @@ CASE_IDS = {
     "L1_single_basic": ["BM-FORM-01", "BM-FORM-02"] + [f"BM-FORM-{i:02d}" for i in range(9, 17)],
     # L2 扩充至 10 个：保留 BM-FORM-03/04，追加 BM-FORM-17..BM-FORM-24（不占用或重排已有编号）
     "L2_single_advanced": ["BM-FORM-03", "BM-FORM-04"] + [f"BM-FORM-{i:02d}" for i in range(17, 25)],
-    "L3_dual_relation": ["BM-FORM-05", "BM-FORM-06"],
-    "L4_multi_comprehensive": ["BM-FORM-07", "BM-FORM-08"],
+    # L3 扩充至 10 个：保留 BM-FORM-05/06，追加 BM-FORM-25..BM-FORM-32
+    "L3_dual_relation": ["BM-FORM-05", "BM-FORM-06"] + [f"BM-FORM-{i:02d}" for i in range(25, 33)],
+    # L4 扩充至 10 个：保留 BM-FORM-07/08，追加 BM-FORM-33..BM-FORM-40
+    "L4_multi_comprehensive": ["BM-FORM-07", "BM-FORM-08"] + [f"BM-FORM-{i:02d}" for i in range(33, 41)],
 }
 
 
@@ -899,7 +1031,7 @@ def main() -> int:
         candidates[t].sort(key=lambda c: c["key"])
 
     # Sample: prefer diversity across packages; take first N unique pkgs per tier
-    # N = 各梯度编号数（L3~L4 为 2；L1、L2 为 10）。每个梯度先按原规则取前 2 个，
+    # N = 各梯度编号数（L1~L4 均为 10）。每个梯度先按原规则取前 2 个，
     # 再按同一排序继续补足到 N：优先尚未用于该梯度的不同 pkg_id，不足时再按序从同一包补足；
     # 已被任何已选 Case 使用的同一张表（同 pkg_id + form_id）不再选取。
     selected: List[dict] = []
@@ -987,6 +1119,14 @@ def main() -> int:
     # L2 追加时跳过与已选 L2 物理结构相同的候选：
     # 字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致（按字面比较，不归一化表 ID）。
     STRUCT_DEDUP_TIERS = {"L2_single_advanced"}
+    # L3/L4 追加时：忽略源 ID 差异的结构去重（见 structure_sig_normalized）
+    NORM_DEDUP_TIERS = {"L3_dual_relation", "L4_multi_comprehensive"}
+
+    def norm_sig(c: dict) -> str:
+        return structure_sig_normalized(
+            {fid: c["forms"][fid]["fields"] for fid in c["form_ids"]},
+            list(c["form_ids"]), c["edges"], c["topo"]["build_order"],
+        )
     skipped_duplicates: Dict[str, list] = {}
 
     def structure_sig(c: dict) -> str:
@@ -1006,17 +1146,28 @@ def main() -> int:
             pool = sample_pool(tier, raw_pool)
             used_pkgs = {c["pkg_id"] for c in picked}
             dedup = tier in STRUCT_DEDUP_TIERS
+            ndedup = tier in NORM_DEDUP_TIERS
             seen_sigs = {structure_sig(c) for c in picked} if dedup else set()
+            seen_norm = {norm_sig(c) for c in picked} if ndedup else set()
 
             def available(c: dict) -> bool:
                 if any(c is p for p in picked) or (cand_forms(c) & used_forms):
                     return False
-                if dedup and structure_sig(c) in seen_sigs:
+                dup_hit = (dedup and structure_sig(c) in seen_sigs) or (ndedup and norm_sig(c) in seen_norm)
+                if dup_hit:
                     entry = {
                         "pkg_id": c["pkg_id"],
                         "form_ids": list(c["form_ids"]),
-                        "form_names": [c["forms"][f]["form_name"] for f in c["form_ids"]],
+                        "form_names": [c["forms"][f]["form_name"] for f in c["topo"]["build_order"]],
                     }
+                    if ndedup:
+                        s = norm_sig(c)
+                        m = next((p for p in picked if norm_sig(p) == s), None)
+                        if m is not None:
+                            entry["same_as"] = {
+                                "pkg_id": m["pkg_id"],
+                                "form_names": [m["forms"][f]["form_name"] for f in m["topo"]["build_order"]],
+                            }
                     lst = skipped_duplicates.setdefault(tier, [])
                     if entry not in lst:
                         lst.append(entry)
@@ -1028,6 +1179,8 @@ def main() -> int:
                 used_forms.update(cand_forms(c))
                 if dedup:
                     seen_sigs.add(structure_sig(c))
+                if ndedup:
+                    seen_norm.add(norm_sig(c))
 
             for c in pool:
                 if len(picked) >= target:
@@ -1048,14 +1201,16 @@ def main() -> int:
                 c["case_id"] = case_id
                 extra_selected.append(c)
             selection_log[tier]["picked"] = len(picked)
-            if dedup:
+            if dedup or ndedup:
                 selection_log[tier]["skipped_structure_duplicates"] = skipped_duplicates.get(tier, [])
             selection_log[tier]["rule"] = (
                 f"排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；"
                 f"先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 {target} 个，"
                 + "不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表"
                 + ("；L2 另跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、"
-                   "可见/可用条件原文按字段顺序一致），不硬塞重复题。" if dedup else "。")
+                   "可见/可用条件原文按字段顺序一致），不硬塞重复题。" if dedup else (
+                       "；另跳过与本梯度已选 Case 物理结构相同的候选（忽略公式/条件中嵌入的表 ID、字段 key 等源 ID，"
+                       "并忽略 build_order 中并列分支的先后），不硬塞重复题。" if ndedup else "。"))
                 +                 "过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；"
                 "L3 字段数>=5；L4 字段数>=8。"
             )
@@ -1126,7 +1281,7 @@ def main() -> int:
             "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
             "L3_dual_relation": "连通分量恰好 2 表",
             "L4_multi_comprehensive": "连通分量 >= 3 表",
-            "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表；L2 同样扩充到 10 个（BM-FORM-17..BM-FORM-24），并额外跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致）。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+            "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表；L2 同样扩充到 10 个（BM-FORM-17..BM-FORM-24），并额外跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致）；L3、L4 同样各扩充到 10 个（L3 为 BM-FORM-25..BM-FORM-32，L4 为 BM-FORM-33..BM-FORM-40），并跳过与本梯度已选 Case 物理结构相同的候选（忽略公式/条件中嵌入的表 ID、字段 key 等源 ID，并忽略 build_order 中并列分支的先后）。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
             "skip_form_regex": SKIP_FORM_NAME_RE.pattern,
             "relation_edge_types": sorted(RELATION_TYPES),
         },
