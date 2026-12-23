@@ -1,0 +1,152 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-11",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-17",
+    "zip_file": "202612151378861318.zip",
+    "domain_tag": "项目管理类",
+    "app_name": "研发项目管理系统",
+    "form_ids": [
+      "dcb4e5ebe43f4d2ebcaca826abb86f15"
+    ],
+    "form_names": [
+      "流程超时累计单"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "dcb4e5ebe43f4d2ebcaca826abb86f15"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "dcb4e5ebe43f4d2ebcaca826abb86f15",
+      "form_name": "流程超时累计单",
+      "form_type": "PRIVATE",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1648205178021_2322",
+          "field_name": "人员单选1",
+          "title": "人员单选1",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1648205180901_6354",
+          "field_name": "部门单选1",
+          "title": "部门单选1",
+          "type": "singleDepartmentSelect",
+          "type_label": "单选部门",
+          "required": false
+        },
+        {
+          "field_id": "key_1648205216906_76378",
+          "field_name": "流程名称",
+          "title": "流程名称",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1648205229046_658861",
+          "field_name": "超时次数",
+          "title": "超时次数",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1648258391885_126733",
+          "field_name": "日期时间",
+          "title": "日期时间",
+          "type": "datetime",
+          "type_label": "日期时间",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "dcb4e5ebe43f4d2ebcaca826abb86f15",
+        "form_name": "流程超时累计单",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1648205178021_2322",
+            "field_name": "人员单选1",
+            "title": "人员单选1",
+            "type": "singleUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1648205180901_6354",
+            "field_name": "部门单选1",
+            "title": "部门单选1",
+            "type": "singleDepartmentSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1648205216906_76378",
+            "field_name": "流程名称",
+            "title": "流程名称",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1648205229046_658861",
+            "field_name": "超时次数",
+            "title": "超时次数",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1648258391885_126733",
+            "field_name": "日期时间",
+            "title": "日期时间",
+            "type": "datetime",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "dcb4e5ebe43f4d2ebcaca826abb86f15"
+    ]
+  }
+}

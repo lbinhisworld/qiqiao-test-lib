@@ -24,17 +24,17 @@ qiqiao-test-lib/
 ├── README.md
 ├── SHA256MANIFEST.txt          # 基准题与 golden 哈希锁定
 ├── 00_schema/                  # Case / 跑分结果契约与梯度定义
-├── 01_cases/                   # 只读考题库（首期 8 题）
+├── 01_cases/                   # 只读考题库（共 16 题：L1 10 题，L2~L4 各 2 题）
 ├── 02_tools/                   # 零 Token 确定性脚本
 ├── 03_runs/                    # 三方跑分账本（空目录）
 └── 04_reports/                 # 汇总看板模板
 ```
 
-## 首期 8 题
+## 题库构成（共 16 题）
 
 | Case | 梯度 | 说明 |
 |---|---|---|
-| BM-FORM-01 / 02 | L1_single_basic | 单表基础 |
+| BM-FORM-01 / 02、BM-FORM-09 ~ BM-FORM-16 | L1_single_basic | 单表基础（共 10 题） |
 | BM-FORM-03 / 04 | L2_single_advanced | 单表进阶（公式/条件/高级控件） |
 | BM-FORM-05 / 06 | L3_dual_relation | 双表关联 |
 | BM-FORM-07 / 08 | L4_multi_comprehensive | 多表综合 |
@@ -46,6 +46,8 @@ qiqiao-test-lib/
 - `golden_diff_ref.json` — 导出 zip 静态 Diff 精简标准答案
 
 梯度阈值与抽样规则见 `00_schema/tier_definitions.md`（**本次构建采用的可复现规则**，非用户另行给定数字）。
+
+L1 扩充说明：首期 L1 为 BM-FORM-01 / 02。其后按同一确定性排序继续扩充到 10 个 L1：在已选 BM-FORM-01 / 02 之后，继续优先尚未用于 L1 的不同 `pkg_id`，不同包不足 10 个时再按排序从同一包补足；跳过已被任何已有 Case 使用的同一张表。新增 L1 编号从 BM-FORM-09 连续到 BM-FORM-16，BM-FORM-03 ~ BM-FORM-08 不重排。`case.v1.schema.json` 的 `case_id` 接受 `BM-FORM-NN`（两位数字）。
 
 ## 工具
 

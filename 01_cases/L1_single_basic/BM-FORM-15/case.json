@@ -1,0 +1,180 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-15",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-26",
+    "zip_file": "20261215396549489.zip",
+    "domain_tag": "CRM类",
+    "app_name": "CRM+【标准版】V1.0（0923）",
+    "form_ids": [
+      "a599a61e9d1b5e3f8755b30c3a818de0"
+    ],
+    "form_names": [
+      "业绩播报群机器人"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "a599a61e9d1b5e3f8755b30c3a818de0"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "a599a61e9d1b5e3f8755b30c3a818de0",
+      "form_name": "业绩播报群机器人",
+      "form_type": "PRIVATE",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1664502527493_190848",
+          "field_name": "群名称",
+          "title": "群名称",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1664502508499_153477",
+          "field_name": "群成员",
+          "title": "目标人员",
+          "type": "multiUserSelect",
+          "type_label": "多选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1664502538775_257281",
+          "field_name": "群机器人链接",
+          "title": "群机器人链接",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1664506168421_281590",
+          "field_name": "状态",
+          "title": "状态",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": false,
+          "options": [
+            {
+              "label": "启用",
+              "value": "1",
+              "isDefault": true,
+              "redacted": false
+            },
+            {
+              "label": "禁用",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        },
+        {
+          "field_id": "key_1664505921921_341575",
+          "field_name": "播报日期",
+          "title": "推送日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "a599a61e9d1b5e3f8755b30c3a818de0",
+        "form_name": "业绩播报群机器人",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1664502527493_190848",
+            "field_name": "群名称",
+            "title": "群名称",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1664502508499_153477",
+            "field_name": "群成员",
+            "title": "目标人员",
+            "type": "multiUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1664502538775_257281",
+            "field_name": "群机器人链接",
+            "title": "群机器人链接",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1664506168421_281590",
+            "field_name": "状态",
+            "title": "状态",
+            "type": "singleSelect",
+            "required": false,
+            "options": [
+              {
+                "label": "启用",
+                "value": "1",
+                "isDefault": true,
+                "redacted": false
+              },
+              {
+                "label": "禁用",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1664505921921_341575",
+            "field_name": "播报日期",
+            "title": "推送日期",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "a599a61e9d1b5e3f8755b30c3a818de0"
+    ]
+  }
+}

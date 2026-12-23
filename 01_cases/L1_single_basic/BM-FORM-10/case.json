@@ -1,0 +1,152 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-10",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-13",
+    "zip_file": "202612151036457016.zip",
+    "domain_tag": "CRM类",
+    "app_name": "制造CRM+",
+    "form_ids": [
+      "d79d38f76b41426eacb189ae02072296"
+    ],
+    "form_names": [
+      "辅助字段对应表"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "d79d38f76b41426eacb189ae02072296"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "d79d38f76b41426eacb189ae02072296",
+      "form_name": "辅助字段对应表",
+      "form_type": "PUBLIC",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1698809073941_692282",
+          "field_name": "选项id",
+          "title": "选项id",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1698809075658_790410",
+          "field_name": "选项名称",
+          "title": "选项名称",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1698810116788_65086",
+          "field_name": "辅助编码",
+          "title": "辅助编码",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1703129517161_80549",
+          "field_name": "分类",
+          "title": "分类",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1698810225035_202055",
+          "field_name": "备注",
+          "title": "备注",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "d79d38f76b41426eacb189ae02072296",
+        "form_name": "辅助字段对应表",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1698809073941_692282",
+            "field_name": "选项id",
+            "title": "选项id",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1698809075658_790410",
+            "field_name": "选项名称",
+            "title": "选项名称",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1698810116788_65086",
+            "field_name": "辅助编码",
+            "title": "辅助编码",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1703129517161_80549",
+            "field_name": "分类",
+            "title": "分类",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1698810225035_202055",
+            "field_name": "备注",
+            "title": "备注",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "d79d38f76b41426eacb189ae02072296"
+    ]
+  }
+}

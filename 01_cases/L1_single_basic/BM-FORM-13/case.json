@@ -1,0 +1,268 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-13",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-19",
+    "zip_file": "202612151522028985.zip",
+    "domain_tag": "CRM类",
+    "app_name": "爱克CRM+",
+    "form_ids": [
+      "68c8c207881800279d169027"
+    ],
+    "form_names": [
+      "工作日"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "68c8c207881800279d169027"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "68c8c207881800279d169027",
+      "form_name": "工作日",
+      "form_type": "PUBLIC",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1757987352605_720522",
+          "field_name": "年份",
+          "title": "年份",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1757987374051_3923",
+          "field_name": "日期",
+          "title": "日期",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1757987380057_31286",
+          "field_name": "星期",
+          "title": "星期",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": false,
+          "options": [
+            {
+              "label": "一",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "二",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "三",
+              "value": "3",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "四",
+              "value": "4",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "五",
+              "value": "5",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "六",
+              "value": "6",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "七",
+              "value": "7",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        },
+        {
+          "field_id": "key_1757987386781_252394",
+          "field_name": "是否工作日",
+          "title": "是否工作日",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": false,
+          "options": [
+            {
+              "label": "是",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "否",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "radio"
+        },
+        {
+          "field_id": "key_1757987392501_445075",
+          "field_name": "假期说明",
+          "title": "假期说明",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "68c8c207881800279d169027",
+        "form_name": "工作日",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1757987352605_720522",
+            "field_name": "年份",
+            "title": "年份",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1757987374051_3923",
+            "field_name": "日期",
+            "title": "日期",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1757987380057_31286",
+            "field_name": "星期",
+            "title": "星期",
+            "type": "singleSelect",
+            "required": false,
+            "options": [
+              {
+                "label": "一",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "二",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "三",
+                "value": "3",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "四",
+                "value": "4",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "五",
+                "value": "5",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "六",
+                "value": "6",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "七",
+                "value": "7",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1757987386781_252394",
+            "field_name": "是否工作日",
+            "title": "是否工作日",
+            "type": "singleSelect",
+            "required": false,
+            "options": [
+              {
+                "label": "是",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "否",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1757987392501_445075",
+            "field_name": "假期说明",
+            "title": "假期说明",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "68c8c207881800279d169027"
+    ]
+  }
+}

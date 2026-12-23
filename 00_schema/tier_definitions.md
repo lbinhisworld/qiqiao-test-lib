@@ -43,8 +43,9 @@
 2. 过滤后按元组升序排序：
    `(form_count, field_count, edge_count, pkg_id, ",".join(sorted(form_ids)))`
 3. 优先选取 **不同 `pkg_id`** 的前 2 个；不足则按序补足；再不足则回退到未过滤池。
+   - L1 扩充：在上述前 2 个之后，按同一排序继续优先 **尚未用于 L1 的不同 `pkg_id`**，补足到 10 个；不同包不足 10 个时，再按排序从同一包补足。跳过已被任何已选 Case 使用的同一张表（同 `pkg_id` + `form_id`）。
 4. 首期固定 Case ID：
-   - L1 → `BM-FORM-01`, `BM-FORM-02`
+   - L1 → `BM-FORM-01`, `BM-FORM-02`，扩充追加 `BM-FORM-09` ~ `BM-FORM-16`（`BM-FORM-03` ~ `BM-FORM-08` 不重排）
    - L2 → `BM-FORM-03`, `BM-FORM-04`
    - L3 → `BM-FORM-05`, `BM-FORM-06`
    - L4 → `BM-FORM-07`, `BM-FORM-08`

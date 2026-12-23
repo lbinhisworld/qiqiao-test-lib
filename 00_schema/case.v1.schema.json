@@ -18,7 +18,7 @@
     },
     "case_id": {
       "type": "string",
-      "pattern": "^BM-FORM-0[1-8]$"
+      "pattern": "^BM-FORM-[0-9]{2}$"
     },
     "tier": {
       "type": "string",

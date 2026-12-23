@@ -1,0 +1,152 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-14",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-21",
+    "zip_file": "202612151752599906.zip",
+    "domain_tag": "CRM类",
+    "app_name": "CRM（制造版）",
+    "form_ids": [
+      "e44848a360ac27b7b83fc4ad251c52cb"
+    ],
+    "form_names": [
+      "每日工作总结"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "e44848a360ac27b7b83fc4ad251c52cb"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "e44848a360ac27b7b83fc4ad251c52cb",
+      "form_name": "每日工作总结",
+      "form_type": "PRIVATE",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1662609112343_158319",
+          "field_name": "工作总结单号",
+          "title": "工作总结单号",
+          "type": "generateCode",
+          "type_label": "流水号",
+          "required": false
+        },
+        {
+          "field_id": "key_1662609143471_5024",
+          "field_name": "每日工作总结",
+          "title": "每日工作总结",
+          "type": "textarea",
+          "type_label": "多行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1662609214822_77864",
+          "field_name": "需要协调事项",
+          "title": "需要协调事项",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": true
+        },
+        {
+          "field_id": "key_1662609264476_926862",
+          "field_name": "请选择汇报对象",
+          "title": "汇报对象",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": true
+        },
+        {
+          "field_id": "key_1662609284385_32310",
+          "field_name": "汇报人",
+          "title": "汇报人",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "e44848a360ac27b7b83fc4ad251c52cb",
+        "form_name": "每日工作总结",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1662609112343_158319",
+            "field_name": "工作总结单号",
+            "title": "工作总结单号",
+            "type": "generateCode",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1662609143471_5024",
+            "field_name": "每日工作总结",
+            "title": "每日工作总结",
+            "type": "textarea",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1662609214822_77864",
+            "field_name": "需要协调事项",
+            "title": "需要协调事项",
+            "type": "textBox",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1662609264476_926862",
+            "field_name": "请选择汇报对象",
+            "title": "汇报对象",
+            "type": "singleUserSelect",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1662609284385_32310",
+            "field_name": "汇报人",
+            "title": "汇报人",
+            "type": "singleUserSelect",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "e44848a360ac27b7b83fc4ad251c52cb"
+    ]
+  }
+}

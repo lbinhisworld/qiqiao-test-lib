@@ -1,0 +1,152 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-12",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-18",
+    "zip_file": "202612151487669296.zip",
+    "domain_tag": "CRM类",
+    "app_name": "CRM【开发内测中】",
+    "form_ids": [
+      "acd3aa0c46b844c68281bd22fc4a6a2a"
+    ],
+    "form_names": [
+      "年假统计"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "acd3aa0c46b844c68281bd22fc4a6a2a"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "acd3aa0c46b844c68281bd22fc4a6a2a",
+      "form_name": "年假统计",
+      "form_type": "PRIVATE",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1779863203090_8310090",
+          "field_name": "col_1779863203090_8310090",
+          "title": "id-年假所属年度",
+          "type": "textBox",
+          "type_label": "单行文本",
+          "required": false
+        },
+        {
+          "field_id": "key_1779863208971_7166200",
+          "field_name": "col_1779863208971_7166200",
+          "title": "年假数据-年度",
+          "type": "date",
+          "type_label": "日期",
+          "required": true
+        },
+        {
+          "field_id": "key_1779863212604_1240511",
+          "field_name": "col_1779863212604_1240511",
+          "title": "审批中年假天数",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1779863294715_107191",
+          "field_name": "col_1779863294715_107191",
+          "title": "已用年假天数",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1779863337951_9273271",
+          "field_name": "col_1779863337951_9273271",
+          "title": "剩余年假天数",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "acd3aa0c46b844c68281bd22fc4a6a2a",
+        "form_name": "年假统计",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1779863203090_8310090",
+            "field_name": "col_1779863203090_8310090",
+            "title": "id-年假所属年度",
+            "type": "textBox",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1779863208971_7166200",
+            "field_name": "col_1779863208971_7166200",
+            "title": "年假数据-年度",
+            "type": "date",
+            "required": true,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1779863212604_1240511",
+            "field_name": "col_1779863212604_1240511",
+            "title": "审批中年假天数",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1779863294715_107191",
+            "field_name": "col_1779863294715_107191",
+            "title": "已用年假天数",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1779863337951_9273271",
+            "field_name": "col_1779863337951_9273271",
+            "title": "剩余年假天数",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "acd3aa0c46b844c68281bd22fc4a6a2a"
+    ]
+  }
+}

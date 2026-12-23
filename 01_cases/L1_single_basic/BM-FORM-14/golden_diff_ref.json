@@ -1,0 +1,79 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-14",
+  "build_order": [
+    "e44848a360ac27b7b83fc4ad251c52cb"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "e44848a360ac27b7b83fc4ad251c52cb",
+      "form_name": "每日工作总结",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1662609112343_158319",
+          "field_name": "工作总结单号",
+          "title": "工作总结单号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662609143471_5024",
+          "field_name": "每日工作总结",
+          "title": "每日工作总结",
+          "type": "textarea",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662609214822_77864",
+          "field_name": "需要协调事项",
+          "title": "需要协调事项",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662609264476_926862",
+          "field_name": "请选择汇报对象",
+          "title": "汇报对象",
+          "type": "singleUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1662609284385_32310",
+          "field_name": "汇报人",
+          "title": "汇报人",
+          "type": "singleUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

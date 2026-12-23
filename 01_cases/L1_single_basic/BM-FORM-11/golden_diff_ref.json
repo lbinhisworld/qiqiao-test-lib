@@ -1,0 +1,79 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-11",
+  "build_order": [
+    "dcb4e5ebe43f4d2ebcaca826abb86f15"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "dcb4e5ebe43f4d2ebcaca826abb86f15",
+      "form_name": "流程超时累计单",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1648205178021_2322",
+          "field_name": "人员单选1",
+          "title": "人员单选1",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1648205180901_6354",
+          "field_name": "部门单选1",
+          "title": "部门单选1",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1648205216906_76378",
+          "field_name": "流程名称",
+          "title": "流程名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1648205229046_658861",
+          "field_name": "超时次数",
+          "title": "超时次数",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1648258391885_126733",
+          "field_name": "日期时间",
+          "title": "日期时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark_index.v1",
-  "generated_at": "2026-12-22T15:14:31+08:00",
+  "generated_at": "2026-12-23T19:16:51+08:00",
   "archive_dir": "/workspace/app-archive-33-readonly",
   "zip_count": 33,
   "apps_parsed_ok": 33,
@@ -16,8 +16,8 @@
     "L1_single_basic": {
       "candidate_count_raw": 134,
       "candidate_count_filtered": 66,
-      "picked": 2,
-      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+      "picked": 10,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 10 个，不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
     },
     "L2_single_advanced": {
       "candidate_count_raw": 30,
@@ -44,7 +44,7 @@
     "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
     "L3_dual_relation": "连通分量恰好 2 表",
     "L4_multi_comprehensive": "连通分量 >= 3 表",
-    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
     "skip_form_regex": "(测试|test|临时|demo|空白|空表|探针|临时表|sandbox|sample)",
     "relation_edge_types": [
       "childFormAssociation",
@@ -277,6 +277,182 @@
       "case_sha256": "f72b31e0cff6d7d0f10fac0a06d8b6e5d7eaefef2137e3eb04269c650b506e1a",
       "golden_assertion_sha256": "ed43d863ef6deecb07357820d1860b1b8bfd78d689e6db131d21fc7bcc9dbe14",
       "golden_diff_ref_sha256": "014e4a1398e207a987611b3b0131768613c23d1539825abf757f378a1255327a"
+    },
+    {
+      "case_id": "BM-FORM-09",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-09",
+      "pkg_id": "PKG-11",
+      "zip_file": "20261215-756683911.zip",
+      "domain_tag": "CRM类",
+      "app_name": "中科国御CRM",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "69ba5bff3af66428329f99ce"
+      ],
+      "form_names": [
+        "调休假数据"
+      ],
+      "has_cycle": false,
+      "case_sha256": "e37d4c1cba7e8ecbfb270f44e0cd67ea78eb812069732043feaf933c3f1efd74",
+      "golden_assertion_sha256": "d14eb587bf670075ba3371cba39eb5bf11651ec8eb1a0512a57becffb32c0427",
+      "golden_diff_ref_sha256": "1578d347d702234e2a055db133d7a89a85d99499233f8705ca2405243672a297"
+    },
+    {
+      "case_id": "BM-FORM-10",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-10",
+      "pkg_id": "PKG-13",
+      "zip_file": "202612151036457016.zip",
+      "domain_tag": "CRM类",
+      "app_name": "制造CRM+",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "d79d38f76b41426eacb189ae02072296"
+      ],
+      "form_names": [
+        "辅助字段对应表"
+      ],
+      "has_cycle": false,
+      "case_sha256": "65fcf030d81da4130b1444f2ede5e5f117b74717f42e1f03429bfeb6d37325dc",
+      "golden_assertion_sha256": "8b9198b604d3d7d94e09c87db9452e4d1e2a2792b2655a37072c9f7b9e233289",
+      "golden_diff_ref_sha256": "75501bbde8694058ad47020c1026d6fdf1516c306630a4f180a535ea983d0875"
+    },
+    {
+      "case_id": "BM-FORM-11",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-11",
+      "pkg_id": "PKG-17",
+      "zip_file": "202612151378861318.zip",
+      "domain_tag": "项目管理类",
+      "app_name": "研发项目管理系统",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "dcb4e5ebe43f4d2ebcaca826abb86f15"
+      ],
+      "form_names": [
+        "流程超时累计单"
+      ],
+      "has_cycle": false,
+      "case_sha256": "d046e4650ac899800c8aeaa5ce04728fba260ebb120e118bce26dd9c0224a527",
+      "golden_assertion_sha256": "27a52d2185d2a900949d1b9b4112ec8b28a7b7d0b9b4153b0ed445db83ff90d4",
+      "golden_diff_ref_sha256": "afb71e2d4cadc87e0b64a4c410ef3c7daafddb8f452e8813feb9635f2a160f7c"
+    },
+    {
+      "case_id": "BM-FORM-12",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-12",
+      "pkg_id": "PKG-18",
+      "zip_file": "202612151487669296.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM【开发内测中】",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "acd3aa0c46b844c68281bd22fc4a6a2a"
+      ],
+      "form_names": [
+        "年假统计"
+      ],
+      "has_cycle": false,
+      "case_sha256": "92ffb609eb8d267c84f63e46cfc7158d0a76c7ab999e5f5329881277705db585",
+      "golden_assertion_sha256": "d3fec7b97a4d290a24bfd5aed21bf3d1779a641d8f0f8f198eefab33de50b79c",
+      "golden_diff_ref_sha256": "9b923052b18666651bab1e0da6ac0cb7db133b8be6af0b10d38cd65d12b9dd6f"
+    },
+    {
+      "case_id": "BM-FORM-13",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-13",
+      "pkg_id": "PKG-19",
+      "zip_file": "202612151522028985.zip",
+      "domain_tag": "CRM类",
+      "app_name": "爱克CRM+",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "68c8c207881800279d169027"
+      ],
+      "form_names": [
+        "工作日"
+      ],
+      "has_cycle": false,
+      "case_sha256": "33253c948982b9fd290d58356c914c959d4d0597b1470d7a163d98cfe6b0cf0c",
+      "golden_assertion_sha256": "f87f4d45b9099744cab3f258e38b601ea16c290829d0cdfdba063496d737b056",
+      "golden_diff_ref_sha256": "03d1a65e53063a7813f6a5dcf8fb51d6c8583781dd5ac7fed972d74e01fb6943"
+    },
+    {
+      "case_id": "BM-FORM-14",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-14",
+      "pkg_id": "PKG-21",
+      "zip_file": "202612151752599906.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM（制造版）",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "e44848a360ac27b7b83fc4ad251c52cb"
+      ],
+      "form_names": [
+        "每日工作总结"
+      ],
+      "has_cycle": false,
+      "case_sha256": "4f3dcf47bd7a7c2b35d25dfe675c97d3693f1932b4ee4d53ef5e1818bb6a04ed",
+      "golden_assertion_sha256": "910be3ce1ac8ee3ba78f59ced264f42f1ebe49ec3775626f21074baac90029eb",
+      "golden_diff_ref_sha256": "1da698f1587a5b1ae127adf0e575f64aed12c52791c77a6dd0b44bedd858034c"
+    },
+    {
+      "case_id": "BM-FORM-15",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-15",
+      "pkg_id": "PKG-26",
+      "zip_file": "20261215396549489.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM+【标准版】V1.0（0923）",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "a599a61e9d1b5e3f8755b30c3a818de0"
+      ],
+      "form_names": [
+        "业绩播报群机器人"
+      ],
+      "has_cycle": false,
+      "case_sha256": "d020e6d90dfa4470d9cffd450f123222532612ee04b4c33a75503bb0051c9c3b",
+      "golden_assertion_sha256": "ead0c3a627c5ac8e0e2a62e202a921ada07fc7e66bc84f0be1237e2542ba5d1c",
+      "golden_diff_ref_sha256": "94f57308d77e6867f84c5792b8845993a23320cf61c5873fa32dde3bc7c071a9"
+    },
+    {
+      "case_id": "BM-FORM-16",
+      "tier": "L1_single_basic",
+      "path": "01_cases/L1_single_basic/BM-FORM-16",
+      "pkg_id": "PKG-31",
+      "zip_file": "20261215670918138.zip",
+      "domain_tag": "CRM类",
+      "app_name": "彩通不锈钢CRM+",
+      "form_count": 1,
+      "field_count": 5,
+      "edge_count": 0,
+      "build_order": [
+        "e4201e05ac6a442bb1c4d90fec5e3757"
+      ],
+      "form_names": [
+        "业绩播报群机器人"
+      ],
+      "has_cycle": false,
+      "case_sha256": "ff3602f7f1362d989d6c9e2744579bd6fe69864bf2d68aebeb02f13dffeb85e0",
+      "golden_assertion_sha256": "24ae59add97bb4c1cee494564c6150c0dacea36c388e3acd1bba17c5113492f5",
+      "golden_diff_ref_sha256": "383839d1e7feae923341d773c3a4684e2746bd2b61038a0e0b7b4aa3853c8711"
     }
   ],
   "parse_results": [

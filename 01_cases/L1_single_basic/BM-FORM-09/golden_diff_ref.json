@@ -1,0 +1,79 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-09",
+  "build_order": [
+    "69ba5bff3af66428329f99ce"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "69ba5bff3af66428329f99ce",
+      "form_name": "调休假数据",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1773820935586_29592",
+          "field_name": "员工",
+          "title": "员工",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773820938871_706793",
+          "field_name": "年度",
+          "title": "年度",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773820940563_41664",
+          "field_name": "调休假时长",
+          "title": "调休假时长/小时",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773820943145_149171",
+          "field_name": "已用调休假时长",
+          "title": "已用调休假时长/小时",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1773821021578_380737",
+          "field_name": "剩余调休假时长",
+          "title": "剩余调休假时长/小时",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

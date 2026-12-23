@@ -1,0 +1,152 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-09",
+  "tier": "L1_single_basic",
+  "source": {
+    "pkg_id": "PKG-11",
+    "zip_file": "20261215-756683911.zip",
+    "domain_tag": "CRM类",
+    "app_name": "中科国御CRM",
+    "form_ids": [
+      "69ba5bff3af66428329f99ce"
+    ],
+    "form_names": [
+      "调休假数据"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 5,
+    "edge_count": 0,
+    "has_formula": false,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": false
+  },
+  "build_order": [
+    "69ba5bff3af66428329f99ce"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "69ba5bff3af66428329f99ce",
+      "form_name": "调休假数据",
+      "form_type": "PUBLIC",
+      "field_count": 5,
+      "fields": [
+        {
+          "field_id": "key_1773820935586_29592",
+          "field_name": "员工",
+          "title": "员工",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1773820938871_706793",
+          "field_name": "年度",
+          "title": "年度",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1773820940563_41664",
+          "field_name": "调休假时长",
+          "title": "调休假时长/小时",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1773820943145_149171",
+          "field_name": "已用调休假时长",
+          "title": "已用调休假时长/小时",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1773821021578_380737",
+          "field_name": "剩余调休假时长",
+          "title": "剩余调休假时长/小时",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "69ba5bff3af66428329f99ce",
+        "form_name": "调休假数据",
+        "field_count": 5,
+        "fields": [
+          {
+            "field_id": "key_1773820935586_29592",
+            "field_name": "员工",
+            "title": "员工",
+            "type": "singleUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1773820938871_706793",
+            "field_name": "年度",
+            "title": "年度",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1773820940563_41664",
+            "field_name": "调休假时长",
+            "title": "调休假时长/小时",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1773820943145_149171",
+            "field_name": "已用调休假时长",
+            "title": "已用调休假时长/小时",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1773821021578_380737",
+            "field_name": "剩余调休假时长",
+            "title": "剩余调休假时长/小时",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "69ba5bff3af66428329f99ce"
+    ]
+  }
+}

@@ -797,7 +797,8 @@ TIER_DIRS = {
 }
 
 CASE_IDS = {
-    "L1_single_basic": ["BM-FORM-01", "BM-FORM-02"],
+    # L1 扩充至 10 个：保留 BM-FORM-01/02，追加 BM-FORM-09..BM-FORM-16（不重排 03..08）
+    "L1_single_basic": ["BM-FORM-01", "BM-FORM-02"] + [f"BM-FORM-{i:02d}" for i in range(9, 17)],
     "L2_single_advanced": ["BM-FORM-03", "BM-FORM-04"],
     "L3_dual_relation": ["BM-FORM-05", "BM-FORM-06"],
     "L4_multi_comprehensive": ["BM-FORM-07", "BM-FORM-08"],
@@ -896,9 +897,13 @@ def main() -> int:
     for t in candidates:
         candidates[t].sort(key=lambda c: c["key"])
 
-    # Sample: prefer diversity across packages; take first 2 unique pkgs per tier
+    # Sample: prefer diversity across packages; take first N unique pkgs per tier
+    # N = 各梯度编号数（L2~L4 为 2；L1 为 10）。每个梯度先按原规则取前 2 个，
+    # 再按同一排序继续补足到 N：优先尚未用于该梯度的不同 pkg_id，不足时再按序从同一包补足；
+    # 已被任何已选 Case 使用的同一张表（同 pkg_id + form_id）不再选取。
     selected: List[dict] = []
     selection_log = {}
+    base_picks: Dict[str, list] = {}
     def sample_pool(tier: str, pool: list) -> list:
         """确定性抽样过滤（本次构建采用，非用户另行给定数字）。"""
         items = list(pool)
@@ -953,6 +958,7 @@ def main() -> int:
                 picked.append(c)
                 if len(picked) >= 2:
                     break
+        base_picks[tier] = picked
         selection_log[tier] = {
             "candidate_count_raw": len(raw_pool),
             "candidate_count_filtered": len(pool),
@@ -968,8 +974,59 @@ def main() -> int:
             c["case_id"] = case_id
             selected.append(c)
 
-    if len(selected) != 8:
-        print(f"ERROR: expected 8 selected cases, got {len(selected)}", file=sys.stderr)
+    # 追加：目标数超过 2 的梯度（当前仅 L1 = 10），在原 8 题之后继续选取
+    def cand_forms(c: dict) -> set:
+        return {(c["pkg_id"], f) for f in c["form_ids"]}
+
+    used_forms = set()
+    for tier in base_picks:
+        for c in base_picks[tier]:
+            used_forms |= cand_forms(c)
+    extra_selected: List[dict] = []
+    for tier, ids in CASE_IDS.items():
+        target = len(ids)
+        picked = list(base_picks[tier])
+        if target > len(picked):
+            raw_pool = candidates[tier]
+            pool = sample_pool(tier, raw_pool)
+            used_pkgs = {c["pkg_id"] for c in picked}
+
+            def available(c: dict) -> bool:
+                return not any(c is p for p in picked) and not (cand_forms(c) & used_forms)
+
+            for c in pool:
+                if len(picked) >= target:
+                    break
+                if c["pkg_id"] in used_pkgs or not available(c):
+                    continue
+                picked.append(c)
+                used_pkgs.add(c["pkg_id"])
+                used_forms |= cand_forms(c)
+            if len(picked) < target:
+                for c in pool:
+                    if len(picked) >= target:
+                        break
+                    if not available(c):
+                        continue
+                    picked.append(c)
+                    used_forms |= cand_forms(c)
+            for case_id, c in zip(ids[len(base_picks[tier]):], picked[len(base_picks[tier]):]):
+                c = dict(c)
+                c["case_id"] = case_id
+                extra_selected.append(c)
+            selection_log[tier]["picked"] = len(picked)
+            selection_log[tier]["rule"] = (
+                f"排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；"
+                f"先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 {target} 个，"
+                "不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表。"
+                "过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；"
+                "L3 字段数>=5；L4 字段数>=8。"
+            )
+    selected.extend(extra_selected)
+
+    expected_total = sum(len(v) for v in CASE_IDS.values())
+    if len(selected) != expected_total:
+        print(f"ERROR: expected {expected_total} selected cases, got {len(selected)}", file=sys.stderr)
         print(json.dumps({t: len(candidates[t]) for t in candidates}, ensure_ascii=False), file=sys.stderr)
         # still write what we have
 
@@ -1032,7 +1089,7 @@ def main() -> int:
             "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
             "L3_dual_relation": "连通分量恰好 2 表",
             "L4_multi_comprehensive": "连通分量 >= 3 表",
-            "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+            "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
             "skip_form_regex": SKIP_FORM_NAME_RE.pattern,
             "relation_edge_types": sorted(RELATION_TYPES),
         },
@@ -1064,7 +1121,7 @@ def main() -> int:
     print(json.dumps(stats, ensure_ascii=False, indent=2))
     if args.stats_out:
         args.stats_out.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return 0 if len(selected) == 8 else 2
+    return 0 if len(selected) == expected_total else 2
 
 
 if __name__ == "__main__":
