@@ -1,0 +1,124 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-21",
+  "build_order": [
+    "da7fcd4ef51c4408836bd5d90246cd10"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "da7fcd4ef51c4408836bd5d90246cd10",
+      "form_name": "培训计划单",
+      "field_count": 8,
+      "fields": [
+        {
+          "field_id": "key_1670814353432_36313",
+          "field_name": "培训主题",
+          "title": "培训主题",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1670814362991_391323",
+          "field_name": "培训内容",
+          "title": "培训内容",
+          "type": "textarea",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1670814371749_66481",
+          "field_name": "培训主讲人",
+          "title": "培训主讲人",
+          "type": "singleUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1671607565913_488011",
+          "field_name": "参加培训人员",
+          "title": "参加培训人员",
+          "type": "multiUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1670814391026_231379",
+          "field_name": "开始时间",
+          "title": "开始时间",
+          "type": "datetime",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1670814396786_291921",
+          "field_name": "结束时间",
+          "title": "结束时间",
+          "type": "datetime",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1670814404897_712573",
+          "field_name": "是否全员参加培训",
+          "title": "是否全员参加培训",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "是",
+              "value": "1"
+            },
+            {
+              "label": "否",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1670814413927_304848",
+          "field_name": "未参加人员",
+          "title": "未参加人员",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

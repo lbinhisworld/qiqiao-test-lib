@@ -1,0 +1,115 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-20",
+  "build_order": [
+    "d892b7945f724ec28c6540ba5bd87636"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "d892b7945f724ec28c6540ba5bd87636",
+      "form_name": "考勤日报",
+      "field_count": 8,
+      "fields": [
+        {
+          "field_id": "key_1699492297060_9194",
+          "field_name": "日报编码",
+          "title": "日报编码",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699493559090_6375",
+          "field_name": "汇报人员",
+          "title": "汇报人员",
+          "type": "singleUserSelect",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699493573955_439809",
+          "field_name": "汇报日期",
+          "title": "汇报日期",
+          "type": "date",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699514551446_10003",
+          "field_name": "星期",
+          "title": "星期",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": true,
+          "formula": "\"星期\"+WEEKDAY(tabled892b7945f724ec28c6540ba5bd87636.key_1699493573955_439809) | &lt;span role=\"presentation\" style=\"padding-right: 0.1px;\"&gt;\"星期\" + &lt;span class=\"advmthd-cm-advmthd\" attrid=\"WEEKDAY\"&gt;WEEKDAY&lt;/span&gt; (&lt;span class=\"advmthd-cm-field\" attrid=\"tabled892b7945f724ec28c6540ba5bd87636.key_1699493573955_439809\"&gt;汇报日期&lt;/span&gt; )&lt;/span&gt;",
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699493597027_111045",
+          "field_name": "今日工作详情",
+          "title": "今日工作详情",
+          "type": "textarea",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699493609242_138223",
+          "field_name": "明日计划",
+          "title": "明日计划",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699493620688_34022",
+          "field_name": "其他事项",
+          "title": "其他事项",
+          "type": "textarea",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1699493632151_85647",
+          "field_name": "附件",
+          "title": "附件",
+          "type": "fileupload",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

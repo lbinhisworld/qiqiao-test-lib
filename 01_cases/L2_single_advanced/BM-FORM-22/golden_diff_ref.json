@@ -1,0 +1,230 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-22",
+  "build_order": [
+    "cb1ad1c1f9844a2eb4a48a505dfd1db9"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "cb1ad1c1f9844a2eb4a48a505dfd1db9",
+      "form_name": "用印申请",
+      "field_count": 12,
+      "fields": [
+        {
+          "field_id": "key_1679884423621_25974",
+          "field_name": "人员单选1",
+          "title": "提单人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217177494_238237",
+          "field_name": "用印申请编号",
+          "title": "用印申请编号",
+          "type": "generateCode",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217217846_451490",
+          "field_name": "申请日期",
+          "title": "申请日期",
+          "type": "date",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1676943834214_96059",
+          "field_name": "文件类型",
+          "title": "文件类型",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "代帐合同",
+              "value": "1"
+            },
+            {
+              "label": "三人汇服务合同2页纸",
+              "value": "2"
+            },
+            {
+              "label": "企业服务合同6页纸",
+              "value": "3"
+            },
+            {
+              "label": "其它文件",
+              "value": "4"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1676943690480_255035",
+          "field_name": "单行文本1",
+          "title": "分配合同编号",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217256771_486693",
+          "field_name": "文件名称",
+          "title": "文件名称",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217267436_77027",
+          "field_name": "用印内容概述",
+          "title": "用印内容概述",
+          "type": "textarea",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217293046_215722",
+          "field_name": "需用印文件",
+          "title": "需用印文件",
+          "type": "fileupload",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217313468_466521",
+          "field_name": "印章类型",
+          "title": "印章类型",
+          "type": "multiSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "三人汇公章",
+              "value": "1"
+            },
+            {
+              "label": "三人汇合同章",
+              "value": "3"
+            },
+            {
+              "label": "楚融汇公章",
+              "value": "6"
+            },
+            {
+              "label": "鼎中洪财公章",
+              "value": "14"
+            },
+            {
+              "label": "楚江印章公章",
+              "value": "2"
+            },
+            {
+              "label": "楚创公章",
+              "value": "13"
+            },
+            {
+              "label": "王小平私章",
+              "value": "15"
+            },
+            {
+              "label": "其它",
+              "value": "30"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1675404875977_148619",
+          "field_name": "其他",
+          "title": "其他",
+          "type": "textBox",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217346285_59770",
+          "field_name": "用印方式",
+          "title": "用印方式",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "外出借用",
+              "value": "1"
+            },
+            {
+              "label": "当面盖",
+              "value": "2"
+            },
+            {
+              "label": "电子合同",
+              "value": "3"
+            },
+            {
+              "label": "其它",
+              "value": "4"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1672217365837_237642",
+          "field_name": "用印文件归档",
+          "title": "用印文件归档",
+          "type": "fileupload",
+          "required": true,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

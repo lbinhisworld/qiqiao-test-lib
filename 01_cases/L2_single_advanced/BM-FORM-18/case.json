@@ -1,0 +1,217 @@
+{
+  "schema_version": "case.v1",
+  "case_id": "BM-FORM-18",
+  "tier": "L2_single_advanced",
+  "source": {
+    "pkg_id": "PKG-26",
+    "zip_file": "20261215396549489.zip",
+    "domain_tag": "CRM类",
+    "app_name": "CRM+【标准版】V1.0（0923）",
+    "form_ids": [
+      "ef1ab7f0a6cf14b0811b2b6f323c8cb3"
+    ],
+    "form_names": [
+      "拆分比例业绩"
+    ]
+  },
+  "metrics": {
+    "form_count": 1,
+    "field_count": 7,
+    "edge_count": 0,
+    "has_formula": true,
+    "has_visibility_condition": false,
+    "has_advanced_control": false,
+    "relation_edge_types": [],
+    "is_advanced_single": true
+  },
+  "build_order": [
+    "ef1ab7f0a6cf14b0811b2b6f323c8cb3"
+  ],
+  "build_order_meta": {
+    "has_cycle": false,
+    "cycles": [],
+    "cycle_rule": null
+  },
+  "edges": [],
+  "forms_spec": [
+    {
+      "form_id": "ef1ab7f0a6cf14b0811b2b6f323c8cb3",
+      "form_name": "拆分比例业绩",
+      "form_type": "PRIVATE",
+      "field_count": 7,
+      "fields": [
+        {
+          "field_id": "key_1633923154229_40645",
+          "field_name": "经纪人",
+          "title": "经纪人",
+          "type": "singleUserSelect",
+          "type_label": "单选人员",
+          "required": false
+        },
+        {
+          "field_id": "key_1634028319623_192980",
+          "field_name": "所属团队",
+          "title": "所属团队",
+          "type": "singleDepartmentSelect",
+          "type_label": "单选部门",
+          "required": false
+        },
+        {
+          "field_id": "key_1633923213902_150809",
+          "field_name": "成交时间",
+          "title": "成交时间",
+          "type": "date",
+          "type_label": "日期",
+          "required": false
+        },
+        {
+          "field_id": "key_1633923177127_368932",
+          "field_name": "拆分业绩",
+          "title": "拆分业绩",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1633923163328_69205",
+          "field_name": "拆分比例",
+          "title": "拆分比例",
+          "type": "number",
+          "type_label": "数字",
+          "required": false
+        },
+        {
+          "field_id": "key_1633935840807_2922",
+          "field_name": "比例",
+          "title": "比例",
+          "type": "number",
+          "type_label": "数字",
+          "required": false,
+          "formula": "VALUE(tableef1ab7f0a6cf14b0811b2b6f323c8cb3.key_1633923163328_69205)"
+        },
+        {
+          "field_id": "key_1633931794275_421581",
+          "field_name": "是否为车位拆分",
+          "title": "是否为车位拆分",
+          "type": "singleSelect",
+          "type_label": "单项选择",
+          "required": false,
+          "options": [
+            {
+              "label": "车位拆分",
+              "value": "1",
+              "isDefault": false,
+              "redacted": false
+            },
+            {
+              "label": "非车位拆分",
+              "value": "2",
+              "isDefault": false,
+              "redacted": false
+            }
+          ],
+          "select_mode": "select"
+        }
+      ]
+    }
+  ],
+  "golden_assertion": {
+    "form_count": 1,
+    "forms": [
+      {
+        "form_id": "ef1ab7f0a6cf14b0811b2b6f323c8cb3",
+        "form_name": "拆分比例业绩",
+        "field_count": 7,
+        "fields": [
+          {
+            "field_id": "key_1633923154229_40645",
+            "field_name": "经纪人",
+            "title": "经纪人",
+            "type": "singleUserSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1634028319623_192980",
+            "field_name": "所属团队",
+            "title": "所属团队",
+            "type": "singleDepartmentSelect",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1633923213902_150809",
+            "field_name": "成交时间",
+            "title": "成交时间",
+            "type": "date",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1633923177127_368932",
+            "field_name": "拆分业绩",
+            "title": "拆分业绩",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1633923163328_69205",
+            "field_name": "拆分比例",
+            "title": "拆分比例",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": null,
+            "relation": null
+          },
+          {
+            "field_id": "key_1633935840807_2922",
+            "field_name": "比例",
+            "title": "比例",
+            "type": "number",
+            "required": false,
+            "options": null,
+            "formula": "VALUE(tableef1ab7f0a6cf14b0811b2b6f323c8cb3.key_1633923163328_69205)",
+            "relation": null
+          },
+          {
+            "field_id": "key_1633931794275_421581",
+            "field_name": "是否为车位拆分",
+            "title": "是否为车位拆分",
+            "type": "singleSelect",
+            "required": false,
+            "options": [
+              {
+                "label": "车位拆分",
+                "value": "1",
+                "isDefault": false,
+                "redacted": false
+              },
+              {
+                "label": "非车位拆分",
+                "value": "2",
+                "isDefault": false,
+                "redacted": false
+              }
+            ],
+            "formula": null,
+            "relation": null
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "build_order": [
+      "ef1ab7f0a6cf14b0811b2b6f323c8cb3"
+    ]
+  }
+}

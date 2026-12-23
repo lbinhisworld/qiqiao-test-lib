@@ -1,6 +1,6 @@
 {
   "schema_version": "benchmark_index.v1",
-  "generated_at": "2026-12-23T19:16:51+08:00",
+  "generated_at": "2026-12-23T19:21:39+08:00",
   "archive_dir": "/workspace/app-archive-33-readonly",
   "zip_count": 33,
   "apps_parsed_ok": 33,
@@ -22,8 +22,9 @@
     "L2_single_advanced": {
       "candidate_count_raw": 30,
       "candidate_count_filtered": 28,
-      "picked": 2,
-      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；各取 2 个。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。"
+      "picked": 10,
+      "rule": "排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 10 个，不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表；L2 另跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致），不硬塞重复题。过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+      "skipped_structure_duplicates": []
     },
     "L3_dual_relation": {
       "candidate_count_raw": 25,
@@ -44,7 +45,7 @@
     "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
     "L3_dual_relation": "连通分量恰好 2 表",
     "L4_multi_comprehensive": "连通分量 >= 3 表",
-    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+    "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表；L2 同样扩充到 10 个（BM-FORM-17..BM-FORM-24），并额外跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致）。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
     "skip_form_regex": "(测试|test|临时|demo|空白|空表|探针|临时表|sandbox|sample)",
     "relation_edge_types": [
       "childFormAssociation",
@@ -453,6 +454,182 @@
       "case_sha256": "ff3602f7f1362d989d6c9e2744579bd6fe69864bf2d68aebeb02f13dffeb85e0",
       "golden_assertion_sha256": "24ae59add97bb4c1cee494564c6150c0dacea36c388e3acd1bba17c5113492f5",
       "golden_diff_ref_sha256": "383839d1e7feae923341d773c3a4684e2746bd2b61038a0e0b7b4aa3853c8711"
+    },
+    {
+      "case_id": "BM-FORM-17",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-17",
+      "pkg_id": "PKG-19",
+      "zip_file": "202612151522028985.zip",
+      "domain_tag": "CRM类",
+      "app_name": "爱克CRM+",
+      "form_count": 1,
+      "field_count": 7,
+      "edge_count": 0,
+      "build_order": [
+        "ffd66cc9e7f740fb8b2e1a42ab7ae4ee"
+      ],
+      "form_names": [
+        "拆分比例业绩"
+      ],
+      "has_cycle": false,
+      "case_sha256": "5b2f4926db6d65d6191bf46d0a1328e63c33a5d2ccec1fa198cbe4f3c72f6a09",
+      "golden_assertion_sha256": "ab8a29ee5b8d14280e0d3744d30993db3ec5456d38f9f12426ecea61464170af",
+      "golden_diff_ref_sha256": "f47f30f149ec9dcbe7eac0c7b6bd745578997b7b99c796d0028d847982e9e466"
+    },
+    {
+      "case_id": "BM-FORM-18",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-18",
+      "pkg_id": "PKG-26",
+      "zip_file": "20261215396549489.zip",
+      "domain_tag": "CRM类",
+      "app_name": "CRM+【标准版】V1.0（0923）",
+      "form_count": 1,
+      "field_count": 7,
+      "edge_count": 0,
+      "build_order": [
+        "ef1ab7f0a6cf14b0811b2b6f323c8cb3"
+      ],
+      "form_names": [
+        "拆分比例业绩"
+      ],
+      "has_cycle": false,
+      "case_sha256": "b1c4e93f31d7cbab7ea09fc948d423b4aa9a2c1ba060053f7a7e744ec9ca0ced",
+      "golden_assertion_sha256": "e261a711df5a1cab02e2dd8690cf9c983a85f3e39b28a9a6e3105750aeaa9591",
+      "golden_diff_ref_sha256": "e280d97fdea00b79415221d21ec1719ddab0b7496b8a4ba575c6bf24c0c307b7"
+    },
+    {
+      "case_id": "BM-FORM-19",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-19",
+      "pkg_id": "PKG-31",
+      "zip_file": "20261215670918138.zip",
+      "domain_tag": "CRM类",
+      "app_name": "彩通不锈钢CRM+",
+      "form_count": 1,
+      "field_count": 7,
+      "edge_count": 0,
+      "build_order": [
+        "b9c946ff4a914b0c9de9c440bac65581"
+      ],
+      "form_names": [
+        "拆分比例业绩"
+      ],
+      "has_cycle": false,
+      "case_sha256": "66dd9d76b9ea7467ffc2ee05fb1a4ffe71b4102c6ac7bb9148bc33868aad868a",
+      "golden_assertion_sha256": "31ba0a8917b4f67c12754e5ed4e92cedd7f6e3bff5eff6a91d5091cfe747ede1",
+      "golden_diff_ref_sha256": "b6ecbef8ba9233b6b9e87c36ad5851a99f8dab378a752eb25eac10bd5d2c2ad6"
+    },
+    {
+      "case_id": "BM-FORM-20",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-20",
+      "pkg_id": "PKG-02",
+      "zip_file": "20261215-1404780796.zip",
+      "domain_tag": "其他",
+      "app_name": "百盛人事系统",
+      "form_count": 1,
+      "field_count": 8,
+      "edge_count": 0,
+      "build_order": [
+        "d892b7945f724ec28c6540ba5bd87636"
+      ],
+      "form_names": [
+        "考勤日报"
+      ],
+      "has_cycle": false,
+      "case_sha256": "77a19969cffdb93d41128a14a9694ac016f0551609be7a50e6d6e10c085c1024",
+      "golden_assertion_sha256": "e449e424ebd3dea59b1082b6ffd9595811f828ce506a20a050aca837cf8e62fd",
+      "golden_diff_ref_sha256": "81016cee9ab90108bfb171a8f2931ab292600eb120d0861676bf7a24f8572a62"
+    },
+    {
+      "case_id": "BM-FORM-21",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-21",
+      "pkg_id": "PKG-29",
+      "zip_file": "20261215469823347.zip",
+      "domain_tag": "设备巡检类",
+      "app_name": "设备巡检Equipment",
+      "form_count": 1,
+      "field_count": 8,
+      "edge_count": 0,
+      "build_order": [
+        "da7fcd4ef51c4408836bd5d90246cd10"
+      ],
+      "form_names": [
+        "培训计划单"
+      ],
+      "has_cycle": false,
+      "case_sha256": "19b3dee5b8e46083ed3a09d5481e2ba2f40c645da72b689d0abe0d5505f9d0f4",
+      "golden_assertion_sha256": "729b3ca9409745663b2a02016fdcf88db8e3220483786b8280d6759c8300bda8",
+      "golden_diff_ref_sha256": "04df016ac2e838c3631321df71d4fa665741f870be3269bdf7d4d2cf442d3a8b"
+    },
+    {
+      "case_id": "BM-FORM-22",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-22",
+      "pkg_id": "PKG-06",
+      "zip_file": "20261215-2013361514.zip",
+      "domain_tag": "CRM类",
+      "app_name": "财税CRM+",
+      "form_count": 1,
+      "field_count": 12,
+      "edge_count": 0,
+      "build_order": [
+        "cb1ad1c1f9844a2eb4a48a505dfd1db9"
+      ],
+      "form_names": [
+        "用印申请"
+      ],
+      "has_cycle": false,
+      "case_sha256": "25033e67079f557a1596214264ee89a817be976babb3a796a0ef545ab071994b",
+      "golden_assertion_sha256": "0b48be8a420ae6d57cb838313b4d8052501dd2f572a0b7dddcf8c9f9292f6489",
+      "golden_diff_ref_sha256": "e7879672dfab516a5faccd93b6ab9b9f4194f556f2bcfa4f29fdc356496eb689"
+    },
+    {
+      "case_id": "BM-FORM-23",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-23",
+      "pkg_id": "PKG-23",
+      "zip_file": "202612152057871056.zip",
+      "domain_tag": "CRM类",
+      "app_name": "卓远CRM",
+      "form_count": 1,
+      "field_count": 12,
+      "edge_count": 0,
+      "build_order": [
+        "ea8757c2ddc942679a10a3daf36da72a"
+      ],
+      "form_names": [
+        "任务指标规则设置"
+      ],
+      "has_cycle": false,
+      "case_sha256": "ffe2c4ff9e0d10d195f0c7ad7b2b55c87e1ac9d7130552fc25e7afdc4ae3d9ea",
+      "golden_assertion_sha256": "6f333964f20aacbf5b88c515bc407dfc6b0768263c0ca32dd936e00174672b58",
+      "golden_diff_ref_sha256": "4cdfca1c129cbf877e2aaf310088d1657e5887138624697eb85914baf46c48fd"
+    },
+    {
+      "case_id": "BM-FORM-24",
+      "tier": "L2_single_advanced",
+      "path": "01_cases/L2_single_advanced/BM-FORM-24",
+      "pkg_id": "PKG-24",
+      "zip_file": "202612152074686727.zip",
+      "domain_tag": "设备巡检类",
+      "app_name": "设备巡检（化学）",
+      "form_count": 1,
+      "field_count": 13,
+      "edge_count": 0,
+      "build_order": [
+        "ae4a69a8e75e4703a58c8237cbeb6104"
+      ],
+      "form_names": [
+        "环化专业组化学巡检"
+      ],
+      "has_cycle": false,
+      "case_sha256": "2bd45f98ba396e9e46f411e4c129b5e098b26bbb420eb89b7774c009e1e69225",
+      "golden_assertion_sha256": "d0cbdd73921a68f2921a9bbf3d71262c705a1419609a9f8835abfb69315cd495",
+      "golden_diff_ref_sha256": "f37b04067dd2dae170ad398d5f72a2e74dabde3d26eec067999df1340d5e936b"
     }
   ],
   "parse_results": [

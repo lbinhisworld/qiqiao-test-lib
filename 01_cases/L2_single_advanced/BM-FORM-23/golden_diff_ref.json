@@ -1,0 +1,207 @@
+{
+  "schema_version": "golden_diff_ref.v1",
+  "case_id": "BM-FORM-23",
+  "build_order": [
+    "ea8757c2ddc942679a10a3daf36da72a"
+  ],
+  "form_count": 1,
+  "forms": [
+    {
+      "form_id": "ea8757c2ddc942679a10a3daf36da72a",
+      "form_name": "任务指标规则设置",
+      "field_count": 12,
+      "fields": [
+        {
+          "field_id": "key_1769681759939_371029",
+          "field_name": "规则名称",
+          "title": "规则名称",
+          "type": "textBox",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681736407_307875",
+          "field_name": "适用业务员等级",
+          "title": "适用业务员等级",
+          "type": "multiSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "A",
+              "value": "1"
+            },
+            {
+              "label": "B",
+              "value": "2"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            },
+            {
+              "label": "D",
+              "value": "4"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681736407_153669",
+          "field_name": "默认指标数量",
+          "title": "默认指标数量",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1770016343280_378812",
+          "field_name": "提醒天数",
+          "title": "分配前几天提醒未达标业务员？",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681736407_8147",
+          "field_name": "分配模式",
+          "title": "分配模式",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "每月固定指标",
+              "value": "1"
+            },
+            {
+              "label": "每月未达标指标增加",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681736407_634401",
+          "field_name": "未达标增量类型",
+          "title": "未达标增量类型",
+          "type": "singleSelect",
+          "required": false,
+          "option_values": [
+            {
+              "label": "按个数",
+              "value": "1"
+            },
+            {
+              "label": "按百分比",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681736407_143962",
+          "field_name": "未达标增加指标",
+          "title": "未达标增加指标（个数）",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681736407_760077",
+          "field_name": "未达标增加指标百分比",
+          "title": "未达标增加指标（百分比）",
+          "type": "number",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769738209072_68539",
+          "field_name": "是否启用",
+          "title": "是否启用",
+          "type": "singleSelect",
+          "required": true,
+          "option_values": [
+            {
+              "label": "未启用",
+              "value": "1"
+            },
+            {
+              "label": "已启用",
+              "value": "2"
+            }
+          ],
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681808143_40584",
+          "field_name": "创建人",
+          "title": "创建人",
+          "type": "singleUserSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681809696_799375",
+          "field_name": "创建人部门",
+          "title": "创建人部门",
+          "type": "singleDepartmentSelect",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        },
+        {
+          "field_id": "key_1769681813423_32683",
+          "field_name": "创建时间",
+          "title": "创建时间",
+          "type": "datetime",
+          "required": false,
+          "option_values": null,
+          "has_formula": false,
+          "formula": null,
+          "relation_type": null,
+          "target_form_ids": null
+        }
+      ]
+    }
+  ],
+  "edge_count": 0,
+  "edges": []
+}

@@ -799,7 +799,8 @@ TIER_DIRS = {
 CASE_IDS = {
     # L1 扩充至 10 个：保留 BM-FORM-01/02，追加 BM-FORM-09..BM-FORM-16（不重排 03..08）
     "L1_single_basic": ["BM-FORM-01", "BM-FORM-02"] + [f"BM-FORM-{i:02d}" for i in range(9, 17)],
-    "L2_single_advanced": ["BM-FORM-03", "BM-FORM-04"],
+    # L2 扩充至 10 个：保留 BM-FORM-03/04，追加 BM-FORM-17..BM-FORM-24（不占用或重排已有编号）
+    "L2_single_advanced": ["BM-FORM-03", "BM-FORM-04"] + [f"BM-FORM-{i:02d}" for i in range(17, 25)],
     "L3_dual_relation": ["BM-FORM-05", "BM-FORM-06"],
     "L4_multi_comprehensive": ["BM-FORM-07", "BM-FORM-08"],
 }
@@ -898,7 +899,7 @@ def main() -> int:
         candidates[t].sort(key=lambda c: c["key"])
 
     # Sample: prefer diversity across packages; take first N unique pkgs per tier
-    # N = 各梯度编号数（L2~L4 为 2；L1 为 10）。每个梯度先按原规则取前 2 个，
+    # N = 各梯度编号数（L3~L4 为 2；L1、L2 为 10）。每个梯度先按原规则取前 2 个，
     # 再按同一排序继续补足到 N：优先尚未用于该梯度的不同 pkg_id，不足时再按序从同一包补足；
     # 已被任何已选 Case 使用的同一张表（同 pkg_id + form_id）不再选取。
     selected: List[dict] = []
@@ -983,6 +984,20 @@ def main() -> int:
         for c in base_picks[tier]:
             used_forms |= cand_forms(c)
     extra_selected: List[dict] = []
+    # L2 追加时跳过与已选 L2 物理结构相同的候选：
+    # 字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致（按字面比较，不归一化表 ID）。
+    STRUCT_DEDUP_TIERS = {"L2_single_advanced"}
+    skipped_duplicates: Dict[str, list] = {}
+
+    def structure_sig(c: dict) -> str:
+        rows = []
+        for fid in c["topo"]["build_order"]:
+            for f in c["forms"][fid]["fields"]:
+                rows.append([
+                    f.get("field_name"), f.get("type"), f.get("required"),
+                    f.get("options"), f.get("formula"), f.get("usage_condition"),
+                ])
+        return json.dumps(rows, ensure_ascii=False, sort_keys=True)
     for tier, ids in CASE_IDS.items():
         target = len(ids)
         picked = list(base_picks[tier])
@@ -990,36 +1005,58 @@ def main() -> int:
             raw_pool = candidates[tier]
             pool = sample_pool(tier, raw_pool)
             used_pkgs = {c["pkg_id"] for c in picked}
+            dedup = tier in STRUCT_DEDUP_TIERS
+            seen_sigs = {structure_sig(c) for c in picked} if dedup else set()
 
             def available(c: dict) -> bool:
-                return not any(c is p for p in picked) and not (cand_forms(c) & used_forms)
+                if any(c is p for p in picked) or (cand_forms(c) & used_forms):
+                    return False
+                if dedup and structure_sig(c) in seen_sigs:
+                    entry = {
+                        "pkg_id": c["pkg_id"],
+                        "form_ids": list(c["form_ids"]),
+                        "form_names": [c["forms"][f]["form_name"] for f in c["form_ids"]],
+                    }
+                    lst = skipped_duplicates.setdefault(tier, [])
+                    if entry not in lst:
+                        lst.append(entry)
+                    return False
+                return True
+
+            def take(c: dict) -> None:
+                picked.append(c)
+                used_forms.update(cand_forms(c))
+                if dedup:
+                    seen_sigs.add(structure_sig(c))
 
             for c in pool:
                 if len(picked) >= target:
                     break
                 if c["pkg_id"] in used_pkgs or not available(c):
                     continue
-                picked.append(c)
+                take(c)
                 used_pkgs.add(c["pkg_id"])
-                used_forms |= cand_forms(c)
             if len(picked) < target:
                 for c in pool:
                     if len(picked) >= target:
                         break
                     if not available(c):
                         continue
-                    picked.append(c)
-                    used_forms |= cand_forms(c)
+                    take(c)
             for case_id, c in zip(ids[len(base_picks[tier]):], picked[len(base_picks[tier]):]):
                 c = dict(c)
                 c["case_id"] = case_id
                 extra_selected.append(c)
             selection_log[tier]["picked"] = len(picked)
+            if dedup:
+                selection_log[tier]["skipped_structure_duplicates"] = skipped_duplicates.get(tier, [])
             selection_log[tier]["rule"] = (
                 f"排序键 (form_count, field_count, edge_count, pkg_id, form_ids) 升序；优先不同 pkg_id；"
                 f"先按原规则取前 2 个，再继续优先尚未用于本梯度的不同 pkg_id 补足到 {target} 个，"
-                "不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表。"
-                "过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；"
+                + "不同包不足时再按序从同一包补足；跳过已被任何已选 Case 使用的同一张表"
+                + ("；L2 另跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、"
+                   "可见/可用条件原文按字段顺序一致），不硬塞重复题。" if dedup else "。")
+                +                 "过滤：L1 字段数 5..30；L2 优先有公式/可见条件且字段数>=5，否则字段数>=5；"
                 "L3 字段数>=5；L4 字段数>=8。"
             )
     selected.extend(extra_selected)
@@ -1089,7 +1126,7 @@ def main() -> int:
             "L2_single_advanced": "1 表；无（或仅指向包外缺失表的）跨表边；有公式或可见条件或高级/关联类控件",
             "L3_dual_relation": "连通分量恰好 2 表",
             "L4_multi_comprehensive": "连通分量 >= 3 表",
-            "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
+            "sampling": "各梯度候选按 (form_count, field_count, edge_count, pkg_id, sorted form_ids) 升序；优先不同 pkg_id 取 2 个；L1 在此基础上继续优先尚未用于 L1 的不同 pkg_id 扩充到 10 个（BM-FORM-09..BM-FORM-16），不同包不足时再按序从同一包补足，并跳过已被任何已选 Case 使用的同一张表；L2 同样扩充到 10 个（BM-FORM-17..BM-FORM-24），并额外跳过与已选 L2 物理结构相同的候选（字段名、类型、必填、选项、公式原文、可见/可用条件原文按字段顺序一致）。过滤：L1 字段数 5..30；L2 优先公式/可见条件且字段数>=5；L3 字段数>=5；L4 字段数>=8。",
             "skip_form_regex": SKIP_FORM_NAME_RE.pattern,
             "relation_edge_types": sorted(RELATION_TYPES),
         },
