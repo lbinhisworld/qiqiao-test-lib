@@ -67,15 +67,50 @@ def utc_now_iso() -> str:
 
 
 def resolve_archive_dir(cli: Optional[str]) -> Path:
-    if cli:
-        p = Path(cli)
-        if not p.is_dir():
-            raise SystemExit(f"archive dir not found: {p}")
-        return p
-    for c in DEFAULT_ARCHIVE_CANDIDATES:
-        if c.is_dir() and any(c.glob("*.zip")):
-            return c
-    raise SystemExit("no archive dir found; pass --archive-dir")
+    """只接受显式输入目录。未指定时直接失败，不再回落到原 33 个源包目录。"""
+    if not cli:
+        raise SystemExit(
+            "input dir required: pass --input-dir "
+            "/workspace/qiqiao-archive-warehouse/00_inbox_zips/"
+        )
+    p = Path(cli)
+    if not p.is_dir():
+        raise SystemExit(f"input dir not found: {p}")
+    return p
+
+
+PKG_ID_RE = re.compile(r"^PKG-(\d+)$")
+
+
+def pkg_number(pkg_id: str) -> Optional[int]:
+    m = PKG_ID_RE.match(str(pkg_id))
+    return int(m.group(1)) if m else None
+
+
+def format_pkg_id(n: int) -> str:
+    return f"PKG-{n:02d}"
+
+
+def load_pkg_map(path: Path) -> Dict[str, str]:
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise SystemExit(f"pkg_map.json is not an object: {path}")
+    return {str(k): str(v) for k, v in data.items()}
+
+
+def max_pkg_number(conn: sqlite3.Connection, pkg_map: Dict[str, str]) -> int:
+    nums: List[int] = []
+    for (pid,) in conn.execute("SELECT pkg_id FROM apps"):
+        n = pkg_number(pid)
+        if n is not None:
+            nums.append(n)
+    for pid in pkg_map:
+        n = pkg_number(pid)
+        if n is not None:
+            nums.append(n)
+    return max(nums) if nums else 0
 
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
@@ -568,10 +603,13 @@ def summarize(conn: sqlite3.Connection) -> Dict[str, Any]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="幂等入库到 qiqiao-archive-warehouse/01_catalog.sqlite")
     ap.add_argument("--warehouse", type=Path, default=DEFAULT_WAREHOUSE)
-    ap.add_argument("--archive-dir", type=str, default=None, help="源 zip 目录（只读）")
+    ap.add_argument("--input-dir", type=str, default=None,
+                    help="本次待入库 zip 目录（只读）。例行入库指向 00_inbox_zips/")
+    ap.add_argument("--archive-dir", type=str, default=None,
+                    help="兼容别名，等同 --input-dir。未指定时不会扫描原 33 个源包目录")
     ap.add_argument("--source-channel", choices=["manual", "email"], default="manual")
     ap.add_argument("--pkg-map-from-index", type=Path, default=None,
-                    help="可选：从 benchmark_index.json 读取 pkg_map；默认按文件名排序生成 PKG-01..")
+                    help="保留兼容，增量入库不再用它从 PKG-01 重排编号")
     args = ap.parse_args()
 
     warehouse: Path = args.warehouse
@@ -582,37 +620,47 @@ def main() -> int:
     for d in (inbox, raw_dir, workshops):
         d.mkdir(parents=True, exist_ok=True)
 
-    archive = resolve_archive_dir(args.archive_dir)
+    if args.input_dir and args.archive_dir:
+        if Path(args.input_dir).resolve() != Path(args.archive_dir).resolve():
+            raise SystemExit("--input-dir and --archive-dir point to different directories")
+    archive = resolve_archive_dir(args.input_dir or args.archive_dir)
     zips = sorted(archive.glob("*.zip"), key=lambda p: p.name)
     if not zips:
         print(f"no zip in {archive}", file=sys.stderr)
         return 2
 
-    pkg_map: Dict[str, str] = {}
-    if args.pkg_map_from_index and args.pkg_map_from_index.is_file():
-        idx = json.loads(args.pkg_map_from_index.read_text(encoding="utf-8"))
-        pkg_map = dict(idx.get("pkg_map") or {})
-        # invert to filename -> pkg
-        file_to_pkg = {v: k for k, v in pkg_map.items()}
-    else:
-        file_to_pkg = {zp.name: f"PKG-{i:02d}" for i, zp in enumerate(zips, 1)}
-        pkg_map = {v: k for k, v in file_to_pkg.items()}
+    pkg_map_path = warehouse / "pkg_map.json"
+    pkg_map = load_pkg_map(pkg_map_path)
 
     conn = sqlite3.connect(str(db_path))
     try:
         ensure_schema(conn)
+        next_num = max_pkg_number(conn, pkg_map) + 1
         results = []
         for zp in zips:
-            pkg_id = file_to_pkg.get(zp.name)
-            if not pkg_id:
-                results.append({"status": "no_pkg_id", "zip": zp.name})
+            sha = bfb.sha256_file(zp)
+            existing = conn.execute("SELECT pkg_id FROM apps WHERE sha256=?", (sha,)).fetchone()
+            if existing:
+                results.append({
+                    "status": "skipped_duplicate_sha",
+                    "pkg_id": existing[0],
+                    "sha256": sha,
+                    "zip": zp.name,
+                })
                 continue
-            results.append(ingest_one(conn, zp, pkg_id, raw_dir, args.source_channel))
+            pkg_id = format_pkg_id(next_num)
+            while conn.execute("SELECT 1 FROM apps WHERE pkg_id=?", (pkg_id,)).fetchone() or pkg_id in pkg_map:
+                next_num += 1
+                pkg_id = format_pkg_id(next_num)
+            result = ingest_one(conn, zp, pkg_id, raw_dir, args.source_channel)
+            results.append(result)
+            if result.get("status") == "ingested":
+                pkg_map[pkg_id] = zp.name
+                next_num += 1
         summary = summarize(conn)
     finally:
         conn.close()
 
-    pkg_map_path = warehouse / "pkg_map.json"
     pkg_map_path.write_text(json.dumps(pkg_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     out = {
         "archive_dir": str(archive),
