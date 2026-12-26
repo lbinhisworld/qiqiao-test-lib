@@ -74,6 +74,8 @@ python3 02_tools/evaluate_zip_diff.py \
   --export /path/to/exported.zip
 ```
 
+`qiqiao-archive-warehouse/` 位于本仓库同级目录，存放本地冷备份原包（`00_raw_zips/`）、单文件 SQLite 索引库（`01_catalog.sqlite`）及临时工坊包（`02_composed_workshops/`），严禁提交进本 Git 仓库。
+
 ## 跑分指标（回填契约）
 
 `00_schema/run_result.v1.schema.json` 要求回填：
